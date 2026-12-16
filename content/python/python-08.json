@@ -1,0 +1,623 @@
+{
+  "name": "Dictionaries",
+  "items": [
+    {
+      "title": "Read a field",
+      "prompt": "Given — A task has a title of \"Git\".\nTask — Create a dictionary with the key \"title\" and read that key’s value.\nPrint — the title alone.",
+      "answer": "task = {\"title\": \"Git\"}\nprint(task[\"title\"])",
+      "why": "A key identifies its value. The example prints Git.",
+      "rule": "Dict",
+      "test": "",
+      "out": "Git",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"title\": \"Git\"} in task. ",
+        "Display task[\"title\"]. A key identifies its value."
+      ],
+      "variation": {
+        "title": "Read a field",
+        "prompt": "Given — A task has a title of \"API\".\nTask — Create a dictionary with the key \"title\" and read that key’s value.\nPrint — the title alone.",
+        "answer": "task = {\"title\": \"API\"}\nprint(task[\"title\"])",
+        "why": "A key identifies its value. The example prints API.",
+        "rule": "Dict",
+        "test": "",
+        "out": "API",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"title\": \"API\"} in task. ",
+          "Display task[\"title\"]. A key identifies its value."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A task has a title of \"API\"."
+          ],
+          [
+            "Task",
+            "Create a dictionary with the key \"title\" and read that key’s value."
+          ],
+          [
+            "Print",
+            "the title alone."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A task has a title of \"Git\"."
+        ],
+        [
+          "Task",
+          "Create a dictionary with the key \"title\" and read that key’s value."
+        ],
+        [
+          "Print",
+          "the title alone."
+        ]
+      ],
+      "id": "python-08-01"
+    },
+    {
+      "title": "Add a field",
+      "prompt": "Given — Start with an empty dictionary.\nTask — Add a key called \"done\" with the Boolean value False.\nPrint — the entire updated dictionary.",
+      "answer": "task = {}\ntask[\"done\"] = False\nprint(task)",
+      "why": "A new key creates a new entry. The example prints {'done': False}.",
+      "rule": "Dict",
+      "test": "",
+      "out": "{'done': False}",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {} in task. ",
+        "Store False in task[\"done\"]. ",
+        "Display task. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Add a field",
+        "prompt": "Given — Start with an empty dictionary.\nTask — Add a key called \"done\" with the Boolean value True.\nPrint — the entire updated dictionary.",
+        "answer": "task = {}\ntask[\"done\"] = True\nprint(task)",
+        "why": "A new key creates a new entry. The example prints {'done': True}.",
+        "rule": "Dict",
+        "test": "",
+        "out": "{'done': True}",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {} in task. ",
+          "Store True in task[\"done\"]. ",
+          "Display task. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Start with an empty dictionary."
+          ],
+          [
+            "Task",
+            "Add a key called \"done\" with the Boolean value True."
+          ],
+          [
+            "Print",
+            "the entire updated dictionary."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Start with an empty dictionary."
+        ],
+        [
+          "Task",
+          "Add a key called \"done\" with the Boolean value False."
+        ],
+        [
+          "Print",
+          "the entire updated dictionary."
+        ]
+      ],
+      "id": "python-08-02"
+    },
+    {
+      "title": "Update a score",
+      "prompt": "Given — A dictionary has a \"score\" of 60.\nTask — Change that key’s value to 80 and read it back.\nPrint — only the updated score.",
+      "answer": "data = {\"score\": 60}\ndata[\"score\"] = 80\nprint(data[\"score\"])",
+      "why": "Assign to the same key to replace its value. The example prints 80.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "80",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"score\": 60} in data. ",
+        "Store 80 in data[\"score\"]. ",
+        "Display data[\"score\"]. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Update a score",
+        "prompt": "Given — A dictionary has a \"score\" of 60.\nTask — Change that key’s value to 93 and read it back.\nPrint — only the updated score.",
+        "answer": "data = {\"score\": 60}\ndata[\"score\"] = 93\nprint(data[\"score\"])",
+        "why": "Assign to the same key to replace its value. The example prints 93.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "93",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"score\": 60} in data. ",
+          "Store 93 in data[\"score\"]. ",
+          "Display data[\"score\"]. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A dictionary has a \"score\" of 60."
+          ],
+          [
+            "Task",
+            "Change that key’s value to 93 and read it back."
+          ],
+          [
+            "Print",
+            "only the updated score."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A dictionary has a \"score\" of 60."
+        ],
+        [
+          "Task",
+          "Change that key’s value to 80 and read it back."
+        ],
+        [
+          "Print",
+          "only the updated score."
+        ]
+      ],
+      "id": "python-08-03"
+    },
+    {
+      "title": "Missing field",
+      "prompt": "Given — The user dictionary is empty.\nTask — Look up \"city\" with get. Use \"Unknown\" as the fallback text if the key is absent.\nPrint — the returned text.",
+      "answer": "user = {}\nprint(user.get(\"city\", \"Unknown\"))",
+      "why": "get returns a default instead of raising KeyError. The example prints Unknown.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "Unknown",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {} in user. ",
+        "Display user.get(\"city\", \"Unknown\"). get returns a default instead of raising KeyError."
+      ],
+      "variation": {
+        "title": "Missing field",
+        "prompt": "Given — The user dictionary is empty.\nTask — Look up \"city\" with get. Use \"Manila\" as the fallback text if the key is absent.\nPrint — the returned text.",
+        "answer": "user = {}\nprint(user.get(\"city\", \"Manila\"))",
+        "why": "get returns a default instead of raising KeyError. The example prints Manila.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "Manila",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {} in user. ",
+          "Display user.get(\"city\", \"Manila\"). get returns a default instead of raising KeyError."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The user dictionary is empty."
+          ],
+          [
+            "Task",
+            "Look up \"city\" with get. Use \"Manila\" as the fallback text if the key is absent."
+          ],
+          [
+            "Print",
+            "the returned text."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The user dictionary is empty."
+        ],
+        [
+          "Task",
+          "Look up \"city\" with get. Use \"Unknown\" as the fallback text if the key is absent."
+        ],
+        [
+          "Print",
+          "the returned text."
+        ]
+      ],
+      "id": "python-08-04"
+    },
+    {
+      "title": "Check a key",
+      "prompt": "Given — The dictionary {\"id\": 4}.\nTask — Use a membership test to check if the key \"id\" exists.\nPrint — True or False.",
+      "answer": "task = {\"id\": 4}\nprint(\"id\" in task)",
+      "why": "Membership checks dictionary keys. The example prints True.",
+      "rule": "Compare",
+      "test": "",
+      "out": "True",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"id\": 4} in task. ",
+        "Display \"id\" in task. Membership checks dictionary keys."
+      ],
+      "variation": {
+        "title": "Check a key",
+        "prompt": "Given — The dictionary {\"id\": 8}.\nTask — Use a membership test to check if the key \"id\" exists.\nPrint — True or False.",
+        "answer": "task = {\"id\": 8}\nprint(\"id\" in task)",
+        "why": "Membership checks dictionary keys. The example prints True.",
+        "rule": "Compare",
+        "test": "",
+        "out": "True",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"id\": 8} in task. ",
+          "Display \"id\" in task. Membership checks dictionary keys."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The dictionary {\"id\": 8}."
+          ],
+          [
+            "Task",
+            "Use a membership test to check if the key \"id\" exists."
+          ],
+          [
+            "Print",
+            "True or False."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The dictionary {\"id\": 4}."
+        ],
+        [
+          "Task",
+          "Use a membership test to check if the key \"id\" exists."
+        ],
+        [
+          "Print",
+          "True or False."
+        ]
+      ],
+      "id": "python-08-05"
+    },
+    {
+      "title": "Remove a field",
+      "prompt": "Given — The dictionary {\"id\": 5}.\nTask — Remove the key \"id\" with pop and keep the value it returns.\nPrint — only the removed value.",
+      "answer": "task = {\"id\": 5}\nprint(task.pop(\"id\"))",
+      "why": "pop removes the key and returns its old value. The example prints 5.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "5",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"id\": 5} in task. ",
+        "Display task.pop(\"id\"). pop removes the key and returns its old value."
+      ],
+      "variation": {
+        "title": "Remove a field",
+        "prompt": "Given — The dictionary {\"id\": 11}.\nTask — Remove the key \"id\" with pop and keep the value it returns.\nPrint — only the removed value.",
+        "answer": "task = {\"id\": 11}\nprint(task.pop(\"id\"))",
+        "why": "pop removes the key and returns its old value. The example prints 11.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "11",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"id\": 11} in task. ",
+          "Display task.pop(\"id\"). pop removes the key and returns its old value."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The dictionary {\"id\": 11}."
+          ],
+          [
+            "Task",
+            "Remove the key \"id\" with pop and keep the value it returns."
+          ],
+          [
+            "Print",
+            "only the removed value."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The dictionary {\"id\": 5}."
+        ],
+        [
+          "Task",
+          "Remove the key \"id\" with pop and keep the value it returns."
+        ],
+        [
+          "Print",
+          "only the removed value."
+        ]
+      ],
+      "id": "python-08-06"
+    },
+    {
+      "title": "Sum values",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — Ana scored 7 and Ben scored 9.\nTask — Store their scores in a dictionary keyed by name. Add the numeric values, not the names.\nPrint — the combined score.",
+      "answer": "scores = {\"Ana\": 7, \"Ben\": 9}\nprint(sum(scores.values()))",
+      "why": "values exposes the stored scores. The example prints 16.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "16",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"Ana\": 7, \"Ben\": 9} in scores. ",
+        "Display sum(scores.values()). values exposes the stored scores."
+      ],
+      "starter": "scores = {\"Ana\": 7, \"Ben\": 9}\nprint(sum(scores.keys()))",
+      "variation": {
+        "title": "Sum values",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — Ana scored 7 and Ben scored 14.\nTask — Store their scores in a dictionary keyed by name. Add the numeric values, not the names.\nPrint — the combined score.",
+        "answer": "scores = {\"Ana\": 7, \"Ben\": 14}\nprint(sum(scores.values()))",
+        "why": "values exposes the stored scores. The example prints 21.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "21",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"Ana\": 7, \"Ben\": 14} in scores. ",
+          "Display sum(scores.values()). values exposes the stored scores."
+        ],
+        "starter": "scores = {\"Ana\": 7, \"Ben\": 14}\nprint(sum(scores.keys()))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "Ana scored 7 and Ben scored 14."
+          ],
+          [
+            "Task",
+            "Store their scores in a dictionary keyed by name. Add the numeric values, not the names."
+          ],
+          [
+            "Print",
+            "the combined score."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "Ana scored 7 and Ben scored 9."
+        ],
+        [
+          "Task",
+          "Store their scores in a dictionary keyed by name. Add the numeric values, not the names."
+        ],
+        [
+          "Print",
+          "the combined score."
+        ]
+      ],
+      "id": "python-08-07"
+    },
+    {
+      "title": "Nested profile",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The object {\"user\": {\"name\": \"Ana\"}}.\nTask — Read the nested user dictionary and then its name field.\nPrint — the name alone.",
+      "answer": "data = {\"user\": {\"name\": \"Ana\"}}\nprint(data[\"user\"][\"name\"])",
+      "why": "Each lookup moves one level deeper. The example prints Ana.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "Ana",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {\"user\": {\"name\": \"Ana\"}} in data. ",
+        "Display data[\"user\"][\"name\"]. Each lookup moves one level deeper."
+      ],
+      "starter": "data = {\"user\": {\"name\": \"Ana\"}}\nprint(data[\"name\"])",
+      "variation": {
+        "title": "Nested profile",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The object {\"user\": {\"name\": \"Mia\"}}.\nTask — Read the nested user dictionary and then its name field.\nPrint — the name alone.",
+        "answer": "data = {\"user\": {\"name\": \"Mia\"}}\nprint(data[\"user\"][\"name\"])",
+        "why": "Each lookup moves one level deeper. The example prints Mia.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "Mia",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {\"user\": {\"name\": \"Mia\"}} in data. ",
+          "Display data[\"user\"][\"name\"]. Each lookup moves one level deeper."
+        ],
+        "starter": "data = {\"user\": {\"name\": \"Mia\"}}\nprint(data[\"name\"])",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The object {\"user\": {\"name\": \"Mia\"}}."
+          ],
+          [
+            "Task",
+            "Read the nested user dictionary and then its name field."
+          ],
+          [
+            "Print",
+            "the name alone."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The object {\"user\": {\"name\": \"Ana\"}}."
+        ],
+        [
+          "Task",
+          "Read the nested user dictionary and then its name field."
+        ],
+        [
+          "Print",
+          "the name alone."
+        ]
+      ],
+      "id": "python-08-08"
+    },
+    {
+      "title": "Read a response",
+      "prompt": "Given — A list containing one dictionary, {\"title\": \"Git\"}.\nTask — Select the first record in the list and read its title field.\nPrint — only the title.",
+      "answer": "tasks = [{\"title\": \"Git\"}]\nprint(tasks[0][\"title\"])",
+      "why": "Index the list first and then select the key. The example prints Git.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "Git",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store [{\"title\": \"Git\"}] in tasks. ",
+        "Display tasks[0][\"title\"]. Index the list first and then select the key."
+      ],
+      "variation": {
+        "title": "Read a response",
+        "prompt": "Given — A list containing one dictionary, {\"title\": \"CSS\"}.\nTask — Select the first record in the list and read its title field.\nPrint — only the title.",
+        "answer": "tasks = [{\"title\": \"CSS\"}]\nprint(tasks[0][\"title\"])",
+        "why": "Index the list first and then select the key. The example prints CSS.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "CSS",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store [{\"title\": \"CSS\"}] in tasks. ",
+          "Display tasks[0][\"title\"]. Index the list first and then select the key."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A list containing one dictionary, {\"title\": \"CSS\"}."
+          ],
+          [
+            "Task",
+            "Select the first record in the list and read its title field."
+          ],
+          [
+            "Print",
+            "only the title."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A list containing one dictionary, {\"title\": \"Git\"}."
+        ],
+        [
+          "Task",
+          "Select the first record in the list and read its title field."
+        ],
+        [
+          "Print",
+          "only the title."
+        ]
+      ],
+      "id": "python-08-09"
+    },
+    {
+      "title": "Count events",
+      "prompt": "Given — An empty dictionary of request counts and one incoming GET request.\nTask — Read the count for \"GET\" using get with a default of zero. Increase it by one and store it under the same key.\nPrint — the complete dictionary.",
+      "answer": "counts = {}\ncounts[\"GET\"] = counts.get(\"GET\", 0) + 1\nprint(counts)",
+      "why": "A default of zero handles the first occurrence. The example prints {'GET': 1}.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "{'GET': 1}",
+      "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+      "use": "Read fields from a JSON response after decoding it.",
+      "lines": [
+        "Store {} in counts. ",
+        "Store counts.get(\"GET\", 0) + 1 in counts[\"GET\"]. ",
+        "Display counts. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Count events",
+        "prompt": "Given — An empty dictionary of request counts and one incoming POST request.\nTask — Read the count for \"POST\" using get with a default of zero. Increase it by one and store it under the same key.\nPrint — the complete dictionary.",
+        "answer": "counts = {}\ncounts[\"POST\"] = counts.get(\"POST\", 0) + 1\nprint(counts)",
+        "why": "A default of zero handles the first occurrence. The example prints {'POST': 1}.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "{'POST': 1}",
+        "mistake": "Square brackets require an existing key. Use get with a fallback when a field is optional.",
+        "use": "Read fields from a JSON response after decoding it.",
+        "lines": [
+          "Store {} in counts. ",
+          "Store counts.get(\"POST\", 0) + 1 in counts[\"POST\"]. ",
+          "Display counts. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "An empty dictionary of request counts and one incoming POST request."
+          ],
+          [
+            "Task",
+            "Read the count for \"POST\" using get with a default of zero. Increase it by one and store it under the same key."
+          ],
+          [
+            "Print",
+            "the complete dictionary."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "An empty dictionary of request counts and one incoming GET request."
+        ],
+        [
+          "Task",
+          "Read the count for \"GET\" using get with a default of zero. Increase it by one and store it under the same key."
+        ],
+        [
+          "Print",
+          "the complete dictionary."
+        ]
+      ],
+      "id": "python-08-10"
+    }
+  ],
+  "id": "python-08",
+  "version": 1
+}

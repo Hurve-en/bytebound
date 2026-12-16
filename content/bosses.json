@@ -1,0 +1,146 @@
+[
+  {
+    "title": "Student grade processor",
+    "prompt": "Function — Define report(rows). Each input pair contains a student name and a score.\nValidate — Convert each score to a float. Skip invalid values and anything outside 0–100. Include valid failing scores in the average.\nReturn — A list of two items. First, the average rounded to two decimal places, or 0 if no scores are valid. Second, the list of names scoring at least 70, in input order.\nTest — Call report([(\"Ana\", \"90\"), (\"Ben\", 60), (\"Lee\", \"bad\")]) and print the returned list once.",
+    "answer": "def report(rows):\n    scores, passed = [], []\n    for name, raw in rows:\n        try:\n            score = float(raw)\n        except (TypeError, ValueError):\n            continue\n        if 0 <= score <= 100:\n            scores.append(score)\n            if score >= 70:\n                passed.append(name)\n    avg = sum(scores) / len(scores) if scores else 0\n    return [round(avg, 2), passed]\n\nprint(report([(\"Ana\", \"90\"), (\"Ben\", 60), (\"Lee\", \"bad\")]))",
+    "out": "[75.0, ['Ana']]",
+    "lines": [
+      "Take the names and raw scores together so their order is preserved.",
+      "Keep valid scores separate from passing names.",
+      "Unpack each pair into a name and a value.",
+      "Try converting text and numeric inputs the same way.",
+      "Keep decimal grades intact.",
+      "Handle missing and nonnumeric grades.",
+      "Skip this record and keep processing the others.",
+      "Reject out-of-range grades before calculating the average.",
+      "Include valid failing scores too.",
+      "Exactly 70 passes.",
+      "Add the name in the same order as the input.",
+      "Avoid division by zero for an empty class.",
+      "Round once, after calculating the average.",
+      "",
+      "Ana and Ben average 75. Only Ana passed."
+    ],
+    "why": "90 and 60 are valid, so their mean is 75. Lee has no numeric score and only Ana reaches 70.",
+    "mistake": "Include failing scores in the denominator. Ignore invalid records entirely.",
+    "use": "Prepare a class summary from an uploaded grade sheet.",
+    "cases": [
+      [
+        "report([])",
+        [
+          0,
+          []
+        ]
+      ],
+      [
+        "report([(\"Ada\",70),(\"Sam\",None),(\"Liz\",105),(\"Max\",\"82.5\"),(\"Ali\",-1)])",
+        [
+          76.25,
+          [
+            "Ada",
+            "Max"
+          ]
+        ]
+      ],
+      [
+        "report([(\"A\",1),(\"B\",1),(\"C\",0)])",
+        [
+          0.67,
+          []
+        ]
+      ]
+    ],
+    "rule": "FunctionDef",
+    "test": "",
+    "brief": [
+      [
+        "Function",
+        "Define report(rows). Each input pair contains a student name and a score."
+      ],
+      [
+        "Validate",
+        "Convert each score to a float. Skip invalid values and anything outside 0–100. Include valid failing scores in the average."
+      ],
+      [
+        "Return",
+        "A list of two items. First, the average rounded to two decimal places, or 0 if no scores are valid. Second, the list of names scoring at least 70, in input order."
+      ],
+      [
+        "Test",
+        "Call report([(\"Ana\", \"90\"), (\"Ben\", 60), (\"Lee\", \"bad\")]) and print the returned list once."
+      ]
+    ]
+  },
+  {
+    "title": "Paginated task client",
+    "prompt": "Function — Define collect(pages). The input is a dictionary mapping paths to response dictionaries.\nProcess — Start at /tasks. For each status 200 page, read the tasks in data. Keep titles where done is False, then follow next.\nStop — Stop at None, a repeated path, a missing page or a status other than 200. Keep the titles already found.\nReturn — A flat list of unfinished task titles in the order encountered. Use an empty list if none qualify.\nTest — Call collect({\"/tasks\": {\"status\": 200, \"data\": [{\"title\": \"Git\", \"done\": False}], \"next\": None}}) and print the returned list once.",
+    "answer": "def collect(pages):\n    path = \"/tasks\"\n    seen, titles = set(), []\n    while path and path not in seen:\n        seen.add(path)\n        page = pages.get(path)\n        if not page or page[\"status\"] != 200:\n            break\n        for task in page[\"data\"]:\n            if not task[\"done\"]:\n                titles.append(task[\"title\"])\n        path = page[\"next\"]\n    return titles\n\nprint(collect({\"/tasks\": {\"status\": 200, \"data\": [{\"title\": \"Git\", \"done\": False}], \"next\": None}}))",
+    "out": "['Git']",
+    "lines": [
+      "Accept an offline map of paths to responses.",
+      "Start at the collection endpoint.",
+      "Track visited pages separately from ordered output.",
+      "Stop on a missing link or a cycle.",
+      "Remember this link before following the next one.",
+      "An unknown link yields None.",
+      "Inspect the response before reading data.",
+      "Keep any results already collected.",
+      "Process the current page in server order.",
+      "Choose unfinished tasks only.",
+      "Keep the title, not the entire record.",
+      "Advance once per page, even if it has no tasks.",
+      "Return everything collected before the stopping condition.",
+      "",
+      "Git is unfinished and this response has no next link."
+    ],
+    "why": "The client filters each successful page before moving on. The example has one unfinished item and no second page.",
+    "mistake": "Always update the path outside the task loop. An empty page can still have a next link.",
+    "use": "Build a task dashboard that tolerates partial responses and repeated links.",
+    "cases": [
+      [
+        "collect({})",
+        []
+      ],
+      [
+        "collect({\"/tasks\":{\"status\":503}})",
+        []
+      ],
+      [
+        "collect({\"/tasks\":{\"status\":200,\"data\":[{\"title\":\"A\",\"done\":True}],\"next\":\"p\"},\"p\":{\"status\":200,\"data\":[{\"title\":\"B\",\"done\":False}],\"next\":\"/tasks\"}})",
+        [
+          "B"
+        ]
+      ],
+      [
+        "collect({\"/tasks\":{\"status\":200,\"data\":[{\"title\":\"A\",\"done\":False}],\"next\":\"bad\"},\"bad\":{\"status\":500}})",
+        [
+          "A"
+        ]
+      ]
+    ],
+    "rule": "FunctionDef",
+    "test": "",
+    "brief": [
+      [
+        "Function",
+        "Define collect(pages). The input is a dictionary mapping paths to response dictionaries."
+      ],
+      [
+        "Process",
+        "Start at /tasks. For each status 200 page, read the tasks in data. Keep titles where done is False, then follow next."
+      ],
+      [
+        "Stop",
+        "Stop at None, a repeated path, a missing page or a status other than 200. Keep the titles already found."
+      ],
+      [
+        "Return",
+        "A flat list of unfinished task titles in the order encountered. Use an empty list if none qualify."
+      ],
+      [
+        "Test",
+        "Call collect({\"/tasks\": {\"status\": 200, \"data\": [{\"title\": \"Git\", \"done\": False}], \"next\": None}}) and print the returned list once."
+      ]
+    ]
+  }
+]

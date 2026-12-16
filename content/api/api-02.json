@@ -1,0 +1,931 @@
+{
+  "name": "JSON & Python",
+  "items": [
+    {
+      "title": "Decode a JSON object",
+      "prompt": "Function — Define decode(body). Use the arguments so it also works with other inputs.\nReturn — A Python dictionary decoded from the JSON text. Use the json module.\nTest — Call decode('{\"id\":7}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef decode(body):\n    return json.loads(body)\n\nprint(decode('{\"id\":7}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define decode. Each call supplies values for body, in that order.",
+        "loads turns JSON text into a Python dictionary here.",
+        "Separate the function definition from the example call.",
+        "Run decode('{\"id\":7}') and display the returned value. The result here is {'id': 7}."
+      ],
+      "why": "loads turns JSON text into a Python dictionary here. The example returns {'id': 7}.",
+      "out": "{'id': 7}",
+      "cases": [
+        [
+          "decode('{\"id\":7}')",
+          {
+            "id": 7
+          }
+        ],
+        [
+          "decode('{\"id\":2}')",
+          {
+            "id": 2
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing decode('{\"id\":7}') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Decode a JSON object",
+        "prompt": "Function — Define decode(body). Use the arguments so it also works with other inputs.\nReturn — A Python dictionary decoded from the JSON text. Use the json module.\nTest — Call decode('{\"id\":2}') and print the returned value once, outside the function.",
+        "answer": "import json\ndef decode(body):\n    return json.loads(body)\n\nprint(decode('{\"id\":2}'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define decode. Each call supplies values for body, in that order.",
+          "loads turns JSON text into a Python dictionary here.",
+          "Separate the function definition from the example call.",
+          "Run decode('{\"id\":2}') and display the returned value. The result here is {'id': 2}."
+        ],
+        "why": "loads turns JSON text into a Python dictionary here. The example returns {'id': 2}.",
+        "out": "{'id': 2}",
+        "cases": [
+          [
+            "decode('{\"id\":2}')",
+            {
+              "id": 2
+            }
+          ],
+          [
+            "decode('{\"id\":7}')",
+            {
+              "id": 7
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing decode('{\"id\":2}') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define decode(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A Python dictionary decoded from the JSON text. Use the json module."
+          ],
+          [
+            "Test",
+            "Call decode('{\"id\":2}') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define decode(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A Python dictionary decoded from the JSON text. Use the json module."
+        ],
+        [
+          "Test",
+          "Call decode('{\"id\":7}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-01"
+    },
+    {
+      "title": "Read the title from JSON text",
+      "prompt": "Function — Define title(body). Use the arguments so it also works with other inputs.\nReturn — The \"title\" field after decoding the JSON string into a Python object.\nTest — Call title('{\"title\":\"Git\"}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef title(body):\n    return json.loads(body)['title']\n\nprint(title('{\"title\":\"Git\"}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define title. Each call supplies values for body, in that order.",
+        "Decode the string before looking up a named field.",
+        "Separate the function definition from the example call.",
+        "Run title('{\"title\":\"Git\"}') and display the returned value. The result here is Git."
+      ],
+      "why": "Decode the string before looking up a named field. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "title('{\"title\":\"Git\"}')",
+          "Git"
+        ],
+        [
+          "title('{\"title\":\"CSS\"}')",
+          "CSS"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing title('{\"title\":\"Git\"}') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Read the title from JSON text",
+        "prompt": "Function — Define title(body). Use the arguments so it also works with other inputs.\nReturn — The \"title\" field after decoding the JSON string into a Python object.\nTest — Call title('{\"title\":\"CSS\"}') and print the returned value once, outside the function.",
+        "answer": "import json\ndef title(body):\n    return json.loads(body)['title']\n\nprint(title('{\"title\":\"CSS\"}'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define title. Each call supplies values for body, in that order.",
+          "Decode the string before looking up a named field.",
+          "Separate the function definition from the example call.",
+          "Run title('{\"title\":\"CSS\"}') and display the returned value. The result here is CSS."
+        ],
+        "why": "Decode the string before looking up a named field. The example returns CSS.",
+        "out": "CSS",
+        "cases": [
+          [
+            "title('{\"title\":\"CSS\"}')",
+            "CSS"
+          ],
+          [
+            "title('{\"title\":\"Git\"}')",
+            "Git"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing title('{\"title\":\"CSS\"}') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define title(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"title\" field after decoding the JSON string into a Python object."
+          ],
+          [
+            "Test",
+            "Call title('{\"title\":\"CSS\"}') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define title(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"title\" field after decoding the JSON string into a Python object."
+        ],
+        [
+          "Test",
+          "Call title('{\"title\":\"Git\"}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-02"
+    },
+    {
+      "title": "Encode a Python dictionary as JSON",
+      "prompt": "Function — Define encode(task). Use the arguments so it also works with other inputs.\nReturn — A JSON string representing the dictionary. Use the standard json encoder’s default spacing.\nTest — Call encode({'id':4}) and print the returned value once, outside the function.",
+      "answer": "import json\ndef encode(task):\n    return json.dumps(task)\n\nprint(encode({'id':4}))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define encode. Each call supplies values for task, in that order.",
+        "dumps returns a JSON string and converts Python booleans to lowercase JSON literals.",
+        "Separate the function definition from the example call.",
+        "Run encode({'id':4}) and display the returned value. The result here is {\"id\": 4}."
+      ],
+      "why": "dumps returns a JSON string and converts Python booleans to lowercase JSON literals. The example returns {\"id\": 4}.",
+      "out": "{\"id\": 4}",
+      "cases": [
+        [
+          "encode({'id':4})",
+          "{\"id\": 4}"
+        ],
+        [
+          "encode({'done':True})",
+          "{\"done\": true}"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing encode({'id':4}) by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Encode a Python dictionary as JSON",
+        "prompt": "Function — Define encode(task). Use the arguments so it also works with other inputs.\nReturn — A JSON string representing the dictionary. Use the standard json encoder’s default spacing.\nTest — Call encode({'done':True}) and print the returned value once, outside the function.",
+        "answer": "import json\ndef encode(task):\n    return json.dumps(task)\n\nprint(encode({'done':True}))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define encode. Each call supplies values for task, in that order.",
+          "dumps returns a JSON string and converts Python booleans to lowercase JSON literals.",
+          "Separate the function definition from the example call.",
+          "Run encode({'done':True}) and display the returned value. The result here is {\"done\": true}."
+        ],
+        "why": "dumps returns a JSON string and converts Python booleans to lowercase JSON literals. The example returns {\"done\": true}.",
+        "out": "{\"done\": true}",
+        "cases": [
+          [
+            "encode({'done':True})",
+            "{\"done\": true}"
+          ],
+          [
+            "encode({'id':4})",
+            "{\"id\": 4}"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing encode({'done':True}) by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define encode(task). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A JSON string representing the dictionary. Use the standard json encoder’s default spacing."
+          ],
+          [
+            "Test",
+            "Call encode({'done':True}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define encode(task). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A JSON string representing the dictionary. Use the standard json encoder’s default spacing."
+        ],
+        [
+          "Test",
+          "Call encode({'id':4}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-03"
+    },
+    {
+      "title": "Read the done flag from JSON",
+      "prompt": "Function — Define done(body). Use the arguments so it also works with other inputs.\nReturn — The \"done\" field as a Python Boolean after decoding the JSON text.\nTest — Call done('{\"done\":false}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef done(body):\n    return json.loads(body)['done']\n\nprint(done('{\"done\":false}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define done. Each call supplies values for body, in that order.",
+        "JSON false and true become the Python values False and True.",
+        "Separate the function definition from the example call.",
+        "Run done('{\"done\":false}') and display the returned value. The result here is False."
+      ],
+      "why": "JSON false and true become the Python values False and True. The example returns False.",
+      "out": "False",
+      "cases": [
+        [
+          "done('{\"done\":false}')",
+          false
+        ],
+        [
+          "done('{\"done\":true}')",
+          true
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing done('{\"done\":false}') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Read the done flag from JSON",
+        "prompt": "Function — Define done(body). Use the arguments so it also works with other inputs.\nReturn — The \"done\" field as a Python Boolean after decoding the JSON text.\nTest — Call done('{\"done\":true}') and print the returned value once, outside the function.",
+        "answer": "import json\ndef done(body):\n    return json.loads(body)['done']\n\nprint(done('{\"done\":true}'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define done. Each call supplies values for body, in that order.",
+          "JSON false and true become the Python values False and True.",
+          "Separate the function definition from the example call.",
+          "Run done('{\"done\":true}') and display the returned value. The result here is True."
+        ],
+        "why": "JSON false and true become the Python values False and True. The example returns True.",
+        "out": "True",
+        "cases": [
+          [
+            "done('{\"done\":true}')",
+            true
+          ],
+          [
+            "done('{\"done\":false}')",
+            false
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing done('{\"done\":true}') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define done(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"done\" field as a Python Boolean after decoding the JSON text."
+          ],
+          [
+            "Test",
+            "Call done('{\"done\":true}') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define done(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"done\" field as a Python Boolean after decoding the JSON text."
+        ],
+        [
+          "Test",
+          "Call done('{\"done\":false}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-04"
+    },
+    {
+      "title": "Count objects in a JSON array",
+      "prompt": "Function — Define count(body). Use the arguments so it also works with other inputs.\nReturn — The number of records in the decoded JSON array. Count objects, not characters.\nTest — Call count('[{},{}]') and print the returned value once, outside the function.",
+      "answer": "import json\ndef count(body):\n    return len(json.loads(body))\n\nprint(count('[{},{}]'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define count. Each call supplies values for body, in that order.",
+        "Decode first so len counts items instead of characters.",
+        "Separate the function definition from the example call.",
+        "Run count('[{},{}]') and display the returned value. The result here is 2."
+      ],
+      "why": "Decode first so len counts items instead of characters. The example returns 2.",
+      "out": "2",
+      "cases": [
+        [
+          "count('[{},{}]')",
+          2
+        ],
+        [
+          "count('[]')",
+          0
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing count('[{},{}]') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Count objects in a JSON array",
+        "prompt": "Function — Define count(body). Use the arguments so it also works with other inputs.\nReturn — The number of records in the decoded JSON array. Count objects, not characters.\nTest — Call count('[]') and print the returned value once, outside the function.",
+        "answer": "import json\ndef count(body):\n    return len(json.loads(body))\n\nprint(count('[]'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define count. Each call supplies values for body, in that order.",
+          "Decode first so len counts items instead of characters.",
+          "Separate the function definition from the example call.",
+          "Run count('[]') and display the returned value. The result here is 0."
+        ],
+        "why": "Decode first so len counts items instead of characters. The example returns 0.",
+        "out": "0",
+        "cases": [
+          [
+            "count('[]')",
+            0
+          ],
+          [
+            "count('[{},{}]')",
+            2
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing count('[]') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define count(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The number of records in the decoded JSON array. Count objects, not characters."
+          ],
+          [
+            "Test",
+            "Call count('[]') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define count(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The number of records in the decoded JSON array. Count objects, not characters."
+        ],
+        [
+          "Test",
+          "Call count('[{},{}]') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-05"
+    },
+    {
+      "title": "Read the nested user name",
+      "prompt": "Function — Define owner(body). Use the arguments so it also works with other inputs.\nReturn — The value of \"name\" inside \"user\" after decoding the JSON text.\nTest — Call owner('{\"user\":{\"name\":\"Ana\"}}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef owner(body):\n    return json.loads(body)['user']['name']\n\nprint(owner('{\"user\":{\"name\":\"Ana\"}}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define owner. Each call supplies values for body, in that order.",
+        "The first lookup reaches the user object and the second reads its name.",
+        "Separate the function definition from the example call.",
+        "Run owner('{\"user\":{\"name\":\"Ana\"}}') and display the returned value. The result here is Ana."
+      ],
+      "why": "The first lookup reaches the user object and the second reads its name. The example returns Ana.",
+      "out": "Ana",
+      "cases": [
+        [
+          "owner('{\"user\":{\"name\":\"Ana\"}}')",
+          "Ana"
+        ],
+        [
+          "owner('{\"user\":{\"name\":\"Ben\"}}')",
+          "Ben"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing owner('{\"user\":{\"name\":\"Ana\"}}') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Read the nested user name",
+        "prompt": "Function — Define owner(body). Use the arguments so it also works with other inputs.\nReturn — The value of \"name\" inside \"user\" after decoding the JSON text.\nTest — Call owner('{\"user\":{\"name\":\"Ben\"}}') and print the returned value once, outside the function.",
+        "answer": "import json\ndef owner(body):\n    return json.loads(body)['user']['name']\n\nprint(owner('{\"user\":{\"name\":\"Ben\"}}'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define owner. Each call supplies values for body, in that order.",
+          "The first lookup reaches the user object and the second reads its name.",
+          "Separate the function definition from the example call.",
+          "Run owner('{\"user\":{\"name\":\"Ben\"}}') and display the returned value. The result here is Ben."
+        ],
+        "why": "The first lookup reaches the user object and the second reads its name. The example returns Ben.",
+        "out": "Ben",
+        "cases": [
+          [
+            "owner('{\"user\":{\"name\":\"Ben\"}}')",
+            "Ben"
+          ],
+          [
+            "owner('{\"user\":{\"name\":\"Ana\"}}')",
+            "Ana"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing owner('{\"user\":{\"name\":\"Ben\"}}') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define owner(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of \"name\" inside \"user\" after decoding the JSON text."
+          ],
+          [
+            "Test",
+            "Call owner('{\"user\":{\"name\":\"Ben\"}}') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define owner(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of \"name\" inside \"user\" after decoding the JSON text."
+        ],
+        [
+          "Test",
+          "Call owner('{\"user\":{\"name\":\"Ana\"}}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-06"
+    },
+    {
+      "title": "Return the ID or zero if missing",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define identifier(body). Use the arguments so it also works with other inputs.\nReturn — The \"id\" from the decoded JSON object, or the integer 0 if that key is missing.\nTest — Call identifier('{}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef identifier(body):\n    return json.loads(body).get('id',0)\n\nprint(identifier('{}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define identifier. Each call supplies values for body, in that order.",
+        "get supplies zero only when id is absent.",
+        "Separate the function definition from the example call.",
+        "Run identifier('{}') and display the returned value. The result here is 0."
+      ],
+      "why": "get supplies zero only when id is absent. The example returns 0.",
+      "out": "0",
+      "cases": [
+        [
+          "identifier('{}')",
+          0
+        ],
+        [
+          "identifier('{\"id\":8}')",
+          8
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "import json\ndef identifier(body):\n    return json.loads(body)['id']\n\nprint(identifier('{}'))",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Check the value returned by identifier before printing it.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Return the ID or zero if missing",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define identifier(body). Use the arguments so it also works with other inputs.\nReturn — The \"id\" from the decoded JSON object, or the integer 0 if that key is missing.\nTest — Call identifier('{\"id\":8}') and print the returned value once, outside the function.",
+        "answer": "import json\ndef identifier(body):\n    return json.loads(body).get('id',0)\n\nprint(identifier('{\"id\":8}'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define identifier. Each call supplies values for body, in that order.",
+          "get supplies zero only when id is absent.",
+          "Separate the function definition from the example call.",
+          "Run identifier('{\"id\":8}') and display the returned value. The result here is 8."
+        ],
+        "why": "get supplies zero only when id is absent. The example returns 8.",
+        "out": "8",
+        "cases": [
+          [
+            "identifier('{\"id\":8}')",
+            8
+          ],
+          [
+            "identifier('{}')",
+            0
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "import json\ndef identifier(body):\n    return json.loads(body)['id']\n\nprint(identifier('{\"id\":8}'))",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Check the value returned by identifier before printing it.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define identifier(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"id\" from the decoded JSON object, or the integer 0 if that key is missing."
+          ],
+          [
+            "Test",
+            "Call identifier('{\"id\":8}') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define identifier(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"id\" from the decoded JSON object, or the integer 0 if that key is missing."
+        ],
+        [
+          "Test",
+          "Call identifier('{}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-07"
+    },
+    {
+      "title": "Check if the JSON value is null",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define missing(body). Use the arguments so it also works with other inputs.\nReturn — True if the decoded value is null in JSON. Return False for other values, including zero.\nTest — Call missing('null') and print the returned value once, outside the function.",
+      "answer": "import json\ndef missing(body):\n    return json.loads(body) is None\n\nprint(missing('null'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define missing. Each call supplies values for body, in that order.",
+        "Python uses None for null. Zero represents an actual number.",
+        "Separate the function definition from the example call.",
+        "Run missing('null') and display the returned value. The result here is True."
+      ],
+      "why": "Python uses None for null. Zero represents an actual number. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "missing('null')",
+          true
+        ],
+        [
+          "missing('0')",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "import json\ndef missing(body):\n    return json.loads(body) == 'null'\n\nprint(missing('null'))",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Check the value returned by missing before printing it.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Check if the JSON value is null",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define missing(body). Use the arguments so it also works with other inputs.\nReturn — True if the decoded value is null in JSON. Return False for other values, including zero.\nTest — Call missing('0') and print the returned value once, outside the function.",
+        "answer": "import json\ndef missing(body):\n    return json.loads(body) is None\n\nprint(missing('0'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define missing. Each call supplies values for body, in that order.",
+          "Python uses None for null. Zero represents an actual number.",
+          "Separate the function definition from the example call.",
+          "Run missing('0') and display the returned value. The result here is False."
+        ],
+        "why": "Python uses None for null. Zero represents an actual number. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "missing('0')",
+            false
+          ],
+          [
+            "missing('null')",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "import json\ndef missing(body):\n    return json.loads(body) == 'null'\n\nprint(missing('0'))",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Check the value returned by missing before printing it.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define missing(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the decoded value is null in JSON. Return False for other values, including zero."
+          ],
+          [
+            "Test",
+            "Call missing('0') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define missing(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the decoded value is null in JSON. Return False for other values, including zero."
+        ],
+        [
+          "Test",
+          "Call missing('null') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-08"
+    },
+    {
+      "title": "Encode the title under the key title",
+      "prompt": "Function — Define payload(title). Use the arguments so it also works with other inputs.\nReturn — JSON text containing one key named \"title\" with the supplied string as its value. Use default JSON spacing.\nTest — Call payload('Read') and print the returned value once, outside the function.",
+      "answer": "import json\ndef payload(title):\n    return json.dumps({'title':title})\n\nprint(payload('Read'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define payload. Each call supplies values for title, in that order.",
+        "Build a dictionary first so the encoder quotes and escapes the title.",
+        "Separate the function definition from the example call.",
+        "Run payload('Read') and display the returned value. The result here is {\"title\": \"Read\"}."
+      ],
+      "why": "Build a dictionary first so the encoder quotes and escapes the title. The example returns {\"title\": \"Read\"}.",
+      "out": "{\"title\": \"Read\"}",
+      "cases": [
+        [
+          "payload('Read')",
+          "{\"title\": \"Read\"}"
+        ],
+        [
+          "payload('Walk')",
+          "{\"title\": \"Walk\"}"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing payload('Read') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Encode the title under the key title",
+        "prompt": "Function — Define payload(title). Use the arguments so it also works with other inputs.\nReturn — JSON text containing one key named \"title\" with the supplied string as its value. Use default JSON spacing.\nTest — Call payload('Walk') and print the returned value once, outside the function.",
+        "answer": "import json\ndef payload(title):\n    return json.dumps({'title':title})\n\nprint(payload('Walk'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define payload. Each call supplies values for title, in that order.",
+          "Build a dictionary first so the encoder quotes and escapes the title.",
+          "Separate the function definition from the example call.",
+          "Run payload('Walk') and display the returned value. The result here is {\"title\": \"Walk\"}."
+        ],
+        "why": "Build a dictionary first so the encoder quotes and escapes the title. The example returns {\"title\": \"Walk\"}.",
+        "out": "{\"title\": \"Walk\"}",
+        "cases": [
+          [
+            "payload('Walk')",
+            "{\"title\": \"Walk\"}"
+          ],
+          [
+            "payload('Read')",
+            "{\"title\": \"Read\"}"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing payload('Walk') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define payload(title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "JSON text containing one key named \"title\" with the supplied string as its value. Use default JSON spacing."
+          ],
+          [
+            "Test",
+            "Call payload('Walk') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define payload(title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "JSON text containing one key named \"title\" with the supplied string as its value. Use default JSON spacing."
+        ],
+        [
+          "Test",
+          "Call payload('Read') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-09"
+    },
+    {
+      "title": "Return all titles in a JSON task array",
+      "prompt": "Function — Define titles(body). Use the arguments so it also works with other inputs.\nReturn — A list of titles from a JSON array of task objects. Keep the original order.\nTest — Call titles('[{\"title\":\"Git\"}]') and print the returned value once, outside the function.",
+      "answer": "import json\ndef titles(body):\n    return [t['title'] for t in json.loads(body)]\n\nprint(titles('[{\"title\":\"Git\"}]'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define titles. Each call supplies values for body, in that order.",
+        "Decode the array once and collect the title of each object in order.",
+        "Separate the function definition from the example call.",
+        "Run titles('[{\"title\":\"Git\"}]') and display the returned value. The result here is ['Git']."
+      ],
+      "why": "Decode the array once and collect the title of each object in order. The example returns ['Git'].",
+      "out": "['Git']",
+      "cases": [
+        [
+          "titles('[{\"title\":\"Git\"}]')",
+          [
+            "Git"
+          ]
+        ],
+        [
+          "titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]')",
+          [
+            "API",
+            "CSS"
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing titles('[{\"title\":\"Git\"}]') by hand.",
+      "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+      "variation": {
+        "title": "Return all titles in a JSON task array",
+        "prompt": "Function — Define titles(body). Use the arguments so it also works with other inputs.\nReturn — A list of titles from a JSON array of task objects. Keep the original order.\nTest — Call titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]') and print the returned value once, outside the function.",
+        "answer": "import json\ndef titles(body):\n    return [t['title'] for t in json.loads(body)]\n\nprint(titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]'))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define titles. Each call supplies values for body, in that order.",
+          "Decode the array once and collect the title of each object in order.",
+          "Separate the function definition from the example call.",
+          "Run titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]') and display the returned value. The result here is ['API', 'CSS']."
+        ],
+        "why": "Decode the array once and collect the title of each object in order. The example returns ['API', 'CSS'].",
+        "out": "['API', 'CSS']",
+        "cases": [
+          [
+            "titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]')",
+            [
+              "API",
+              "CSS"
+            ]
+          ],
+          [
+            "titles('[{\"title\":\"Git\"}]')",
+            [
+              "Git"
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use loads for JSON text and dumps for Python objects. JSON keys need double quotes. Try tracing titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]') by hand.",
+        "use": "Decode an API response before displaying it in a task list. Encode edits before sending them back.",
+        "brief": [
+          [
+            "Function",
+            "Define titles(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A list of titles from a JSON array of task objects. Keep the original order."
+          ],
+          [
+            "Test",
+            "Call titles('[{\"title\":\"API\"},{\"title\":\"CSS\"}]') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define titles(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A list of titles from a JSON array of task objects. Keep the original order."
+        ],
+        [
+          "Test",
+          "Call titles('[{\"title\":\"Git\"}]') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-02-10"
+    }
+  ],
+  "id": "api-02",
+  "version": 1
+}

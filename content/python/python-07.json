@@ -1,0 +1,609 @@
+{
+  "name": "Sets",
+  "items": [
+    {
+      "title": "Unique values",
+      "prompt": "Given — The IDs are 1, 1 and 2.\nTask — Put the IDs in a set so duplicates count only once.\nPrint — the number of distinct IDs.",
+      "answer": "ids = {1, 1, 2}\nprint(len(ids))",
+      "why": "Sets store a value once. The example prints 2.",
+      "rule": "Set",
+      "test": "",
+      "out": "2",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Store {1, 1, 2} in ids. ",
+        "Display len(ids). Sets store a value once."
+      ],
+      "variation": {
+        "title": "Unique values",
+        "prompt": "Given — The IDs are 1, 2 and 3.\nTask — Put the IDs in a set so duplicates count only once.\nPrint — the number of distinct IDs.",
+        "answer": "ids = {1, 2, 3}\nprint(len(ids))",
+        "why": "Sets store a value once. The example prints 3.",
+        "rule": "Set",
+        "test": "",
+        "out": "3",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Store {1, 2, 3} in ids. ",
+          "Display len(ids). Sets store a value once."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The IDs are 1, 2 and 3."
+          ],
+          [
+            "Task",
+            "Put the IDs in a set so duplicates count only once."
+          ],
+          [
+            "Print",
+            "the number of distinct IDs."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The IDs are 1, 1 and 2."
+        ],
+        [
+          "Task",
+          "Put the IDs in a set so duplicates count only once."
+        ],
+        [
+          "Print",
+          "the number of distinct IDs."
+        ]
+      ],
+      "id": "python-07-01"
+    },
+    {
+      "title": "Add a member",
+      "prompt": "Given — The set {2}.\nTask — Add 4 to the set. Sort the members in ascending order for display.\nPrint — the sorted list.",
+      "answer": "ids = {2}\nids.add(4)\nprint(sorted(ids))",
+      "why": "Sorting makes the display order predictable. The example prints [2, 4].",
+      "rule": "Attribute",
+      "test": "",
+      "out": "[2, 4]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Store {2} in ids. ",
+        "Insert 4 if the set does not already contain it.",
+        "Display sorted(ids). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Add a member",
+        "prompt": "Given — The set {2}.\nTask — Add 9 to the set. Sort the members in ascending order for display.\nPrint — the sorted list.",
+        "answer": "ids = {2}\nids.add(9)\nprint(sorted(ids))",
+        "why": "Sorting makes the display order predictable. The example prints [2, 9].",
+        "rule": "Attribute",
+        "test": "",
+        "out": "[2, 9]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Store {2} in ids. ",
+          "Insert 9 if the set does not already contain it.",
+          "Display sorted(ids). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The set {2}."
+          ],
+          [
+            "Task",
+            "Add 9 to the set. Sort the members in ascending order for display."
+          ],
+          [
+            "Print",
+            "the sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The set {2}."
+        ],
+        [
+          "Task",
+          "Add 4 to the set. Sort the members in ascending order for display."
+        ],
+        [
+          "Print",
+          "the sorted list."
+        ]
+      ],
+      "id": "python-07-02"
+    },
+    {
+      "title": "Check membership",
+      "prompt": "Given — The available skills are {\"Git\", \"CSS\"}.\nTask — Use a membership test to check for \"Git\". Match capitalization exactly.\nPrint — True if present or False otherwise.",
+      "answer": "print(\"Git\" in {\"Git\", \"CSS\"})",
+      "why": "in returns a Boolean. The example prints True.",
+      "rule": "Compare",
+      "test": "",
+      "out": "True",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display \"Git\" in {\"Git\", \"CSS\"}. in returns a Boolean."
+      ],
+      "variation": {
+        "title": "Check membership",
+        "prompt": "Given — The available skills are {\"Git\", \"CSS\"}.\nTask — Use a membership test to check for \"API\". Match capitalization exactly.\nPrint — True if present or False otherwise.",
+        "answer": "print(\"API\" in {\"Git\", \"CSS\"})",
+        "why": "in returns a Boolean. The example prints False.",
+        "rule": "Compare",
+        "test": "",
+        "out": "False",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display \"API\" in {\"Git\", \"CSS\"}. in returns a Boolean."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The available skills are {\"Git\", \"CSS\"}."
+          ],
+          [
+            "Task",
+            "Use a membership test to check for \"API\". Match capitalization exactly."
+          ],
+          [
+            "Print",
+            "True if present or False otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The available skills are {\"Git\", \"CSS\"}."
+        ],
+        [
+          "Task",
+          "Use a membership test to check for \"Git\". Match capitalization exactly."
+        ],
+        [
+          "Print",
+          "True if present or False otherwise."
+        ]
+      ],
+      "id": "python-07-03"
+    },
+    {
+      "title": "Discard safely",
+      "prompt": "Given — The set {2, 3}.\nTask — Discard 9 if present, without raising an error when it is absent.\nPrint — the remaining members as a sorted list.",
+      "answer": "ids = {2, 3}\nids.discard(9)\nprint(sorted(ids))",
+      "why": "discard tolerates a missing member. The example prints [2, 3].",
+      "rule": "Attribute",
+      "test": "",
+      "out": "[2, 3]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Store {2, 3} in ids. ",
+        "Remove 9 if present. Missing values cause no error.",
+        "Display sorted(ids). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Discard safely",
+        "prompt": "Given — The set {2, 3}.\nTask — Discard 3 if present, without raising an error when it is absent.\nPrint — the remaining members as a sorted list.",
+        "answer": "ids = {2, 3}\nids.discard(3)\nprint(sorted(ids))",
+        "why": "discard tolerates a missing member. The example prints [2].",
+        "rule": "Attribute",
+        "test": "",
+        "out": "[2]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Store {2, 3} in ids. ",
+          "Remove 3 if present. Missing values cause no error.",
+          "Display sorted(ids). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The set {2, 3}."
+          ],
+          [
+            "Task",
+            "Discard 3 if present, without raising an error when it is absent."
+          ],
+          [
+            "Print",
+            "the remaining members as a sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The set {2, 3}."
+        ],
+        [
+          "Task",
+          "Discard 9 if present, without raising an error when it is absent."
+        ],
+        [
+          "Print",
+          "the remaining members as a sorted list."
+        ]
+      ],
+      "id": "python-07-04"
+    },
+    {
+      "title": "Combine skills",
+      "prompt": "Given — A = {1, 2} and B = {2, 3}.\nTask — Use a set operator to collect every value in either set. Keep each value once.\nPrint — the result as a sorted list.",
+      "answer": "print(sorted({1, 2} | {2, 3}))",
+      "why": "Union keeps values from either set. The example prints [1, 2, 3].",
+      "rule": "BinOp",
+      "test": "",
+      "out": "[1, 2, 3]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display sorted({1, 2} | {2, 3}). Union keeps values from either set."
+      ],
+      "variation": {
+        "title": "Combine skills",
+        "prompt": "Given — A = {1, 2} and B = {2, 5}.\nTask — Use a set operator to collect every value in either set. Keep each value once.\nPrint — the result as a sorted list.",
+        "answer": "print(sorted({1, 2} | {2, 5}))",
+        "why": "Union keeps values from either set. The example prints [1, 2, 5].",
+        "rule": "BinOp",
+        "test": "",
+        "out": "[1, 2, 5]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display sorted({1, 2} | {2, 5}). Union keeps values from either set."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A = {1, 2} and B = {2, 5}."
+          ],
+          [
+            "Task",
+            "Use a set operator to collect every value in either set. Keep each value once."
+          ],
+          [
+            "Print",
+            "the result as a sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A = {1, 2} and B = {2, 3}."
+        ],
+        [
+          "Task",
+          "Use a set operator to collect every value in either set. Keep each value once."
+        ],
+        [
+          "Print",
+          "the result as a sorted list."
+        ]
+      ],
+      "id": "python-07-05"
+    },
+    {
+      "title": "Common skills",
+      "prompt": "Given — A = {1, 2} and B = {2, 3}.\nTask — Use a set operator to keep only values that appear in both sets.\nPrint — the result as a sorted list.",
+      "answer": "print(sorted({1, 2} & {2, 3}))",
+      "why": "Intersection keeps shared members. The example prints [2].",
+      "rule": "BinOp",
+      "test": "",
+      "out": "[2]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display sorted({1, 2} & {2, 3}). Intersection keeps shared members."
+      ],
+      "variation": {
+        "title": "Common skills",
+        "prompt": "Given — A = {1, 4} and B = {4, 3}.\nTask — Use a set operator to keep only values that appear in both sets.\nPrint — the result as a sorted list.",
+        "answer": "print(sorted({1, 4} & {4, 3}))",
+        "why": "Intersection keeps shared members. The example prints [4].",
+        "rule": "BinOp",
+        "test": "",
+        "out": "[4]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display sorted({1, 4} & {4, 3}). Intersection keeps shared members."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A = {1, 4} and B = {4, 3}."
+          ],
+          [
+            "Task",
+            "Use a set operator to keep only values that appear in both sets."
+          ],
+          [
+            "Print",
+            "the result as a sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A = {1, 2} and B = {2, 3}."
+        ],
+        [
+          "Task",
+          "Use a set operator to keep only values that appear in both sets."
+        ],
+        [
+          "Print",
+          "the result as a sorted list."
+        ]
+      ],
+      "id": "python-07-06"
+    },
+    {
+      "title": "Missing tasks",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — A = {1, 2, 3} and B = {2}.\nTask — Use a set operator to keep items in A that are absent from B.\nPrint — the result as a sorted list.",
+      "answer": "print(sorted({1, 2, 3} - {2}))",
+      "why": "Difference is directional. The example prints [1, 3].",
+      "rule": "BinOp",
+      "test": "",
+      "out": "[1, 3]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display sorted({1, 2, 3} - {2}). Difference is directional."
+      ],
+      "starter": "print(sorted({1, 2, 3} & {2}))",
+      "variation": {
+        "title": "Missing tasks",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — A = {1, 2, 7} and B = {2}.\nTask — Use a set operator to keep items in A that are absent from B.\nPrint — the result as a sorted list.",
+        "answer": "print(sorted({1, 2, 7} - {2}))",
+        "why": "Difference is directional. The example prints [1, 7].",
+        "rule": "BinOp",
+        "test": "",
+        "out": "[1, 7]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display sorted({1, 2, 7} - {2}). Difference is directional."
+        ],
+        "starter": "print(sorted({1, 2, 7} & {2}))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "A = {1, 2, 7} and B = {2}."
+          ],
+          [
+            "Task",
+            "Use a set operator to keep items in A that are absent from B."
+          ],
+          [
+            "Print",
+            "the result as a sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "A = {1, 2, 3} and B = {2}."
+        ],
+        [
+          "Task",
+          "Use a set operator to keep items in A that are absent from B."
+        ],
+        [
+          "Print",
+          "the result as a sorted list."
+        ]
+      ],
+      "id": "python-07-07"
+    },
+    {
+      "title": "Exclusive items",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — A = {1, 2} and B = {2, 3}.\nTask — Use a set operator to keep values found in exactly one set. Exclude shared values.\nPrint — the result as a sorted list.",
+      "answer": "print(sorted({1, 2} ^ {2, 3}))",
+      "why": "Symmetric difference removes shared values. The example prints [1, 3].",
+      "rule": "BinOp",
+      "test": "",
+      "out": "[1, 3]",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display sorted({1, 2} ^ {2, 3}). Symmetric difference removes shared values."
+      ],
+      "starter": "print(sorted({1, 2} | {2, 3}))",
+      "variation": {
+        "title": "Exclusive items",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — A = {1, 2} and B = {2, 9}.\nTask — Use a set operator to keep values found in exactly one set. Exclude shared values.\nPrint — the result as a sorted list.",
+        "answer": "print(sorted({1, 2} ^ {2, 9}))",
+        "why": "Symmetric difference removes shared values. The example prints [1, 9].",
+        "rule": "BinOp",
+        "test": "",
+        "out": "[1, 9]",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display sorted({1, 2} ^ {2, 9}). Symmetric difference removes shared values."
+        ],
+        "starter": "print(sorted({1, 2} | {2, 9}))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "A = {1, 2} and B = {2, 9}."
+          ],
+          [
+            "Task",
+            "Use a set operator to keep values found in exactly one set. Exclude shared values."
+          ],
+          [
+            "Print",
+            "the result as a sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "A = {1, 2} and B = {2, 3}."
+        ],
+        [
+          "Task",
+          "Use a set operator to keep values found in exactly one set. Exclude shared values."
+        ],
+        [
+          "Print",
+          "the result as a sorted list."
+        ]
+      ],
+      "id": "python-07-08"
+    },
+    {
+      "title": "Subset test",
+      "prompt": "Given — A = {1, 2} and B = {1, 2, 3}.\nTask — Use a subset comparison to check whether every member of A also appears in B.\nPrint — True or False.",
+      "answer": "print({1, 2} <= {1, 2, 3})",
+      "why": "Every element on the left must appear on the right. The example prints True.",
+      "rule": "Compare",
+      "test": "",
+      "out": "True",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Display {1, 2} <= {1, 2, 3}. Every element on the left must appear on the right."
+      ],
+      "variation": {
+        "title": "Subset test",
+        "prompt": "Given — A = {1, 2} and B = {1, 3, 4}.\nTask — Use a subset comparison to check whether every member of A also appears in B.\nPrint — True or False.",
+        "answer": "print({1, 2} <= {1, 3, 4})",
+        "why": "Every element on the left must appear on the right. The example prints False.",
+        "rule": "Compare",
+        "test": "",
+        "out": "False",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Display {1, 2} <= {1, 3, 4}. Every element on the left must appear on the right."
+        ],
+        "brief": [
+          [
+            "Given",
+            "A = {1, 2} and B = {1, 3, 4}."
+          ],
+          [
+            "Task",
+            "Use a subset comparison to check whether every member of A also appears in B."
+          ],
+          [
+            "Print",
+            "True or False."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "A = {1, 2} and B = {1, 2, 3}."
+        ],
+        [
+          "Task",
+          "Use a subset comparison to check whether every member of A also appears in B."
+        ],
+        [
+          "Print",
+          "True or False."
+        ]
+      ],
+      "id": "python-07-09"
+    },
+    {
+      "title": "Duplicate detector",
+      "prompt": "Given — The list [7, 2, 7].\nTask — Compare the list length with the number of unique values in a set made from the list.\nPrint — True if any ID repeats or False otherwise.",
+      "answer": "ids = [7, 2, 7]\nprint(len(ids) != len(set(ids)))",
+      "why": "Duplicates disappear when you convert to a set. The example prints True.",
+      "rule": "Compare",
+      "test": "",
+      "out": "True",
+      "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+      "use": "Compare the permissions granted to two accounts.",
+      "lines": [
+        "Store [7, 2, 7] in ids. ",
+        "Display len(ids) != len(set(ids)). Duplicates disappear when you convert to a set."
+      ],
+      "variation": {
+        "title": "Duplicate detector",
+        "prompt": "Given — The list [7, 2, 9].\nTask — Compare the list length with the number of unique values in a set made from the list.\nPrint — True if any ID repeats or False otherwise.",
+        "answer": "ids = [7, 2, 9]\nprint(len(ids) != len(set(ids)))",
+        "why": "Duplicates disappear when you convert to a set. The example prints False.",
+        "rule": "Compare",
+        "test": "",
+        "out": "False",
+        "mistake": "A set removes duplicates and has no fixed display order. Sort it before comparing ordered output.",
+        "use": "Compare the permissions granted to two accounts.",
+        "lines": [
+          "Store [7, 2, 9] in ids. ",
+          "Display len(ids) != len(set(ids)). Duplicates disappear when you convert to a set."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [7, 2, 9]."
+          ],
+          [
+            "Task",
+            "Compare the list length with the number of unique values in a set made from the list."
+          ],
+          [
+            "Print",
+            "True if any ID repeats or False otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [7, 2, 7]."
+        ],
+        [
+          "Task",
+          "Compare the list length with the number of unique values in a set made from the list."
+        ],
+        [
+          "Print",
+          "True if any ID repeats or False otherwise."
+        ]
+      ],
+      "id": "python-07-10"
+    }
+  ],
+  "id": "python-07",
+  "version": 1
+}

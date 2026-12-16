@@ -1,0 +1,611 @@
+{
+  "name": "Strings & formatting",
+  "items": [
+    {
+      "title": "Say hello",
+      "prompt": "Given — The name is \"Ana\".\nTask — Use an f-string to greet the person. Start with Hi, add a comma and a space, then the name and an exclamation point.\nPrint — the greeting on one line.",
+      "answer": "name = \"Ana\"\nprint(f\"Hi, {name}!\")",
+      "why": "An f-string replaces the expression inside braces with its value. The example prints Hi, Ana!.",
+      "rule": "JoinedStr",
+      "test": "",
+      "out": "Hi, Ana!",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store \"Ana\" in name. ",
+        "Display f\"Hi, {name}!\". An f-string replaces the expression inside braces with its value."
+      ],
+      "variation": {
+        "title": "Say hello",
+        "prompt": "Given — The name is \"Bea\".\nTask — Use an f-string to greet the person. Start with Hi, add a comma and a space, then the name and an exclamation point.\nPrint — the greeting on one line.",
+        "answer": "name = \"Bea\"\nprint(f\"Hi, {name}!\")",
+        "why": "An f-string replaces the expression inside braces with its value. The example prints Hi, Bea!.",
+        "rule": "JoinedStr",
+        "test": "",
+        "out": "Hi, Bea!",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store \"Bea\" in name. ",
+          "Display f\"Hi, {name}!\". An f-string replaces the expression inside braces with its value."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The name is \"Bea\"."
+          ],
+          [
+            "Task",
+            "Use an f-string to greet the person. Start with Hi, add a comma and a space, then the name and an exclamation point."
+          ],
+          [
+            "Print",
+            "the greeting on one line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The name is \"Ana\"."
+        ],
+        [
+          "Task",
+          "Use an f-string to greet the person. Start with Hi, add a comma and a space, then the name and an exclamation point."
+        ],
+        [
+          "Print",
+          "the greeting on one line."
+        ]
+      ],
+      "id": "python-02-01"
+    },
+    {
+      "title": "Make a heading",
+      "prompt": "Given — The heading is \"python\".\nTask — Use a string method to change every letter to uppercase.\nPrint — just the converted heading.",
+      "answer": "print(\"python\".upper())",
+      "why": "upper returns a new string with capital letters. The example prints PYTHON.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "PYTHON",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Display \"python\".upper(). upper returns a new string with capital letters."
+      ],
+      "variation": {
+        "title": "Make a heading",
+        "prompt": "Given — The heading is \"coding\".\nTask — Use a string method to change every letter to uppercase.\nPrint — just the converted heading.",
+        "answer": "print(\"coding\".upper())",
+        "why": "upper returns a new string with capital letters. The example prints CODING.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "CODING",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Display \"coding\".upper(). upper returns a new string with capital letters."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The heading is \"coding\"."
+          ],
+          [
+            "Task",
+            "Use a string method to change every letter to uppercase."
+          ],
+          [
+            "Print",
+            "just the converted heading."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The heading is \"python\"."
+        ],
+        [
+          "Task",
+          "Use a string method to change every letter to uppercase."
+        ],
+        [
+          "Print",
+          "just the converted heading."
+        ]
+      ],
+      "id": "python-02-02"
+    },
+    {
+      "title": "Clean an input",
+      "prompt": "Given — The text is \"  Git  \" with two spaces at each end.\nTask — Remove the spaces at the beginning and end using a string method.\nPrint — the cleaned text without quotes.",
+      "answer": "print(\"  Git  \".strip())",
+      "why": "strip trims the edges and preserves spaces inside the text. The example prints Git.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "Git",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Display \"  Git  \".strip(). strip trims the edges and preserves spaces inside the text."
+      ],
+      "variation": {
+        "title": "Clean an input",
+        "prompt": "Given — The text is \"  Web  \" with two spaces at each end.\nTask — Remove the spaces at the beginning and end using a string method.\nPrint — the cleaned text without quotes.",
+        "answer": "print(\"  Web  \".strip())",
+        "why": "strip trims the edges and preserves spaces inside the text. The example prints Web.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "Web",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Display \"  Web  \".strip(). strip trims the edges and preserves spaces inside the text."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The text is \"  Web  \" with two spaces at each end."
+          ],
+          [
+            "Task",
+            "Remove the spaces at the beginning and end using a string method."
+          ],
+          [
+            "Print",
+            "the cleaned text without quotes."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The text is \"  Git  \" with two spaces at each end."
+        ],
+        [
+          "Task",
+          "Remove the spaces at the beginning and end using a string method."
+        ],
+        [
+          "Print",
+          "the cleaned text without quotes."
+        ]
+      ],
+      "id": "python-02-03"
+    },
+    {
+      "title": "First character",
+      "prompt": "Given — The word is \"Django\".\nTask — Use a string index to read its first character. Python starts counting positions at zero.\nPrint — just that character.",
+      "answer": "word = \"Django\"\nprint(word[0])",
+      "why": "The first index is zero. The example prints D.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "D",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store \"Django\" in word. ",
+        "Display word[0]. The first index is zero."
+      ],
+      "variation": {
+        "title": "First character",
+        "prompt": "Given — The word is \"Flask\".\nTask — Use a string index to read its first character. Python starts counting positions at zero.\nPrint — just that character.",
+        "answer": "word = \"Flask\"\nprint(word[0])",
+        "why": "The first index is zero. The example prints F.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "F",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store \"Flask\" in word. ",
+          "Display word[0]. The first index is zero."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The word is \"Flask\"."
+          ],
+          [
+            "Task",
+            "Use a string index to read its first character. Python starts counting positions at zero."
+          ],
+          [
+            "Print",
+            "just that character."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The word is \"Django\"."
+        ],
+        [
+          "Task",
+          "Use a string index to read its first character. Python starts counting positions at zero."
+        ],
+        [
+          "Print",
+          "just that character."
+        ]
+      ],
+      "id": "python-02-04"
+    },
+    {
+      "title": "Last character",
+      "prompt": "Given — The word is \"Python\".\nTask — Use a negative index to read the final character.\nPrint — just that character.",
+      "answer": "word = \"Python\"\nprint(word[-1])",
+      "why": "Negative indexes count from the right. The example prints n.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "n",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store \"Python\" in word. ",
+        "Display word[-1]. Negative indexes count from the right."
+      ],
+      "variation": {
+        "title": "Last character",
+        "prompt": "Given — The word is \"Flask\".\nTask — Use a negative index to read the final character.\nPrint — just that character.",
+        "answer": "word = \"Flask\"\nprint(word[-1])",
+        "why": "Negative indexes count from the right. The example prints k.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "k",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store \"Flask\" in word. ",
+          "Display word[-1]. Negative indexes count from the right."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The word is \"Flask\"."
+          ],
+          [
+            "Task",
+            "Use a negative index to read the final character."
+          ],
+          [
+            "Print",
+            "just that character."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The word is \"Python\"."
+        ],
+        [
+          "Task",
+          "Use a negative index to read the final character."
+        ],
+        [
+          "Print",
+          "just that character."
+        ]
+      ],
+      "id": "python-02-05"
+    },
+    {
+      "title": "Slice a word",
+      "prompt": "Given — The course label is \"CS50 Web\".\nTask — Use a slice to keep everything after the first space. Leave out the space itself.\nPrint — the last word only.",
+      "answer": "text = \"CS50 Web\"\nprint(text[5:])",
+      "why": "Index 5 is W. Leaving out the stop index includes the rest. The example prints Web.",
+      "rule": "Slice",
+      "test": "",
+      "out": "Web",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store \"CS50 Web\" in text. ",
+        "Display text[5:]. Index 5 is W. Leaving out the stop index includes the rest."
+      ],
+      "variation": {
+        "title": "Slice a word",
+        "prompt": "Given — The course label is \"CS50 API\".\nTask — Use a slice to keep everything after the first space. Leave out the space itself.\nPrint — the last word only.",
+        "answer": "text = \"CS50 API\"\nprint(text[5:])",
+        "why": "Index 5 is A. Leaving out the stop index includes the rest. The example prints API.",
+        "rule": "Slice",
+        "test": "",
+        "out": "API",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store \"CS50 API\" in text. ",
+          "Display text[5:]. Index 5 is A. Leaving out the stop index includes the rest."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The course label is \"CS50 API\"."
+          ],
+          [
+            "Task",
+            "Use a slice to keep everything after the first space. Leave out the space itself."
+          ],
+          [
+            "Print",
+            "the last word only."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The course label is \"CS50 Web\"."
+        ],
+        [
+          "Task",
+          "Use a slice to keep everything after the first space. Leave out the space itself."
+        ],
+        [
+          "Print",
+          "the last word only."
+        ]
+      ],
+      "id": "python-02-06"
+    },
+    {
+      "title": "Fix a label",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The label is \"Status: draft\".\nTask — Use a string method to replace the word draft with ready. Keep the rest of the label unchanged.\nPrint — the updated label.",
+      "answer": "label = \"Status: draft\"\nprint(label.replace(\"draft\", \"ready\"))",
+      "why": "replace returns the edited text. The example prints Status: ready.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "Status: ready",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store \"Status: draft\" in label. ",
+        "Display label.replace(\"draft\", \"ready\"). replace returns the edited text."
+      ],
+      "starter": "label = \"Status: draft\"\nprint(label.replace(\"ready\", \"draft\"))",
+      "variation": {
+        "title": "Fix a label",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The label is \"Status: draft\".\nTask — Use a string method to replace the word draft with live. Keep the rest of the label unchanged.\nPrint — the updated label.",
+        "answer": "label = \"Status: draft\"\nprint(label.replace(\"draft\", \"live\"))",
+        "why": "replace returns the edited text. The example prints Status: live.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "Status: live",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store \"Status: draft\" in label. ",
+          "Display label.replace(\"draft\", \"live\"). replace returns the edited text."
+        ],
+        "starter": "label = \"Status: draft\"\nprint(label.replace(\"live\", \"draft\"))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The label is \"Status: draft\"."
+          ],
+          [
+            "Task",
+            "Use a string method to replace the word draft with live. Keep the rest of the label unchanged."
+          ],
+          [
+            "Print",
+            "the updated label."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The label is \"Status: draft\"."
+        ],
+        [
+          "Task",
+          "Use a string method to replace the word draft with ready. Keep the rest of the label unchanged."
+        ],
+        [
+          "Print",
+          "the updated label."
+        ]
+      ],
+      "id": "python-02-07"
+    },
+    {
+      "title": "Split a path",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The path is \"api/tasks/7\".\nTask — Split the path at each slash. Keep the ID as text.\nPrint — one Python list of three strings.",
+      "answer": "print(\"api/tasks/7\".split(\"/\"))",
+      "why": "split turns one string into a list of parts. The example prints ['api', 'tasks', '7'].",
+      "rule": "Attribute",
+      "test": "",
+      "out": "['api', 'tasks', '7']",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Display \"api/tasks/7\".split(\"/\"). split turns one string into a list of parts."
+      ],
+      "starter": "print(\"api/tasks/7\".split(\"-\"))",
+      "variation": {
+        "title": "Split a path",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The path is \"api/notes/7\".\nTask — Split the path at each slash. Keep the ID as text.\nPrint — one Python list of three strings.",
+        "answer": "print(\"api/notes/7\".split(\"/\"))",
+        "why": "split turns one string into a list of parts. The example prints ['api', 'notes', '7'].",
+        "rule": "Attribute",
+        "test": "",
+        "out": "['api', 'notes', '7']",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Display \"api/notes/7\".split(\"/\"). split turns one string into a list of parts."
+        ],
+        "starter": "print(\"api/notes/7\".split(\"-\"))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The path is \"api/notes/7\"."
+          ],
+          [
+            "Task",
+            "Split the path at each slash. Keep the ID as text."
+          ],
+          [
+            "Print",
+            "one Python list of three strings."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The path is \"api/tasks/7\"."
+        ],
+        [
+          "Task",
+          "Split the path at each slash. Keep the ID as text."
+        ],
+        [
+          "Print",
+          "one Python list of three strings."
+        ]
+      ],
+      "id": "python-02-08"
+    },
+    {
+      "title": "Build a path",
+      "prompt": "Given — You have three strings in order, \"api\", \"tasks\" and \"7\".\nTask — Join the strings with one slash between adjacent parts. Leave off leading and trailing slashes.\nPrint — one path, without quotes.",
+      "answer": "parts = [\"api\", \"tasks\", \"7\"]\nprint(\"/\".join(parts))",
+      "why": "The string before join is the separator. The example prints api/tasks/7.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "api/tasks/7",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store [\"api\", \"tasks\", \"7\"] in parts. ",
+        "Display \"/\".join(parts). The string before join is the separator."
+      ],
+      "variation": {
+        "title": "Build a path",
+        "prompt": "Given — You have three strings in order, \"api\", \"users\" and \"7\".\nTask — Join the strings with one slash between adjacent parts. Leave off leading and trailing slashes.\nPrint — one path, without quotes.",
+        "answer": "parts = [\"api\", \"users\", \"7\"]\nprint(\"/\".join(parts))",
+        "why": "The string before join is the separator. The example prints api/users/7.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "api/users/7",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store [\"api\", \"users\", \"7\"] in parts. ",
+          "Display \"/\".join(parts). The string before join is the separator."
+        ],
+        "brief": [
+          [
+            "Given",
+            "You have three strings in order, \"api\", \"users\" and \"7\"."
+          ],
+          [
+            "Task",
+            "Join the strings with one slash between adjacent parts. Leave off leading and trailing slashes."
+          ],
+          [
+            "Print",
+            "one path, without quotes."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "You have three strings in order, \"api\", \"tasks\" and \"7\"."
+        ],
+        [
+          "Task",
+          "Join the strings with one slash between adjacent parts. Leave off leading and trailing slashes."
+        ],
+        [
+          "Print",
+          "one path, without quotes."
+        ]
+      ],
+      "id": "python-02-09"
+    },
+    {
+      "title": "Format a price",
+      "prompt": "Given — The price is 7.5.\nTask — Use an f-string to display the price with exactly two digits after the decimal point, including any trailing zero.\nPrint — only the formatted number.",
+      "answer": "price = 7.5\nprint(f\"{price:.2f}\")",
+      "why": "The format specifier .2f forces two digits after the decimal point. The example prints 7.50.",
+      "rule": "JoinedStr",
+      "test": "",
+      "out": "7.50",
+      "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+      "use": "Format labels, URLs and search terms for a web page.",
+      "lines": [
+        "Store 7.5 in price. ",
+        "Display f\"{price:.2f}\". The format specifier .2f forces two digits after the decimal point."
+      ],
+      "variation": {
+        "title": "Format a price",
+        "prompt": "Given — The price is 4.25.\nTask — Use an f-string to display the price with exactly two digits after the decimal point, including any trailing zero.\nPrint — only the formatted number.",
+        "answer": "price = 4.25\nprint(f\"{price:.2f}\")",
+        "why": "The format specifier .2f forces two digits after the decimal point. The example prints 4.25.",
+        "rule": "JoinedStr",
+        "test": "",
+        "out": "4.25",
+        "mistake": "Strings are immutable. Use the returned text rather than expecting a method to rewrite the original.",
+        "use": "Format labels, URLs and search terms for a web page.",
+        "lines": [
+          "Store 4.25 in price. ",
+          "Display f\"{price:.2f}\". The format specifier .2f forces two digits after the decimal point."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The price is 4.25."
+          ],
+          [
+            "Task",
+            "Use an f-string to display the price with exactly two digits after the decimal point, including any trailing zero."
+          ],
+          [
+            "Print",
+            "only the formatted number."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The price is 7.5."
+        ],
+        [
+          "Task",
+          "Use an f-string to display the price with exactly two digits after the decimal point, including any trailing zero."
+        ],
+        [
+          "Print",
+          "only the formatted number."
+        ]
+      ],
+      "id": "python-02-10"
+    }
+  ],
+  "id": "python-02",
+  "version": 1
+}

@@ -1,0 +1,921 @@
+{
+  "name": "Headers & credentials",
+  "items": [
+    {
+      "title": "Set the Accept header to the given format",
+      "prompt": "Function — Define accept(fmt). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"Accept\" whose value is the supplied format.\nTest — Call accept('application/json') and print the returned value once, outside the function.",
+      "answer": "def accept(fmt):\n    return {'Accept':fmt}\n\nprint(accept('application/json'))",
+      "lines": [
+        "Define accept. Each call supplies values for fmt, in that order.",
+        "The server can use this preference when choosing a response format.",
+        "Separate the function definition from the example call.",
+        "Run accept('application/json') and display the returned value. The result here is {'Accept': 'application/json'}."
+      ],
+      "why": "The server can use this preference when choosing a response format. The example returns {'Accept': 'application/json'}.",
+      "out": "{'Accept': 'application/json'}",
+      "cases": [
+        [
+          "accept('application/json')",
+          {
+            "Accept": "application/json"
+          }
+        ],
+        [
+          "accept('text/plain')",
+          {
+            "Accept": "text/plain"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing accept('application/json') by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Set the Accept header to the given format",
+        "prompt": "Function — Define accept(fmt). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"Accept\" whose value is the supplied format.\nTest — Call accept('text/plain') and print the returned value once, outside the function.",
+        "answer": "def accept(fmt):\n    return {'Accept':fmt}\n\nprint(accept('text/plain'))",
+        "lines": [
+          "Define accept. Each call supplies values for fmt, in that order.",
+          "The server can use this preference when choosing a response format.",
+          "Separate the function definition from the example call.",
+          "Run accept('text/plain') and display the returned value. The result here is {'Accept': 'text/plain'}."
+        ],
+        "why": "The server can use this preference when choosing a response format. The example returns {'Accept': 'text/plain'}.",
+        "out": "{'Accept': 'text/plain'}",
+        "cases": [
+          [
+            "accept('text/plain')",
+            {
+              "Accept": "text/plain"
+            }
+          ],
+          [
+            "accept('application/json')",
+            {
+              "Accept": "application/json"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing accept('text/plain') by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define accept(fmt). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with one key \"Accept\" whose value is the supplied format."
+          ],
+          [
+            "Test",
+            "Call accept('text/plain') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define accept(fmt). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with one key \"Accept\" whose value is the supplied format."
+        ],
+        [
+          "Test",
+          "Call accept('application/json') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-01"
+    },
+    {
+      "title": "Set Content-Type to the given media type",
+      "prompt": "Function — Define content(fmt). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"Content-Type\" whose value is the supplied media type.\nTest — Call content('application/json') and print the returned value once, outside the function.",
+      "answer": "def content(fmt):\n    return {'Content-Type':fmt}\n\nprint(content('application/json'))",
+      "lines": [
+        "Define content. Each call supplies values for fmt, in that order.",
+        "This header tells the recipient how to interpret the body.",
+        "Separate the function definition from the example call.",
+        "Run content('application/json') and display the returned value. The result here is {'Content-Type': 'application/json'}."
+      ],
+      "why": "This header tells the recipient how to interpret the body. The example returns {'Content-Type': 'application/json'}.",
+      "out": "{'Content-Type': 'application/json'}",
+      "cases": [
+        [
+          "content('application/json')",
+          {
+            "Content-Type": "application/json"
+          }
+        ],
+        [
+          "content('text/plain')",
+          {
+            "Content-Type": "text/plain"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing content('application/json') by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Set Content-Type to the given media type",
+        "prompt": "Function — Define content(fmt). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"Content-Type\" whose value is the supplied media type.\nTest — Call content('text/plain') and print the returned value once, outside the function.",
+        "answer": "def content(fmt):\n    return {'Content-Type':fmt}\n\nprint(content('text/plain'))",
+        "lines": [
+          "Define content. Each call supplies values for fmt, in that order.",
+          "This header tells the recipient how to interpret the body.",
+          "Separate the function definition from the example call.",
+          "Run content('text/plain') and display the returned value. The result here is {'Content-Type': 'text/plain'}."
+        ],
+        "why": "This header tells the recipient how to interpret the body. The example returns {'Content-Type': 'text/plain'}.",
+        "out": "{'Content-Type': 'text/plain'}",
+        "cases": [
+          [
+            "content('text/plain')",
+            {
+              "Content-Type": "text/plain"
+            }
+          ],
+          [
+            "content('application/json')",
+            {
+              "Content-Type": "application/json"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing content('text/plain') by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define content(fmt). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with one key \"Content-Type\" whose value is the supplied media type."
+          ],
+          [
+            "Test",
+            "Call content('text/plain') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define content(fmt). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with one key \"Content-Type\" whose value is the supplied media type."
+        ],
+        [
+          "Test",
+          "Call content('application/json') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-02"
+    },
+    {
+      "title": "Prefix a fictional token with Bearer and a space",
+      "prompt": "Function — Define bearer(token). Use the arguments so it also works with other inputs.\nReturn — A string with the word Bearer followed by one space and the fictional token.\nTest — Call bearer('demo-a') and print the returned value once, outside the function.",
+      "answer": "def bearer(token):\n    return 'Bearer ' + token\n\nprint(bearer('demo-a'))",
+      "lines": [
+        "Define bearer. Each call supplies values for token, in that order.",
+        "Bearer identifies the authentication scheme before the credential.",
+        "Separate the function definition from the example call.",
+        "Run bearer('demo-a') and display the returned value. The result here is Bearer demo-a."
+      ],
+      "why": "Bearer identifies the authentication scheme before the credential. The example returns Bearer demo-a.",
+      "out": "Bearer demo-a",
+      "cases": [
+        [
+          "bearer('demo-a')",
+          "Bearer demo-a"
+        ],
+        [
+          "bearer('demo-b')",
+          "Bearer demo-b"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing bearer('demo-a') by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Prefix a fictional token with Bearer and a space",
+        "prompt": "Function — Define bearer(token). Use the arguments so it also works with other inputs.\nReturn — A string with the word Bearer followed by one space and the fictional token.\nTest — Call bearer('demo-b') and print the returned value once, outside the function.",
+        "answer": "def bearer(token):\n    return 'Bearer ' + token\n\nprint(bearer('demo-b'))",
+        "lines": [
+          "Define bearer. Each call supplies values for token, in that order.",
+          "Bearer identifies the authentication scheme before the credential.",
+          "Separate the function definition from the example call.",
+          "Run bearer('demo-b') and display the returned value. The result here is Bearer demo-b."
+        ],
+        "why": "Bearer identifies the authentication scheme before the credential. The example returns Bearer demo-b.",
+        "out": "Bearer demo-b",
+        "cases": [
+          [
+            "bearer('demo-b')",
+            "Bearer demo-b"
+          ],
+          [
+            "bearer('demo-a')",
+            "Bearer demo-a"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing bearer('demo-b') by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define bearer(token). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A string with the word Bearer followed by one space and the fictional token."
+          ],
+          [
+            "Test",
+            "Call bearer('demo-b') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define bearer(token). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A string with the word Bearer followed by one space and the fictional token."
+        ],
+        [
+          "Test",
+          "Call bearer('demo-a') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-03"
+    },
+    {
+      "title": "Return an Authorization header for a fake bearer token",
+      "prompt": "Function — Define headers(token). Use the arguments so it also works with other inputs.\nReturn — A dictionary with the key \"Authorization\". Its value must be the word Bearer, one space and the fictional token.\nTest — Call headers('fake-1') and print the returned value once, outside the function.",
+      "answer": "def headers(token):\n    return {'Authorization':'Bearer '+token}\n\nprint(headers('fake-1'))",
+      "lines": [
+        "Define headers. Each call supplies values for token, in that order.",
+        "Place the simulated credential in a header instead of a URL.",
+        "Separate the function definition from the example call.",
+        "Run headers('fake-1') and display the returned value. The result here is {'Authorization': 'Bearer fake-1'}."
+      ],
+      "why": "Place the simulated credential in a header instead of a URL. The example returns {'Authorization': 'Bearer fake-1'}.",
+      "out": "{'Authorization': 'Bearer fake-1'}",
+      "cases": [
+        [
+          "headers('fake-1')",
+          {
+            "Authorization": "Bearer fake-1"
+          }
+        ],
+        [
+          "headers('fake-2')",
+          {
+            "Authorization": "Bearer fake-2"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing headers('fake-1') by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Return an Authorization header for a fake bearer token",
+        "prompt": "Function — Define headers(token). Use the arguments so it also works with other inputs.\nReturn — A dictionary with the key \"Authorization\". Its value must be the word Bearer, one space and the fictional token.\nTest — Call headers('fake-2') and print the returned value once, outside the function.",
+        "answer": "def headers(token):\n    return {'Authorization':'Bearer '+token}\n\nprint(headers('fake-2'))",
+        "lines": [
+          "Define headers. Each call supplies values for token, in that order.",
+          "Place the simulated credential in a header instead of a URL.",
+          "Separate the function definition from the example call.",
+          "Run headers('fake-2') and display the returned value. The result here is {'Authorization': 'Bearer fake-2'}."
+        ],
+        "why": "Place the simulated credential in a header instead of a URL. The example returns {'Authorization': 'Bearer fake-2'}.",
+        "out": "{'Authorization': 'Bearer fake-2'}",
+        "cases": [
+          [
+            "headers('fake-2')",
+            {
+              "Authorization": "Bearer fake-2"
+            }
+          ],
+          [
+            "headers('fake-1')",
+            {
+              "Authorization": "Bearer fake-1"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing headers('fake-2') by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define headers(token). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with the key \"Authorization\". Its value must be the word Bearer, one space and the fictional token."
+          ],
+          [
+            "Test",
+            "Call headers('fake-2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define headers(token). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with the key \"Authorization\". Its value must be the word Bearer, one space and the fictional token."
+        ],
+        [
+          "Test",
+          "Call headers('fake-1') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-04"
+    },
+    {
+      "title": "Check whether Authorization is present and nonempty",
+      "prompt": "Function — Define present(headers). Use the arguments so it also works with other inputs.\nReturn — True only if the Authorization header exists and its value is nonempty.\nTest — Call present({}) and print the returned value once, outside the function.",
+      "answer": "def present(headers):\n    return bool(headers.get('Authorization'))\n\nprint(present({}))",
+      "lines": [
+        "Define present. Each call supplies values for headers, in that order.",
+        "Presence alone does not prove that the token is valid.",
+        "Separate the function definition from the example call.",
+        "Run present({}) and display the returned value. The result here is False."
+      ],
+      "why": "Presence alone does not prove that the token is valid. The example returns False.",
+      "out": "False",
+      "cases": [
+        [
+          "present({})",
+          false
+        ],
+        [
+          "present({'Authorization':'Bearer demo'})",
+          true
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing present({}) by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Check whether Authorization is present and nonempty",
+        "prompt": "Function — Define present(headers). Use the arguments so it also works with other inputs.\nReturn — True only if the Authorization header exists and its value is nonempty.\nTest — Call present({'Authorization':'Bearer demo'}) and print the returned value once, outside the function.",
+        "answer": "def present(headers):\n    return bool(headers.get('Authorization'))\n\nprint(present({'Authorization':'Bearer demo'}))",
+        "lines": [
+          "Define present. Each call supplies values for headers, in that order.",
+          "Presence alone does not prove that the token is valid.",
+          "Separate the function definition from the example call.",
+          "Run present({'Authorization':'Bearer demo'}) and display the returned value. The result here is True."
+        ],
+        "why": "Presence alone does not prove that the token is valid. The example returns True.",
+        "out": "True",
+        "cases": [
+          [
+            "present({'Authorization':'Bearer demo'})",
+            true
+          ],
+          [
+            "present({})",
+            false
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing present({'Authorization':'Bearer demo'}) by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define present(headers). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only if the Authorization header exists and its value is nonempty."
+          ],
+          [
+            "Test",
+            "Call present({'Authorization':'Bearer demo'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define present(headers). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only if the Authorization header exists and its value is nonempty."
+        ],
+        [
+          "Test",
+          "Call present({}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-05"
+    },
+    {
+      "title": "Read Content-Type without any semicolon parameters",
+      "prompt": "Function — Define media(headers). Use the arguments so it also works with other inputs.\nReturn — The Content-Type value up to the first semicolon. If there is no semicolon, keep the full value.\nTest — Call media({'Content-Type':'text/plain; charset=utf-8'}) and print the returned value once, outside the function.",
+      "answer": "def media(headers):\n    return headers['Content-Type'].split(';')[0]\n\nprint(media({'Content-Type':'text/plain; charset=utf-8'}))",
+      "lines": [
+        "Define media. Each call supplies values for headers, in that order.",
+        "The media type comes before the first semicolon.",
+        "Separate the function definition from the example call.",
+        "Run media({'Content-Type':'text/plain; charset=utf-8'}) and display the returned value. The result here is text/plain."
+      ],
+      "why": "The media type comes before the first semicolon. The example returns text/plain.",
+      "out": "text/plain",
+      "cases": [
+        [
+          "media({'Content-Type':'text/plain; charset=utf-8'})",
+          "text/plain"
+        ],
+        [
+          "media({'Content-Type':'application/json'})",
+          "application/json"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing media({'Content-Type':'text/plain; charset=utf-8'}) by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Read Content-Type without any semicolon parameters",
+        "prompt": "Function — Define media(headers). Use the arguments so it also works with other inputs.\nReturn — The Content-Type value up to the first semicolon. If there is no semicolon, keep the full value.\nTest — Call media({'Content-Type':'application/json'}) and print the returned value once, outside the function.",
+        "answer": "def media(headers):\n    return headers['Content-Type'].split(';')[0]\n\nprint(media({'Content-Type':'application/json'}))",
+        "lines": [
+          "Define media. Each call supplies values for headers, in that order.",
+          "The media type comes before the first semicolon.",
+          "Separate the function definition from the example call.",
+          "Run media({'Content-Type':'application/json'}) and display the returned value. The result here is application/json."
+        ],
+        "why": "The media type comes before the first semicolon. The example returns application/json.",
+        "out": "application/json",
+        "cases": [
+          [
+            "media({'Content-Type':'application/json'})",
+            "application/json"
+          ],
+          [
+            "media({'Content-Type':'text/plain; charset=utf-8'})",
+            "text/plain"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing media({'Content-Type':'application/json'}) by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define media(headers). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The Content-Type value up to the first semicolon. If there is no semicolon, keep the full value."
+          ],
+          [
+            "Test",
+            "Call media({'Content-Type':'application/json'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define media(headers). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The Content-Type value up to the first semicolon. If there is no semicolon, keep the full value."
+        ],
+        [
+          "Test",
+          "Call media({'Content-Type':'text/plain; charset=utf-8'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-06"
+    },
+    {
+      "title": "Return 401 if credentials are missing and 200 otherwise in this mock",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define status(logged_in). Use the arguments so it also works with other inputs.\nReturn — The integer 200 when logged_in is True or 401 when it is False.\nTest — Call status(False) and print the returned value once, outside the function.",
+      "answer": "def status(logged_in):\n    return 200 if logged_in else 401\n\nprint(status(False))",
+      "lines": [
+        "Define status. Each call supplies values for logged_in, in that order.",
+        "The mock requests authentication when the caller has no credentials.",
+        "Separate the function definition from the example call.",
+        "Run status(False) and display the returned value. The result here is 401."
+      ],
+      "why": "The mock requests authentication when the caller has no credentials. The example returns 401.",
+      "out": "401",
+      "cases": [
+        [
+          "status(False)",
+          401
+        ],
+        [
+          "status(True)",
+          200
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def status(logged_in):\n    return 401 if logged_in else 200\n\nprint(status(False))",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Check the value returned by status before printing it.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Return 401 if credentials are missing and 200 otherwise in this mock",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define status(logged_in). Use the arguments so it also works with other inputs.\nReturn — The integer 200 when logged_in is True or 401 when it is False.\nTest — Call status(True) and print the returned value once, outside the function.",
+        "answer": "def status(logged_in):\n    return 200 if logged_in else 401\n\nprint(status(True))",
+        "lines": [
+          "Define status. Each call supplies values for logged_in, in that order.",
+          "The mock requests authentication when the caller has no credentials.",
+          "Separate the function definition from the example call.",
+          "Run status(True) and display the returned value. The result here is 200."
+        ],
+        "why": "The mock requests authentication when the caller has no credentials. The example returns 200.",
+        "out": "200",
+        "cases": [
+          [
+            "status(True)",
+            200
+          ],
+          [
+            "status(False)",
+            401
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def status(logged_in):\n    return 401 if logged_in else 200\n\nprint(status(True))",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Check the value returned by status before printing it.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define status(logged_in). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The integer 200 when logged_in is True or 401 when it is False."
+          ],
+          [
+            "Test",
+            "Call status(True) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define status(logged_in). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The integer 200 when logged_in is True or 401 when it is False."
+        ],
+        [
+          "Test",
+          "Call status(False) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-07"
+    },
+    {
+      "title": "Return 403 for a signed-in user lacking edit and 200 otherwise",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define permission(scopes). Use the arguments so it also works with other inputs.\nReturn — The integer 200 if the list contains \"edit\". A signed-in user without that permission gets 403.\nTest — Call permission(['read']) and print the returned value once, outside the function.",
+      "answer": "def permission(scopes):\n    return 200 if 'edit' in scopes else 403\n\nprint(permission(['read']))",
+      "lines": [
+        "Define permission. Each call supplies values for scopes, in that order.",
+        "A known user can still lack permission to edit.",
+        "Separate the function definition from the example call.",
+        "Run permission(['read']) and display the returned value. The result here is 403."
+      ],
+      "why": "A known user can still lack permission to edit. The example returns 403.",
+      "out": "403",
+      "cases": [
+        [
+          "permission(['read'])",
+          403
+        ],
+        [
+          "permission(['read','edit'])",
+          200
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def permission(scopes):\n    return 200 if 'read' in scopes else 403\n\nprint(permission(['read']))",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Check the value returned by permission before printing it.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Return 403 for a signed-in user lacking edit and 200 otherwise",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define permission(scopes). Use the arguments so it also works with other inputs.\nReturn — The integer 200 if the list contains \"edit\". A signed-in user without that permission gets 403.\nTest — Call permission(['read','edit']) and print the returned value once, outside the function.",
+        "answer": "def permission(scopes):\n    return 200 if 'edit' in scopes else 403\n\nprint(permission(['read','edit']))",
+        "lines": [
+          "Define permission. Each call supplies values for scopes, in that order.",
+          "A known user can still lack permission to edit.",
+          "Separate the function definition from the example call.",
+          "Run permission(['read','edit']) and display the returned value. The result here is 200."
+        ],
+        "why": "A known user can still lack permission to edit. The example returns 200.",
+        "out": "200",
+        "cases": [
+          [
+            "permission(['read','edit'])",
+            200
+          ],
+          [
+            "permission(['read'])",
+            403
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def permission(scopes):\n    return 200 if 'read' in scopes else 403\n\nprint(permission(['read','edit']))",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Check the value returned by permission before printing it.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define permission(scopes). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The integer 200 if the list contains \"edit\". A signed-in user without that permission gets 403."
+          ],
+          [
+            "Test",
+            "Call permission(['read','edit']) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define permission(scopes). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The integer 200 if the list contains \"edit\". A signed-in user without that permission gets 403."
+        ],
+        [
+          "Test",
+          "Call permission(['read']) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-08"
+    },
+    {
+      "title": "Read a request ID or return unknown",
+      "prompt": "Function — Define trace(headers). Use the arguments so it also works with other inputs.\nReturn — The value of \"X-Request-ID\" if present, otherwise the lowercase string \"unknown\".\nTest — Call trace({'X-Request-ID':'a7'}) and print the returned value once, outside the function.",
+      "answer": "def trace(headers):\n    return headers.get('X-Request-ID','unknown')\n\nprint(trace({'X-Request-ID':'a7'}))",
+      "lines": [
+        "Define trace. Each call supplies values for headers, in that order.",
+        "A request identifier connects a client report to server logs.",
+        "Separate the function definition from the example call.",
+        "Run trace({'X-Request-ID':'a7'}) and display the returned value. The result here is a7."
+      ],
+      "why": "A request identifier connects a client report to server logs. The example returns a7.",
+      "out": "a7",
+      "cases": [
+        [
+          "trace({'X-Request-ID':'a7'})",
+          "a7"
+        ],
+        [
+          "trace({})",
+          "unknown"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "The header may be absent. Use get with the exact fallback string \"unknown\".",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Read a request ID or return unknown",
+        "prompt": "Function — Define trace(headers). Use the arguments so it also works with other inputs.\nReturn — The value of \"X-Request-ID\" if present, otherwise the lowercase string \"unknown\".\nTest — Call trace({}) and print the returned value once, outside the function.",
+        "answer": "def trace(headers):\n    return headers.get('X-Request-ID','unknown')\n\nprint(trace({}))",
+        "lines": [
+          "Define trace. Each call supplies values for headers, in that order.",
+          "A request identifier connects a client report to server logs.",
+          "Separate the function definition from the example call.",
+          "Run trace({}) and display the returned value. The result here is unknown."
+        ],
+        "why": "A request identifier connects a client report to server logs. The example returns unknown.",
+        "out": "unknown",
+        "cases": [
+          [
+            "trace({})",
+            "unknown"
+          ],
+          [
+            "trace({'X-Request-ID':'a7'})",
+            "a7"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "The header may be absent. Use get with the exact fallback string \"unknown\".",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define trace(headers). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of \"X-Request-ID\" if present, otherwise the lowercase string \"unknown\"."
+          ],
+          [
+            "Test",
+            "Call trace({}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define trace(headers). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of \"X-Request-ID\" if present, otherwise the lowercase string \"unknown\"."
+        ],
+        [
+          "Test",
+          "Call trace({'X-Request-ID':'a7'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-09"
+    },
+    {
+      "title": "Return a copy of headers omitting Authorization",
+      "prompt": "Function — Define safe(headers). Use the arguments so it also works with other inputs.\nReturn — A new dictionary that preserves every header except the key \"Authorization\". Do not modify the original.\nTest — Call safe({'Authorization':'fake','Accept':'text/plain'}) and print the returned value once, outside the function.",
+      "answer": "def safe(headers):\n    return {k:v for k,v in headers.items() if k!='Authorization'}\n\nprint(safe({'Authorization':'fake','Accept':'text/plain'}))",
+      "lines": [
+        "Define safe. Each call supplies values for headers, in that order.",
+        "Filter the known credential key before sharing these example headers.",
+        "Separate the function definition from the example call.",
+        "Run safe({'Authorization':'fake','Accept':'text/plain'}) and display the returned value. The result here is {'Accept': 'text/plain'}."
+      ],
+      "why": "Filter the known credential key before sharing these example headers. The example returns {'Accept': 'text/plain'}.",
+      "out": "{'Accept': 'text/plain'}",
+      "cases": [
+        [
+          "safe({'Authorization':'fake','Accept':'text/plain'})",
+          {
+            "Accept": "text/plain"
+          }
+        ],
+        [
+          "safe({'Authorization':'demo'})",
+          {}
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing safe({'Authorization':'fake','Accept':'text/plain'}) by hand.",
+      "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+      "variation": {
+        "title": "Return a copy of headers omitting Authorization",
+        "prompt": "Function — Define safe(headers). Use the arguments so it also works with other inputs.\nReturn — A new dictionary that preserves every header except the key \"Authorization\". Do not modify the original.\nTest — Call safe({'Authorization':'demo'}) and print the returned value once, outside the function.",
+        "answer": "def safe(headers):\n    return {k:v for k,v in headers.items() if k!='Authorization'}\n\nprint(safe({'Authorization':'demo'}))",
+        "lines": [
+          "Define safe. Each call supplies values for headers, in that order.",
+          "Filter the known credential key before sharing these example headers.",
+          "Separate the function definition from the example call.",
+          "Run safe({'Authorization':'demo'}) and display the returned value. The result here is {}."
+        ],
+        "why": "Filter the known credential key before sharing these example headers. The example returns {}.",
+        "out": "{}",
+        "cases": [
+          [
+            "safe({'Authorization':'demo'})",
+            {}
+          ],
+          [
+            "safe({'Authorization':'fake','Accept':'text/plain'})",
+            {
+              "Accept": "text/plain"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Accept describes the desired response. Content-Type describes the body being sent. These examples use normalized header names. Try tracing safe({'Authorization':'demo'}) by hand.",
+        "use": "Prepare a client for a service that accepts JSON and uses fictional bearer tokens. Never paste real credentials here.",
+        "brief": [
+          [
+            "Function",
+            "Define safe(headers). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A new dictionary that preserves every header except the key \"Authorization\". Do not modify the original."
+          ],
+          [
+            "Test",
+            "Call safe({'Authorization':'demo'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define safe(headers). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A new dictionary that preserves every header except the key \"Authorization\". Do not modify the original."
+        ],
+        [
+          "Test",
+          "Call safe({'Authorization':'fake','Accept':'text/plain'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-05-10"
+    }
+  ],
+  "id": "api-05",
+  "version": 1
+}

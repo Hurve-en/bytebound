@@ -1,0 +1,607 @@
+{
+  "name": "Operators",
+  "items": [
+    {
+      "title": "Add points",
+      "prompt": "Given — You have 14 points and earn 8 more.\nTask — Use addition to calculate your new total.\nPrint — one whole number.",
+      "answer": "print(14 + 8)",
+      "why": "The plus operator adds numbers. The example prints 22.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "22",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 14 + 8. The plus operator adds numbers."
+      ],
+      "variation": {
+        "title": "Add points",
+        "prompt": "Given — You have 16 points and earn 8 more.\nTask — Use addition to calculate your new total.\nPrint — one whole number.",
+        "answer": "print(16 + 8)",
+        "why": "The plus operator adds numbers. The example prints 24.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "24",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 16 + 8. The plus operator adds numbers."
+        ],
+        "brief": [
+          [
+            "Given",
+            "You have 16 points and earn 8 more."
+          ],
+          [
+            "Task",
+            "Use addition to calculate your new total."
+          ],
+          [
+            "Print",
+            "one whole number."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "You have 14 points and earn 8 more."
+        ],
+        [
+          "Task",
+          "Use addition to calculate your new total."
+        ],
+        [
+          "Print",
+          "one whole number."
+        ]
+      ],
+      "id": "python-03-01"
+    },
+    {
+      "title": "Remaining tasks",
+      "prompt": "Given — You start with 20 tasks and finish 6.\nTask — Subtract the completed tasks from the starting count.\nPrint — the number still unfinished.",
+      "answer": "print(20 - 6)",
+      "why": "The left value is the starting total. The example prints 14.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "14",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 20 - 6. The left value is the starting total."
+      ],
+      "variation": {
+        "title": "Remaining tasks",
+        "prompt": "Given — You start with 30 tasks and finish 6.\nTask — Subtract the completed tasks from the starting count.\nPrint — the number still unfinished.",
+        "answer": "print(30 - 6)",
+        "why": "The left value is the starting total. The example prints 24.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "24",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 30 - 6. The left value is the starting total."
+        ],
+        "brief": [
+          [
+            "Given",
+            "You start with 30 tasks and finish 6."
+          ],
+          [
+            "Task",
+            "Subtract the completed tasks from the starting count."
+          ],
+          [
+            "Print",
+            "the number still unfinished."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "You start with 20 tasks and finish 6."
+        ],
+        [
+          "Task",
+          "Subtract the completed tasks from the starting count."
+        ],
+        [
+          "Print",
+          "the number still unfinished."
+        ]
+      ],
+      "id": "python-03-02"
+    },
+    {
+      "title": "Study minutes",
+      "prompt": "Given — You study for 4 sessions, each lasting 25 minutes.\nTask — Use multiplication to find the total time.\nPrint — the number of minutes without a label.",
+      "answer": "print(4 * 25)",
+      "why": "The asterisk multiplies numbers. The example prints 100.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "100",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 4 * 25. The asterisk multiplies numbers."
+      ],
+      "variation": {
+        "title": "Study minutes",
+        "prompt": "Given — You study for 4 sessions, each lasting 10 minutes.\nTask — Use multiplication to find the total time.\nPrint — the number of minutes without a label.",
+        "answer": "print(4 * 10)",
+        "why": "The asterisk multiplies numbers. The example prints 40.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "40",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 4 * 10. The asterisk multiplies numbers."
+        ],
+        "brief": [
+          [
+            "Given",
+            "You study for 4 sessions, each lasting 10 minutes."
+          ],
+          [
+            "Task",
+            "Use multiplication to find the total time."
+          ],
+          [
+            "Print",
+            "the number of minutes without a label."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "You study for 4 sessions, each lasting 25 minutes."
+        ],
+        [
+          "Task",
+          "Use multiplication to find the total time."
+        ],
+        [
+          "Print",
+          "the number of minutes without a label."
+        ]
+      ],
+      "id": "python-03-03"
+    },
+    {
+      "title": "Split evenly",
+      "prompt": "Given — Two people share 9 hours equally.\nTask — Use ordinary division. Keep any fractional hours.\nPrint — one person’s share as a decimal number.",
+      "answer": "print(9 / 2)",
+      "why": "A single slash returns a float. The example prints 4.5.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "4.5",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 9 / 2. A single slash returns a float."
+      ],
+      "variation": {
+        "title": "Split evenly",
+        "prompt": "Given — Two people share 13 hours equally.\nTask — Use ordinary division. Keep any fractional hours.\nPrint — one person’s share as a decimal number.",
+        "answer": "print(13 / 2)",
+        "why": "A single slash returns a float. The example prints 6.5.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "6.5",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 13 / 2. A single slash returns a float."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Two people share 13 hours equally."
+          ],
+          [
+            "Task",
+            "Use ordinary division. Keep any fractional hours."
+          ],
+          [
+            "Print",
+            "one person’s share as a decimal number."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Two people share 9 hours equally."
+        ],
+        [
+          "Task",
+          "Use ordinary division. Keep any fractional hours."
+        ],
+        [
+          "Print",
+          "one person’s share as a decimal number."
+        ]
+      ],
+      "id": "python-03-04"
+    },
+    {
+      "title": "Full groups",
+      "prompt": "Given — There are 19 people. Each group must contain exactly 4 people.\nTask — Use floor division to count only complete groups. Leave out anyone who cannot form a full group.\nPrint — the number of full groups, not the number of people.",
+      "answer": "print(19 // 4)",
+      "why": "Floor division rounds down. The example prints 4.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "4",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 19 // 4. Floor division rounds down."
+      ],
+      "variation": {
+        "title": "Full groups",
+        "prompt": "Given — There are 24 people. Each group must contain exactly 4 people.\nTask — Use floor division to count only complete groups. Leave out anyone who cannot form a full group.\nPrint — the number of full groups, not the number of people.",
+        "answer": "print(24 // 4)",
+        "why": "Floor division counts complete groups. The example prints 6.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "6",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 24 // 4. Floor division rounds down."
+        ],
+        "brief": [
+          [
+            "Given",
+            "There are 24 people. Each group must contain exactly 4 people."
+          ],
+          [
+            "Task",
+            "Use floor division to count only complete groups. Leave out anyone who cannot form a full group."
+          ],
+          [
+            "Print",
+            "the number of full groups, not the number of people."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "There are 19 people. Each group must contain exactly 4 people."
+        ],
+        [
+          "Task",
+          "Use floor division to count only complete groups. Leave out anyone who cannot form a full group."
+        ],
+        [
+          "Print",
+          "the number of full groups, not the number of people."
+        ]
+      ],
+      "id": "python-03-05"
+    },
+    {
+      "title": "Leftovers",
+      "prompt": "Given — You have 19 items. Pack 4 items in each full box.\nTask — Use the remainder operator to count the items left after filling as many boxes as possible.\nPrint — the number of unpacked items.",
+      "answer": "print(19 % 4)",
+      "why": "Modulo gives the remainder after division. The example prints 3.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "3",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 19 % 4. Modulo gives the remainder after division."
+      ],
+      "variation": {
+        "title": "Leftovers",
+        "prompt": "Given — You have 22 items. Pack 4 items in each full box.\nTask — Use the remainder operator to count the items left after filling as many boxes as possible.\nPrint — the number of unpacked items.",
+        "answer": "print(22 % 4)",
+        "why": "The remainder is what is left after forming full groups. The example prints 2.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "2",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 22 % 4. Modulo gives the remainder after division."
+        ],
+        "brief": [
+          [
+            "Given",
+            "You have 22 items. Pack 4 items in each full box."
+          ],
+          [
+            "Task",
+            "Use the remainder operator to count the items left after filling as many boxes as possible."
+          ],
+          [
+            "Print",
+            "the number of unpacked items."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "You have 19 items. Pack 4 items in each full box."
+        ],
+        [
+          "Task",
+          "Use the remainder operator to count the items left after filling as many boxes as possible."
+        ],
+        [
+          "Print",
+          "the number of unpacked items."
+        ]
+      ],
+      "id": "python-03-06"
+    },
+    {
+      "title": "Powers",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — Start with 2 and an exponent of 5.\nTask — Use exponentiation to multiply the starting number by itself five times.\nPrint — the resulting integer.",
+      "answer": "print(2 ** 5)",
+      "why": "Two asterisks mean exponentiation. The example prints 32.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "32",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 2 ** 5. Two asterisks mean exponentiation."
+      ],
+      "starter": "print(2 * 5)",
+      "variation": {
+        "title": "Powers",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — Start with 3 and an exponent of 5.\nTask — Use exponentiation to multiply the starting number by itself five times.\nPrint — the resulting integer.",
+        "answer": "print(3 ** 5)",
+        "why": "Multiply three by itself five times. The example prints 243.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "243",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 3 ** 5. Two asterisks mean exponentiation."
+        ],
+        "starter": "print(3 * 5)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "Start with 3 and an exponent of 5."
+          ],
+          [
+            "Task",
+            "Use exponentiation to multiply the starting number by itself five times."
+          ],
+          [
+            "Print",
+            "the resulting integer."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "Start with 2 and an exponent of 5."
+        ],
+        [
+          "Task",
+          "Use exponentiation to multiply the starting number by itself five times."
+        ],
+        [
+          "Print",
+          "the resulting integer."
+        ]
+      ],
+      "id": "python-03-07"
+    },
+    {
+      "title": "Passing score",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The student scored 70. The minimum passing score is 70.\nTask — Compare the score with the minimum. A score exactly equal to the minimum passes.\nPrint — True for a pass or False otherwise.",
+      "answer": "print(70 >= 70)",
+      "why": "The equals part includes the boundary. The example prints True.",
+      "rule": "Compare",
+      "test": "",
+      "out": "True",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Display 70 >= 70. The equals part includes the boundary."
+      ],
+      "starter": "print(70 > 70)",
+      "variation": {
+        "title": "Passing score",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The student scored 80. The minimum passing score is 80.\nTask — Compare the score with the minimum. A score exactly equal to the minimum passes.\nPrint — True for a pass or False otherwise.",
+        "answer": "print(80 >= 80)",
+        "why": "The comparison includes equality. The example prints True.",
+        "rule": "Compare",
+        "test": "",
+        "out": "True",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Display 80 >= 80. The equals part includes the boundary."
+        ],
+        "starter": "print(80 > 80)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The student scored 80. The minimum passing score is 80."
+          ],
+          [
+            "Task",
+            "Compare the score with the minimum. A score exactly equal to the minimum passes."
+          ],
+          [
+            "Print",
+            "True for a pass or False otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The student scored 70. The minimum passing score is 70."
+        ],
+        [
+          "Task",
+          "Compare the score with the minimum. A score exactly equal to the minimum passes."
+        ],
+        [
+          "Print",
+          "True for a pass or False otherwise."
+        ]
+      ],
+      "id": "python-03-08"
+    },
+    {
+      "title": "Both checks",
+      "prompt": "Given — The score is 82 and the work was submitted.\nTask — Use a Boolean expression with and. A student passes only if the score is at least 70 and the work was submitted.\nPrint — True or False.",
+      "answer": "score = 82\nsubmitted = True\nprint(score >= 70 and submitted)",
+      "why": "Both conditions must pass. The example prints True.",
+      "rule": "BoolOp",
+      "test": "",
+      "out": "True",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Store 82 in score. ",
+        "Store True in submitted. ",
+        "Display score >= 70 and submitted. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Both checks",
+        "prompt": "Given — The score is 65 and the work was submitted.\nTask — Use a Boolean expression with and. A student passes only if the score is at least 70 and the work was submitted.\nPrint — True or False.",
+        "answer": "score = 65\nsubmitted = True\nprint(score >= 70 and submitted)",
+        "why": "The score fails the threshold, so and evaluates to False. The example prints False.",
+        "rule": "BoolOp",
+        "test": "",
+        "out": "False",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Store 65 in score. ",
+          "Store True in submitted. ",
+          "Display score >= 70 and submitted. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The score is 65 and the work was submitted."
+          ],
+          [
+            "Task",
+            "Use a Boolean expression with and. A student passes only if the score is at least 70 and the work was submitted."
+          ],
+          [
+            "Print",
+            "True or False."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The score is 82 and the work was submitted."
+        ],
+        [
+          "Task",
+          "Use a Boolean expression with and. A student passes only if the score is at least 70 and the work was submitted."
+        ],
+        [
+          "Print",
+          "True or False."
+        ]
+      ],
+      "id": "python-03-09"
+    },
+    {
+      "title": "Access rule",
+      "prompt": "Given — The user is a member, is not an admin and is not blocked.\nTask — Allow all admins. For everyone else, allow access only if they are a member and are not blocked. Combine these rules in a Boolean expression.\nPrint — True if access is allowed or False otherwise.",
+      "answer": "admin = False\nmember = True\nblocked = False\nprint(admin or (member and not blocked))",
+      "why": "Parentheses show which checks belong together. The example prints True.",
+      "rule": "BoolOp",
+      "test": "",
+      "out": "True",
+      "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+      "use": "Compute totals, page counts and rules for displaying a button.",
+      "lines": [
+        "Store False in admin. ",
+        "Store True in member. ",
+        "Store False in blocked. ",
+        "Display admin or (member and not blocked). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Access rule",
+        "prompt": "Given — The user is a member, is not an admin and is blocked.\nTask — Allow all admins. For everyone else, allow access only if they are a member and are not blocked. Combine these rules in a Boolean expression.\nPrint — True if access is allowed or False otherwise.",
+        "answer": "admin = False\nmember = True\nblocked = True\nprint(admin or (member and not blocked))",
+        "why": "A blocked member needs admin access to pass this rule. The example prints False.",
+        "rule": "BoolOp",
+        "test": "",
+        "out": "False",
+        "mistake": "Check the operator and parentheses. A single * multiplies while ** raises a number to a power.",
+        "use": "Compute totals, page counts and rules for displaying a button.",
+        "lines": [
+          "Store False in admin. ",
+          "Store True in member. ",
+          "Store False in blocked. ",
+          "Display admin or (member and not blocked). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The user is a member, is not an admin and is blocked."
+          ],
+          [
+            "Task",
+            "Allow all admins. For everyone else, allow access only if they are a member and are not blocked. Combine these rules in a Boolean expression."
+          ],
+          [
+            "Print",
+            "True if access is allowed or False otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The user is a member, is not an admin and is not blocked."
+        ],
+        [
+          "Task",
+          "Allow all admins. For everyone else, allow access only if they are a member and are not blocked. Combine these rules in a Boolean expression."
+        ],
+        [
+          "Print",
+          "True if access is allowed or False otherwise."
+        ]
+      ],
+      "id": "python-03-10"
+    }
+  ],
+  "id": "python-03",
+  "version": 1
+}

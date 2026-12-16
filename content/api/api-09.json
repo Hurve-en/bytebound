@@ -1,0 +1,901 @@
+{
+  "name": "Reliability & retries",
+  "items": [
+    {
+      "title": "Check if elapsed time exceeds the deadline",
+      "prompt": "Function — Define late(elapsed, limit). Use the arguments so it also works with other inputs.\nReturn — True only if elapsed seconds exceed the allowed seconds. Equality counts as on time.\nTest — Call late(5, 3) and print the returned value once, outside the function.",
+      "answer": "def late(elapsed, limit):\n    return elapsed>limit\n\nprint(late(5, 3))",
+      "lines": [
+        "Define late. Each call supplies values for elapsed, limit, in that order.",
+        "Exceeding the allowed wait signals a slow operation.",
+        "Separate the function definition from the example call.",
+        "Run late(5, 3) and display the returned value. The result here is True."
+      ],
+      "why": "Exceeding the allowed wait signals a slow operation. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "late(5, 3)",
+          true
+        ],
+        [
+          "late(1, 2)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing late(5, 3) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Check if elapsed time exceeds the deadline",
+        "prompt": "Function — Define late(elapsed, limit). Use the arguments so it also works with other inputs.\nReturn — True only if elapsed seconds exceed the allowed seconds. Equality counts as on time.\nTest — Call late(1, 2) and print the returned value once, outside the function.",
+        "answer": "def late(elapsed, limit):\n    return elapsed>limit\n\nprint(late(1, 2))",
+        "lines": [
+          "Define late. Each call supplies values for elapsed, limit, in that order.",
+          "Exceeding the allowed wait signals a slow operation.",
+          "Separate the function definition from the example call.",
+          "Run late(1, 2) and display the returned value. The result here is False."
+        ],
+        "why": "Exceeding the allowed wait signals a slow operation. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "late(1, 2)",
+            false
+          ],
+          [
+            "late(5, 3)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing late(1, 2) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define late(elapsed, limit). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only if elapsed seconds exceed the allowed seconds. Equality counts as on time."
+          ],
+          [
+            "Test",
+            "Call late(1, 2) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define late(elapsed, limit). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only if elapsed seconds exceed the allowed seconds. Equality counts as on time."
+        ],
+        [
+          "Test",
+          "Call late(5, 3) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-01"
+    },
+    {
+      "title": "Build a dictionary with a timeout in seconds",
+      "prompt": "Function — Define options(seconds). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one \"timeout\" field holding the supplied number of seconds.\nTest — Call options(3) and print the returned value once, outside the function.",
+      "answer": "def options(seconds):\n    return {'timeout':seconds}\n\nprint(options(3))",
+      "lines": [
+        "Define options. Each call supplies values for seconds, in that order.",
+        "A client can use this setting to limit a wait.",
+        "Separate the function definition from the example call.",
+        "Run options(3) and display the returned value. The result here is {'timeout': 3}."
+      ],
+      "why": "A client can use this setting to limit a wait. The example returns {'timeout': 3}.",
+      "out": "{'timeout': 3}",
+      "cases": [
+        [
+          "options(3)",
+          {
+            "timeout": 3
+          }
+        ],
+        [
+          "options(8)",
+          {
+            "timeout": 8
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing options(3) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Build a dictionary with a timeout in seconds",
+        "prompt": "Function — Define options(seconds). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one \"timeout\" field holding the supplied number of seconds.\nTest — Call options(8) and print the returned value once, outside the function.",
+        "answer": "def options(seconds):\n    return {'timeout':seconds}\n\nprint(options(8))",
+        "lines": [
+          "Define options. Each call supplies values for seconds, in that order.",
+          "A client can use this setting to limit a wait.",
+          "Separate the function definition from the example call.",
+          "Run options(8) and display the returned value. The result here is {'timeout': 8}."
+        ],
+        "why": "A client can use this setting to limit a wait. The example returns {'timeout': 8}.",
+        "out": "{'timeout': 8}",
+        "cases": [
+          [
+            "options(8)",
+            {
+              "timeout": 8
+            }
+          ],
+          [
+            "options(3)",
+            {
+              "timeout": 3
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing options(8) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define options(seconds). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with one \"timeout\" field holding the supplied number of seconds."
+          ],
+          [
+            "Test",
+            "Call options(8) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define options(seconds). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with one \"timeout\" field holding the supplied number of seconds."
+        ],
+        [
+          "Test",
+          "Call options(3) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-02"
+    },
+    {
+      "title": "Parse Retry-After given as integer seconds",
+      "prompt": "Function — Define delay(headers). Use the arguments so it also works with other inputs.\nReturn — The value of \"Retry-After\" converted from a string of digits to an integer number of seconds.\nTest — Call delay({'Retry-After':'10'}) and print the returned value once, outside the function.",
+      "answer": "def delay(headers):\n    return int(headers['Retry-After'])\n\nprint(delay({'Retry-After':'10'}))",
+      "lines": [
+        "Define delay. Each call supplies values for headers, in that order.",
+        "This example uses the numeric form of the header. Convert the string before arithmetic.",
+        "Separate the function definition from the example call.",
+        "Run delay({'Retry-After':'10'}) and display the returned value. The result here is 10."
+      ],
+      "why": "This example uses the numeric form of the header. Convert the string before arithmetic. The example returns 10.",
+      "out": "10",
+      "cases": [
+        [
+          "delay({'Retry-After':'10'})",
+          10
+        ],
+        [
+          "delay({'Retry-After':'2'})",
+          2
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing delay({'Retry-After':'10'}) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Parse Retry-After given as integer seconds",
+        "prompt": "Function — Define delay(headers). Use the arguments so it also works with other inputs.\nReturn — The value of \"Retry-After\" converted from a string of digits to an integer number of seconds.\nTest — Call delay({'Retry-After':'2'}) and print the returned value once, outside the function.",
+        "answer": "def delay(headers):\n    return int(headers['Retry-After'])\n\nprint(delay({'Retry-After':'2'}))",
+        "lines": [
+          "Define delay. Each call supplies values for headers, in that order.",
+          "This example uses the numeric form of the header. Convert the string before arithmetic.",
+          "Separate the function definition from the example call.",
+          "Run delay({'Retry-After':'2'}) and display the returned value. The result here is 2."
+        ],
+        "why": "This example uses the numeric form of the header. Convert the string before arithmetic. The example returns 2.",
+        "out": "2",
+        "cases": [
+          [
+            "delay({'Retry-After':'2'})",
+            2
+          ],
+          [
+            "delay({'Retry-After':'10'})",
+            10
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing delay({'Retry-After':'2'}) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define delay(headers). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of \"Retry-After\" converted from a string of digits to an integer number of seconds."
+          ],
+          [
+            "Test",
+            "Call delay({'Retry-After':'2'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define delay(headers). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of \"Retry-After\" converted from a string of digits to an integer number of seconds."
+        ],
+        [
+          "Test",
+          "Call delay({'Retry-After':'10'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-03"
+    },
+    {
+      "title": "Double the delay starting at 1 for attempt zero",
+      "prompt": "Function — Define backoff(attempt). Use the arguments so it also works with other inputs.\nReturn — A delay in seconds. Attempt zero waits one second and each following attempt doubles the delay.\nTest — Call backoff(0) and print the returned value once, outside the function.",
+      "answer": "def backoff(attempt):\n    return 2**attempt\n\nprint(backoff(0))",
+      "lines": [
+        "Define backoff. Each call supplies values for attempt, in that order.",
+        "Powers of two make successive waits grow.",
+        "Separate the function definition from the example call.",
+        "Run backoff(0) and display the returned value. The result here is 1."
+      ],
+      "why": "Powers of two make successive waits grow. The example returns 1.",
+      "out": "1",
+      "cases": [
+        [
+          "backoff(0)",
+          1
+        ],
+        [
+          "backoff(3)",
+          8
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing backoff(0) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Double the delay starting at 1 for attempt zero",
+        "prompt": "Function — Define backoff(attempt). Use the arguments so it also works with other inputs.\nReturn — A delay in seconds. Attempt zero waits one second and each following attempt doubles the delay.\nTest — Call backoff(3) and print the returned value once, outside the function.",
+        "answer": "def backoff(attempt):\n    return 2**attempt\n\nprint(backoff(3))",
+        "lines": [
+          "Define backoff. Each call supplies values for attempt, in that order.",
+          "Powers of two make successive waits grow.",
+          "Separate the function definition from the example call.",
+          "Run backoff(3) and display the returned value. The result here is 8."
+        ],
+        "why": "Powers of two make successive waits grow. The example returns 8.",
+        "out": "8",
+        "cases": [
+          [
+            "backoff(3)",
+            8
+          ],
+          [
+            "backoff(0)",
+            1
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing backoff(3) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define backoff(attempt). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A delay in seconds. Attempt zero waits one second and each following attempt doubles the delay."
+          ],
+          [
+            "Test",
+            "Call backoff(3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define backoff(attempt). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A delay in seconds. Attempt zero waits one second and each following attempt doubles the delay."
+        ],
+        [
+          "Test",
+          "Call backoff(0) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-04"
+    },
+    {
+      "title": "Cap exponential delay at 30 seconds",
+      "prompt": "Function — Define bounded(attempt). Use the arguments so it also works with other inputs.\nReturn — The same doubling delay starting at one second for attempt zero, capped at 30 seconds.\nTest — Call bounded(2) and print the returned value once, outside the function.",
+      "answer": "def bounded(attempt):\n    return min(30,2**attempt)\n\nprint(bounded(2))",
+      "lines": [
+        "Define bounded. Each call supplies values for attempt, in that order.",
+        "The smaller value prevents the delay exceeding thirty seconds.",
+        "Separate the function definition from the example call.",
+        "Run bounded(2) and display the returned value. The result here is 4."
+      ],
+      "why": "The smaller value prevents the delay exceeding thirty seconds. The example returns 4.",
+      "out": "4",
+      "cases": [
+        [
+          "bounded(2)",
+          4
+        ],
+        [
+          "bounded(8)",
+          30
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing bounded(2) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Cap exponential delay at 30 seconds",
+        "prompt": "Function — Define bounded(attempt). Use the arguments so it also works with other inputs.\nReturn — The same doubling delay starting at one second for attempt zero, capped at 30 seconds.\nTest — Call bounded(8) and print the returned value once, outside the function.",
+        "answer": "def bounded(attempt):\n    return min(30,2**attempt)\n\nprint(bounded(8))",
+        "lines": [
+          "Define bounded. Each call supplies values for attempt, in that order.",
+          "The smaller value prevents the delay exceeding thirty seconds.",
+          "Separate the function definition from the example call.",
+          "Run bounded(8) and display the returned value. The result here is 30."
+        ],
+        "why": "The smaller value prevents the delay exceeding thirty seconds. The example returns 30.",
+        "out": "30",
+        "cases": [
+          [
+            "bounded(8)",
+            30
+          ],
+          [
+            "bounded(2)",
+            4
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing bounded(8) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define bounded(attempt). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The same doubling delay starting at one second for attempt zero, capped at 30 seconds."
+          ],
+          [
+            "Test",
+            "Call bounded(8) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define bounded(attempt). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The same doubling delay starting at one second for attempt zero, capped at 30 seconds."
+        ],
+        [
+          "Test",
+          "Call bounded(2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-05"
+    },
+    {
+      "title": "Check if used attempts are below the maximum",
+      "prompt": "Function — Define allowed(used, maximum). Use the arguments so it also works with other inputs.\nReturn — True while the number of used attempts is strictly below the maximum. At the limit return False.\nTest — Call allowed(2, 3) and print the returned value once, outside the function.",
+      "answer": "def allowed(used, maximum):\n    return used<maximum\n\nprint(allowed(2, 3))",
+      "lines": [
+        "Define allowed. Each call supplies values for used, maximum, in that order.",
+        "Equality means the full budget has already been used.",
+        "Separate the function definition from the example call.",
+        "Run allowed(2, 3) and display the returned value. The result here is True."
+      ],
+      "why": "Equality means the full budget has already been used. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "allowed(2, 3)",
+          true
+        ],
+        [
+          "allowed(3, 3)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing allowed(2, 3) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Check if used attempts are below the maximum",
+        "prompt": "Function — Define allowed(used, maximum). Use the arguments so it also works with other inputs.\nReturn — True while the number of used attempts is strictly below the maximum. At the limit return False.\nTest — Call allowed(3, 3) and print the returned value once, outside the function.",
+        "answer": "def allowed(used, maximum):\n    return used<maximum\n\nprint(allowed(3, 3))",
+        "lines": [
+          "Define allowed. Each call supplies values for used, maximum, in that order.",
+          "Equality means the full budget has already been used.",
+          "Separate the function definition from the example call.",
+          "Run allowed(3, 3) and display the returned value. The result here is False."
+        ],
+        "why": "Equality means the full budget has already been used. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "allowed(3, 3)",
+            false
+          ],
+          [
+            "allowed(2, 3)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing allowed(3, 3) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define allowed(used, maximum). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True while the number of used attempts is strictly below the maximum. At the limit return False."
+          ],
+          [
+            "Test",
+            "Call allowed(3, 3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define allowed(used, maximum). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True while the number of used attempts is strictly below the maximum. At the limit return False."
+        ],
+        [
+          "Test",
+          "Call allowed(2, 3) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-06"
+    },
+    {
+      "title": "Flag only 429 and 503 as temporary in this policy",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define temporary(status). Use the arguments so it also works with other inputs.\nReturn — True for codes 429 and 503 only. This client treats other codes as permanent failures.\nTest — Call temporary(503) and print the returned value once, outside the function.",
+      "answer": "def temporary(status):\n    return status in (429,503)\n\nprint(temporary(503))",
+      "lines": [
+        "Define temporary. Each call supplies values for status, in that order.",
+        "The local policy treats throttling and temporary unavailability as candidates for another attempt.",
+        "Separate the function definition from the example call.",
+        "Run temporary(503) and display the returned value. The result here is True."
+      ],
+      "why": "The local policy treats throttling and temporary unavailability as candidates for another attempt. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "temporary(503)",
+          true
+        ],
+        [
+          "temporary(404)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def temporary(status):\n    return status in (400,404)\n\nprint(temporary(503))",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Check the value returned by temporary before printing it.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Flag only 429 and 503 as temporary in this policy",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define temporary(status). Use the arguments so it also works with other inputs.\nReturn — True for codes 429 and 503 only. This client treats other codes as permanent failures.\nTest — Call temporary(404) and print the returned value once, outside the function.",
+        "answer": "def temporary(status):\n    return status in (429,503)\n\nprint(temporary(404))",
+        "lines": [
+          "Define temporary. Each call supplies values for status, in that order.",
+          "The local policy treats throttling and temporary unavailability as candidates for another attempt.",
+          "Separate the function definition from the example call.",
+          "Run temporary(404) and display the returned value. The result here is False."
+        ],
+        "why": "The local policy treats throttling and temporary unavailability as candidates for another attempt. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "temporary(404)",
+            false
+          ],
+          [
+            "temporary(503)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def temporary(status):\n    return status in (400,404)\n\nprint(temporary(404))",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Check the value returned by temporary before printing it.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define temporary(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True for codes 429 and 503 only. This client treats other codes as permanent failures."
+          ],
+          [
+            "Test",
+            "Call temporary(404) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define temporary(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True for codes 429 and 503 only. This client treats other codes as permanent failures."
+        ],
+        [
+          "Test",
+          "Call temporary(503) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-07"
+    },
+    {
+      "title": "Allow a retry only for GET and status 503",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define retry(method, status). Use the arguments so it also works with other inputs.\nReturn — True only when both conditions hold, the method is GET and the status is 503.\nTest — Call retry('GET', 503) and print the returned value once, outside the function.",
+      "answer": "def retry(method, status):\n    return method=='GET' and status==503\n\nprint(retry('GET', 503))",
+      "lines": [
+        "Define retry. Each call supplies values for method, status, in that order.",
+        "This narrow rule avoids accidentally creating a second record.",
+        "Separate the function definition from the example call.",
+        "Run retry('GET', 503) and display the returned value. The result here is True."
+      ],
+      "why": "This narrow rule avoids accidentally creating a second record. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "retry('GET', 503)",
+          true
+        ],
+        [
+          "retry('POST', 503)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def retry(method, status):\n    return method=='GET' or status==503\n\nprint(retry('GET', 503))",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Check the value returned by retry before printing it.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Allow a retry only for GET and status 503",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define retry(method, status). Use the arguments so it also works with other inputs.\nReturn — True only when both conditions hold, the method is GET and the status is 503.\nTest — Call retry('POST', 503) and print the returned value once, outside the function.",
+        "answer": "def retry(method, status):\n    return method=='GET' and status==503\n\nprint(retry('POST', 503))",
+        "lines": [
+          "Define retry. Each call supplies values for method, status, in that order.",
+          "This narrow rule avoids accidentally creating a second record.",
+          "Separate the function definition from the example call.",
+          "Run retry('POST', 503) and display the returned value. The result here is False."
+        ],
+        "why": "This narrow rule avoids accidentally creating a second record. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "retry('POST', 503)",
+            false
+          ],
+          [
+            "retry('GET', 503)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def retry(method, status):\n    return method=='GET' or status==503\n\nprint(retry('POST', 503))",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Check the value returned by retry before printing it.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define retry(method, status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only when both conditions hold, the method is GET and the status is 503."
+          ],
+          [
+            "Test",
+            "Call retry('POST', 503) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define retry(method, status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only when both conditions hold, the method is GET and the status is 503."
+        ],
+        [
+          "Test",
+          "Call retry('GET', 503) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-08"
+    },
+    {
+      "title": "Choose the longer wait between server minimum and local delay",
+      "prompt": "Function — Define wait(server, local). Use the arguments so it also works with other inputs.\nReturn — The longer of the two waiting periods in seconds. A client must wait at least as long as the server requires.\nTest — Call wait(9, 4) and print the returned value once, outside the function.",
+      "answer": "def wait(server, local):\n    return max(server,local)\n\nprint(wait(9, 4))",
+      "lines": [
+        "Define wait. Each call supplies values for server, local, in that order.",
+        "The wait must respect both the server minimum and local backoff.",
+        "Separate the function definition from the example call.",
+        "Run wait(9, 4) and display the returned value. The result here is 9."
+      ],
+      "why": "The wait must respect both the server minimum and local backoff. The example returns 9.",
+      "out": "9",
+      "cases": [
+        [
+          "wait(9, 4)",
+          9
+        ],
+        [
+          "wait(2, 8)",
+          8
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing wait(9, 4) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Choose the longer wait between server minimum and local delay",
+        "prompt": "Function — Define wait(server, local). Use the arguments so it also works with other inputs.\nReturn — The longer of the two waiting periods in seconds. A client must wait at least as long as the server requires.\nTest — Call wait(2, 8) and print the returned value once, outside the function.",
+        "answer": "def wait(server, local):\n    return max(server,local)\n\nprint(wait(2, 8))",
+        "lines": [
+          "Define wait. Each call supplies values for server, local, in that order.",
+          "The wait must respect both the server minimum and local backoff.",
+          "Separate the function definition from the example call.",
+          "Run wait(2, 8) and display the returned value. The result here is 8."
+        ],
+        "why": "The wait must respect both the server minimum and local backoff. The example returns 8.",
+        "out": "8",
+        "cases": [
+          [
+            "wait(2, 8)",
+            8
+          ],
+          [
+            "wait(9, 4)",
+            9
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing wait(2, 8) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define wait(server, local). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The longer of the two waiting periods in seconds. A client must wait at least as long as the server requires."
+          ],
+          [
+            "Test",
+            "Call wait(2, 8) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define wait(server, local). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The longer of the two waiting periods in seconds. A client must wait at least as long as the server requires."
+        ],
+        [
+          "Test",
+          "Call wait(9, 4) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-09"
+    },
+    {
+      "title": "Return a GET retry delay of 2 raised to attempt for 503 under 3 attempts, otherwise None",
+      "prompt": "Function — Define plan(status, attempt). Use the arguments so it also works with other inputs.\nReturn — A delay of 2 raised to the attempt number when status is 503 and attempt is below 3. Otherwise return None.\nTest — Call plan(503, 2) and print the returned value once, outside the function.",
+      "answer": "def plan(status, attempt):\n    return 2**attempt if status==503 and attempt<3 else None\n\nprint(plan(503, 2))",
+      "lines": [
+        "Define plan. Each call supplies values for status, attempt, in that order.",
+        "Combine the error policy with an attempt limit so the client eventually stops.",
+        "Separate the function definition from the example call.",
+        "Run plan(503, 2) and display the returned value. The result here is 4."
+      ],
+      "why": "Combine the error policy with an attempt limit so the client eventually stops. The example returns 4.",
+      "out": "4",
+      "cases": [
+        [
+          "plan(503, 2)",
+          4
+        ],
+        [
+          "plan(503, 3)",
+          null
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing plan(503, 2) by hand.",
+      "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+      "variation": {
+        "title": "Return a GET retry delay of 2 raised to attempt for 503 under 3 attempts, otherwise None",
+        "prompt": "Function — Define plan(status, attempt). Use the arguments so it also works with other inputs.\nReturn — A delay of 2 raised to the attempt number when status is 503 and attempt is below 3. Otherwise return None.\nTest — Call plan(503, 3) and print the returned value once, outside the function.",
+        "answer": "def plan(status, attempt):\n    return 2**attempt if status==503 and attempt<3 else None\n\nprint(plan(503, 3))",
+        "lines": [
+          "Define plan. Each call supplies values for status, attempt, in that order.",
+          "Combine the error policy with an attempt limit so the client eventually stops.",
+          "Separate the function definition from the example call.",
+          "Run plan(503, 3) and display the returned value. The result here is None."
+        ],
+        "why": "Combine the error policy with an attempt limit so the client eventually stops. The example returns None.",
+        "out": "None",
+        "cases": [
+          [
+            "plan(503, 3)",
+            null
+          ],
+          [
+            "plan(503, 2)",
+            4
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Bound retries and check whether repeating the operation is safe. Time values here are in seconds. Try tracing plan(503, 3) by hand.",
+        "use": "Keep a client responsive when a service is slow. The exercises calculate decisions without sending or delaying real traffic.",
+        "brief": [
+          [
+            "Function",
+            "Define plan(status, attempt). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A delay of 2 raised to the attempt number when status is 503 and attempt is below 3. Otherwise return None."
+          ],
+          [
+            "Test",
+            "Call plan(503, 3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define plan(status, attempt). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A delay of 2 raised to the attempt number when status is 503 and attempt is below 3. Otherwise return None."
+        ],
+        [
+          "Test",
+          "Call plan(503, 2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-09-10"
+    }
+  ],
+  "id": "api-09",
+  "version": 1
+}

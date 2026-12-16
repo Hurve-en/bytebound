@@ -1,0 +1,1047 @@
+{
+  "name": "Python API clients",
+  "items": [
+    {
+      "title": "Get the response status for a path",
+      "prompt": "Function — Define fetch(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The status number from one GET request to the given path.\nTest — Call fetch('/tasks/1') and print the returned value once, outside the function.",
+      "answer": "def fetch(path):\n    return send('GET',path)['status']\n\nprint(fetch('/tasks/1'))",
+      "lines": [
+        "Define fetch. Each call supplies values for path, in that order.",
+        "send returns a response dictionary. The status tells whether the route exists.",
+        "Separate the function definition from the example call.",
+        "Run fetch('/tasks/1') and display the returned value. The result here is 200."
+      ],
+      "why": "send returns a response dictionary. The status tells whether the route exists. The example returns 200.",
+      "out": "200",
+      "cases": [
+        [
+          "fetch('/tasks/1')",
+          200
+        ],
+        [
+          "fetch('/absent')",
+          404
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing fetch('/tasks/1') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Get the response status for a path",
+        "prompt": "Function — Define fetch(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The status number from one GET request to the given path.\nTest — Call fetch('/absent') and print the returned value once, outside the function.",
+        "answer": "def fetch(path):\n    return send('GET',path)['status']\n\nprint(fetch('/absent'))",
+        "lines": [
+          "Define fetch. Each call supplies values for path, in that order.",
+          "send returns a response dictionary. The status tells whether the route exists.",
+          "Separate the function definition from the example call.",
+          "Run fetch('/absent') and display the returned value. The result here is 404."
+        ],
+        "why": "send returns a response dictionary. The status tells whether the route exists. The example returns 404.",
+        "out": "404",
+        "cases": [
+          [
+            "fetch('/absent')",
+            404
+          ],
+          [
+            "fetch('/tasks/1')",
+            200
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing fetch('/absent') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Function",
+            "Define fetch(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "The status number from one GET request to the given path."
+          ],
+          [
+            "Test",
+            "Call fetch('/absent') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Function",
+          "Define fetch(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "The status number from one GET request to the given path."
+        ],
+        [
+          "Test",
+          "Call fetch('/tasks/1') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-01"
+    },
+    {
+      "title": "Get the data for a path",
+      "prompt": "Function — Define load(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The data field of a GET reply for the given path. Do not return the surrounding response.\nTest — Call load('/tasks/1') and print the returned value once, outside the function.",
+      "answer": "def load(path):\n    return send('GET',path)['data']\n\nprint(load('/tasks/1'))",
+      "lines": [
+        "Define load. Each call supplies values for path, in that order.",
+        "Extract only the payload so the caller receives the actual record.",
+        "Separate the function definition from the example call.",
+        "Run load('/tasks/1') and display the returned value. The result here is {'id': 1, 'title': 'Git'}."
+      ],
+      "why": "Extract only the payload so the caller receives the actual record. The example returns {'id': 1, 'title': 'Git'}.",
+      "out": "{'id': 1, 'title': 'Git'}",
+      "cases": [
+        [
+          "load('/tasks/1')",
+          {
+            "id": 1,
+            "title": "Git"
+          }
+        ],
+        [
+          "load('/tasks/2')",
+          {
+            "id": 2,
+            "title": "CSS"
+          }
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing load('/tasks/1') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Get the data for a path",
+        "prompt": "Function — Define load(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The data field of a GET reply for the given path. Do not return the surrounding response.\nTest — Call load('/tasks/2') and print the returned value once, outside the function.",
+        "answer": "def load(path):\n    return send('GET',path)['data']\n\nprint(load('/tasks/2'))",
+        "lines": [
+          "Define load. Each call supplies values for path, in that order.",
+          "Extract only the payload so the caller receives the actual record.",
+          "Separate the function definition from the example call.",
+          "Run load('/tasks/2') and display the returned value. The result here is {'id': 2, 'title': 'CSS'}."
+        ],
+        "why": "Extract only the payload so the caller receives the actual record. The example returns {'id': 2, 'title': 'CSS'}.",
+        "out": "{'id': 2, 'title': 'CSS'}",
+        "cases": [
+          [
+            "load('/tasks/2')",
+            {
+              "id": 2,
+              "title": "CSS"
+            }
+          ],
+          [
+            "load('/tasks/1')",
+            {
+              "id": 1,
+              "title": "Git"
+            }
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing load('/tasks/2') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Function",
+            "Define load(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "The data field of a GET reply for the given path. Do not return the surrounding response."
+          ],
+          [
+            "Test",
+            "Call load('/tasks/2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Function",
+          "Define load(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "The data field of a GET reply for the given path. Do not return the surrounding response."
+        ],
+        [
+          "Test",
+          "Call load('/tasks/1') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-02"
+    },
+    {
+      "title": "Get a task by numeric ID and return its title",
+      "prompt": "Function — Define title(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The title from the data record returned by GET /tasks/ID. Use the supplied numeric ID.\nTest — Call title(1) and print the returned value once, outside the function.",
+      "answer": "def title(task_id):\n    return send('GET',f'/tasks/{task_id}')['data']['title']\n\nprint(title(1))",
+      "lines": [
+        "Define title. Each call supplies values for task_id, in that order.",
+        "Build a resource URL and look up its title inside data.",
+        "Separate the function definition from the example call.",
+        "Run title(1) and display the returned value. The result here is Git."
+      ],
+      "why": "Build a resource URL and look up its title inside data. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "title(1)",
+          "Git"
+        ],
+        [
+          "title(2)",
+          "CSS"
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing title(1) by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Get a task by numeric ID and return its title",
+        "prompt": "Function — Define title(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The title from the data record returned by GET /tasks/ID. Use the supplied numeric ID.\nTest — Call title(2) and print the returned value once, outside the function.",
+        "answer": "def title(task_id):\n    return send('GET',f'/tasks/{task_id}')['data']['title']\n\nprint(title(2))",
+        "lines": [
+          "Define title. Each call supplies values for task_id, in that order.",
+          "Build a resource URL and look up its title inside data.",
+          "Separate the function definition from the example call.",
+          "Run title(2) and display the returned value. The result here is CSS."
+        ],
+        "why": "Build a resource URL and look up its title inside data. The example returns CSS.",
+        "out": "CSS",
+        "cases": [
+          [
+            "title(2)",
+            "CSS"
+          ],
+          [
+            "title(1)",
+            "Git"
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing title(2) by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Function",
+            "Define title(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "The title from the data record returned by GET /tasks/ID. Use the supplied numeric ID."
+          ],
+          [
+            "Test",
+            "Call title(2) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Function",
+          "Define title(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "The title from the data record returned by GET /tasks/ID. Use the supplied numeric ID."
+        ],
+        [
+          "Test",
+          "Call title(1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-03"
+    },
+    {
+      "title": "Check whether a GET path returns 200",
+      "prompt": "Function — Define exists(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — True if a GET request for the path returns status 200, otherwise False.\nTest — Call exists('/tasks/2') and print the returned value once, outside the function.",
+      "answer": "def exists(path):\n    return send('GET',path)['status']==200\n\nprint(exists('/tasks/2'))",
+      "lines": [
+        "Define exists. Each call supplies values for path, in that order.",
+        "Convert the reply into a Boolean the page can use.",
+        "Separate the function definition from the example call.",
+        "Run exists('/tasks/2') and display the returned value. The result here is True."
+      ],
+      "why": "Convert the reply into a Boolean the page can use. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "exists('/tasks/2')",
+          true
+        ],
+        [
+          "exists('/tasks/9')",
+          false
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing exists('/tasks/2') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Check whether a GET path returns 200",
+        "prompt": "Function — Define exists(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — True if a GET request for the path returns status 200, otherwise False.\nTest — Call exists('/tasks/9') and print the returned value once, outside the function.",
+        "answer": "def exists(path):\n    return send('GET',path)['status']==200\n\nprint(exists('/tasks/9'))",
+        "lines": [
+          "Define exists. Each call supplies values for path, in that order.",
+          "Convert the reply into a Boolean the page can use.",
+          "Separate the function definition from the example call.",
+          "Run exists('/tasks/9') and display the returned value. The result here is False."
+        ],
+        "why": "Convert the reply into a Boolean the page can use. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "exists('/tasks/9')",
+            false
+          ],
+          [
+            "exists('/tasks/2')",
+            true
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing exists('/tasks/9') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Function",
+            "Define exists(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "True if a GET request for the path returns status 200, otherwise False."
+          ],
+          [
+            "Test",
+            "Call exists('/tasks/9') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Function",
+          "Define exists(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "True if a GET request for the path returns status 200, otherwise False."
+        ],
+        [
+          "Test",
+          "Call exists('/tasks/2') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-04"
+    },
+    {
+      "title": "POST a title to /tasks and return the echoed body",
+      "prompt": "Function — Define create(title). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.\nReturn — The data field from a POST to /tasks. Send a dictionary with one field named \"title\" holding the supplied text.\nTest — Call create('Read') and print the returned value once, outside the function.",
+      "answer": "def create(title):\n    return send('POST','/tasks',{'title':title})['data']\n\nprint(create('Read'))",
+      "lines": [
+        "Define create. Each call supplies values for title, in that order.",
+        "The mock accepts a dictionary and sends the submitted fields back.",
+        "Separate the function definition from the example call.",
+        "Run create('Read') and display the returned value. The result here is {'title': 'Read'}."
+      ],
+      "why": "The mock accepts a dictionary and sends the submitted fields back. The example returns {'title': 'Read'}.",
+      "out": "{'title': 'Read'}",
+      "cases": [
+        [
+          "create('Read')",
+          {
+            "title": "Read"
+          }
+        ],
+        [
+          "create('Run')",
+          {
+            "title": "Run"
+          }
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing create('Read') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "POST a title to /tasks and return the echoed body",
+        "prompt": "Function — Define create(title). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.\nReturn — The data field from a POST to /tasks. Send a dictionary with one field named \"title\" holding the supplied text.\nTest — Call create('Run') and print the returned value once, outside the function.",
+        "answer": "def create(title):\n    return send('POST','/tasks',{'title':title})['data']\n\nprint(create('Run'))",
+        "lines": [
+          "Define create. Each call supplies values for title, in that order.",
+          "The mock accepts a dictionary and sends the submitted fields back.",
+          "Separate the function definition from the example call.",
+          "Run create('Run') and display the returned value. The result here is {'title': 'Run'}."
+        ],
+        "why": "The mock accepts a dictionary and sends the submitted fields back. The example returns {'title': 'Run'}.",
+        "out": "{'title': 'Run'}",
+        "cases": [
+          [
+            "create('Run')",
+            {
+              "title": "Run"
+            }
+          ],
+          [
+            "create('Read')",
+            {
+              "title": "Read"
+            }
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing create('Run') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.",
+        "brief": [
+          [
+            "Function",
+            "Define create(title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data."
+          ],
+          [
+            "Return",
+            "The data field from a POST to /tasks. Send a dictionary with one field named \"title\" holding the supplied text."
+          ],
+          [
+            "Test",
+            "Call create('Run') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.",
+      "brief": [
+        [
+          "Function",
+          "Define create(title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data."
+        ],
+        [
+          "Return",
+          "The data field from a POST to /tasks. Send a dictionary with one field named \"title\" holding the supplied text."
+        ],
+        [
+          "Test",
+          "Call create('Read') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-05"
+    },
+    {
+      "title": "Return the next link for a page",
+      "prompt": "Function — Define next_page(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — The next link from a GET reply for this page. Return None if this is the last page.\nTest — Call next_page('/tasks') and print the returned value once, outside the function.",
+      "answer": "def next_page(path):\n    return send('GET',path)['next']\n\nprint(next_page('/tasks'))",
+      "lines": [
+        "Define next_page. Each call supplies values for path, in that order.",
+        "The last page has no next link and uses None.",
+        "Separate the function definition from the example call.",
+        "Run next_page('/tasks') and display the returned value. The result here is /tasks?page=2."
+      ],
+      "why": "The last page has no next link and uses None. The example returns /tasks?page=2.",
+      "out": "/tasks?page=2",
+      "cases": [
+        [
+          "next_page('/tasks')",
+          "/tasks?page=2"
+        ],
+        [
+          "next_page('/tasks?page=2')",
+          null
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing next_page('/tasks') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Return the next link for a page",
+        "prompt": "Function — Define next_page(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — The next link from a GET reply for this page. Return None if this is the last page.\nTest — Call next_page('/tasks?page=2') and print the returned value once, outside the function.",
+        "answer": "def next_page(path):\n    return send('GET',path)['next']\n\nprint(next_page('/tasks?page=2'))",
+        "lines": [
+          "Define next_page. Each call supplies values for path, in that order.",
+          "The last page has no next link and uses None.",
+          "Separate the function definition from the example call.",
+          "Run next_page('/tasks?page=2') and display the returned value. The result here is None."
+        ],
+        "why": "The last page has no next link and uses None. The example returns None.",
+        "out": "None",
+        "cases": [
+          [
+            "next_page('/tasks?page=2')",
+            null
+          ],
+          [
+            "next_page('/tasks')",
+            "/tasks?page=2"
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing next_page('/tasks?page=2') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+        "brief": [
+          [
+            "Function",
+            "Define next_page(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+          ],
+          [
+            "Return",
+            "The next link from a GET reply for this page. Return None if this is the last page."
+          ],
+          [
+            "Test",
+            "Call next_page('/tasks?page=2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+      "brief": [
+        [
+          "Function",
+          "Define next_page(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+        ],
+        [
+          "Return",
+          "The next link from a GET reply for this page. Return None if this is the last page."
+        ],
+        [
+          "Test",
+          "Call next_page('/tasks') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-06"
+    },
+    {
+      "title": "Get a title by ID or return Missing",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define find(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The title returned by GET /tasks/ID for status 200. For a missing task return the string \"Missing\".\nTest — Call find(1) and print the returned value once, outside the function.",
+      "answer": "def find(task_id):\n    r=send('GET',f'/tasks/{task_id}')\n    return r['data']['title'] if r['status']==200 else 'Missing'\n\nprint(find(1))",
+      "lines": [
+        "Define find. Each call supplies values for task_id, in that order.",
+        "Request the record once and save the reply.",
+        "Check status before indexing the missing payload.",
+        "Separate the function definition from the example call.",
+        "Run find(1) and display the returned value. The result here is Git."
+      ],
+      "why": "Check status before indexing the missing payload. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "find(1)",
+          "Git"
+        ],
+        [
+          "find(8)",
+          "Missing"
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "def find(task_id):\n    r=send('GET',f'/tasks/{task_id}')\n    return r['data']['title']\n\nprint(find(1))",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Check the value returned by find before printing it.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Get a title by ID or return Missing",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define find(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — The title returned by GET /tasks/ID for status 200. For a missing task return the string \"Missing\".\nTest — Call find(8) and print the returned value once, outside the function.",
+        "answer": "def find(task_id):\n    r=send('GET',f'/tasks/{task_id}')\n    return r['data']['title'] if r['status']==200 else 'Missing'\n\nprint(find(8))",
+        "lines": [
+          "Define find. Each call supplies values for task_id, in that order.",
+          "Request the record once and save the reply.",
+          "Check status before indexing the missing payload.",
+          "Separate the function definition from the example call.",
+          "Run find(8) and display the returned value. The result here is Missing."
+        ],
+        "why": "Check status before indexing the missing payload. The example returns Missing.",
+        "out": "Missing",
+        "cases": [
+          [
+            "find(8)",
+            "Missing"
+          ],
+          [
+            "find(1)",
+            "Git"
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "def find(task_id):\n    r=send('GET',f'/tasks/{task_id}')\n    return r['data']['title']\n\nprint(find(8))",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Check the value returned by find before printing it.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define find(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "The title returned by GET /tasks/ID for status 200. For a missing task return the string \"Missing\"."
+          ],
+          [
+            "Test",
+            "Call find(8) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define find(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "The title returned by GET /tasks/ID for status 200. For a missing task return the string \"Missing\"."
+        ],
+        [
+          "Test",
+          "Call find(1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-07"
+    },
+    {
+      "title": "List titles from one page",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define titles(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — A list of titles in page order. Request the page using GET and read the records in data.\nTest — Call titles('/tasks') and print the returned value once, outside the function.",
+      "answer": "def titles(path):\n    return [t['title'] for t in send('GET',path)['data']]\n\nprint(titles('/tasks'))",
+      "lines": [
+        "Define titles. Each call supplies values for path, in that order.",
+        "Iterate through the page payload rather than the keys of the response.",
+        "Separate the function definition from the example call.",
+        "Run titles('/tasks') and display the returned value. The result here is ['Git']."
+      ],
+      "why": "Iterate through the page payload rather than the keys of the response. The example returns ['Git'].",
+      "out": "['Git']",
+      "cases": [
+        [
+          "titles('/tasks')",
+          [
+            "Git"
+          ]
+        ],
+        [
+          "titles('/tasks?page=2')",
+          [
+            "CSS"
+          ]
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "def titles(path):\n    return [t for t in send('GET',path)['data']]\n\nprint(titles('/tasks'))",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Check the value returned by titles before printing it.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "List titles from one page",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define titles(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — A list of titles in page order. Request the page using GET and read the records in data.\nTest — Call titles('/tasks?page=2') and print the returned value once, outside the function.",
+        "answer": "def titles(path):\n    return [t['title'] for t in send('GET',path)['data']]\n\nprint(titles('/tasks?page=2'))",
+        "lines": [
+          "Define titles. Each call supplies values for path, in that order.",
+          "Iterate through the page payload rather than the keys of the response.",
+          "Separate the function definition from the example call.",
+          "Run titles('/tasks?page=2') and display the returned value. The result here is ['CSS']."
+        ],
+        "why": "Iterate through the page payload rather than the keys of the response. The example returns ['CSS'].",
+        "out": "['CSS']",
+        "cases": [
+          [
+            "titles('/tasks?page=2')",
+            [
+              "CSS"
+            ]
+          ],
+          [
+            "titles('/tasks')",
+            [
+              "Git"
+            ]
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "def titles(path):\n    return [t for t in send('GET',path)['data']]\n\nprint(titles('/tasks?page=2'))",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Check the value returned by titles before printing it.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define titles(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+          ],
+          [
+            "Return",
+            "A list of titles in page order. Request the page using GET and read the records in data."
+          ],
+          [
+            "Test",
+            "Call titles('/tasks?page=2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define titles(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+        ],
+        [
+          "Return",
+          "A list of titles in page order. Request the page using GET and read the records in data."
+        ],
+        [
+          "Test",
+          "Call titles('/tasks') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-08"
+    },
+    {
+      "title": "Return all GET statuses in path order",
+      "prompt": "Function — Define statuses(paths). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — A list of status numbers. Send one GET per supplied path and preserve the input order.\nTest — Call statuses(['/tasks','/x']) and print the returned value once, outside the function.",
+      "answer": "def statuses(paths):\n    return [send('GET',p)['status'] for p in paths]\n\nprint(statuses(['/tasks','/x']))",
+      "lines": [
+        "Define statuses. Each call supplies values for paths, in that order.",
+        "A comprehension makes one simulated request per path and preserves input order.",
+        "Separate the function definition from the example call.",
+        "Run statuses(['/tasks','/x']) and display the returned value. The result here is [200, 404]."
+      ],
+      "why": "A comprehension makes one simulated request per path and preserves input order. The example returns [200, 404].",
+      "out": "[200, 404]",
+      "cases": [
+        [
+          "statuses(['/tasks','/x'])",
+          [
+            200,
+            404
+          ]
+        ],
+        [
+          "statuses(['/tasks/2'])",
+          [
+            200
+          ]
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing statuses(['/tasks','/x']) by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "Return all GET statuses in path order",
+        "prompt": "Function — Define statuses(paths). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.\nReturn — A list of status numbers. Send one GET per supplied path and preserve the input order.\nTest — Call statuses(['/tasks/2']) and print the returned value once, outside the function.",
+        "answer": "def statuses(paths):\n    return [send('GET',p)['status'] for p in paths]\n\nprint(statuses(['/tasks/2']))",
+        "lines": [
+          "Define statuses. Each call supplies values for paths, in that order.",
+          "A comprehension makes one simulated request per path and preserves input order.",
+          "Separate the function definition from the example call.",
+          "Run statuses(['/tasks/2']) and display the returned value. The result here is [200]."
+        ],
+        "why": "A comprehension makes one simulated request per path and preserves input order. The example returns [200].",
+        "out": "[200]",
+        "cases": [
+          [
+            "statuses(['/tasks/2'])",
+            [
+              200
+            ]
+          ],
+          [
+            "statuses(['/tasks','/x'])",
+            [
+              200,
+              404
+            ]
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing statuses(['/tasks/2']) by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+        "brief": [
+          [
+            "Function",
+            "Define statuses(paths). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+          ],
+          [
+            "Return",
+            "A list of status numbers. Send one GET per supplied path and preserve the input order."
+          ],
+          [
+            "Test",
+            "Call statuses(['/tasks/2']) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None.",
+      "brief": [
+        [
+          "Function",
+          "Define statuses(paths). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks/1 and /tasks/2 return records for Git and CSS. A missing path returns 404 and data is None."
+        ],
+        [
+          "Return",
+          "A list of status numbers. Send one GET per supplied path and preserve the input order."
+        ],
+        [
+          "Test",
+          "Call statuses(['/tasks','/x']) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-09"
+    },
+    {
+      "title": "POST a title and return [status, echoed title]",
+      "prompt": "Function — Define save(title). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.\nReturn — A two-item list containing the status and the title echoed under data. POST a body containing \"title\" to /tasks only once.\nTest — Call save('Learn') and print the returned value once, outside the function.",
+      "answer": "def save(title):\n    r=send('POST','/tasks',{'title':title})\n    return [r['status'],r['data']['title']]\n\nprint(save('Learn'))",
+      "lines": [
+        "Define save. Each call supplies values for title, in that order.",
+        "Submit the title once to avoid duplicate creates.",
+        "Reuse the same response for the status and returned title.",
+        "Separate the function definition from the example call.",
+        "Run save('Learn') and display the returned value. The result here is [201, 'Learn']."
+      ],
+      "why": "Reuse the same response for the status and returned title. The example returns [201, 'Learn'].",
+      "out": "[201, 'Learn']",
+      "cases": [
+        [
+          "save('Learn')",
+          [
+            201,
+            "Learn"
+          ]
+        ],
+        [
+          "save('Sleep')",
+          [
+            201,
+            "Sleep"
+          ]
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing save('Learn') by hand.",
+      "use": "A small client function can hide transport details from the page that displays a task.",
+      "variation": {
+        "title": "POST a title and return [status, echoed title]",
+        "prompt": "Function — Define save(title). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.\nReturn — A two-item list containing the status and the title echoed under data. POST a body containing \"title\" to /tasks only once.\nTest — Call save('Sleep') and print the returned value once, outside the function.",
+        "answer": "def save(title):\n    r=send('POST','/tasks',{'title':title})\n    return [r['status'],r['data']['title']]\n\nprint(save('Sleep'))",
+        "lines": [
+          "Define save. Each call supplies values for title, in that order.",
+          "Submit the title once to avoid duplicate creates.",
+          "Reuse the same response for the status and returned title.",
+          "Separate the function definition from the example call.",
+          "Run save('Sleep') and display the returned value. The result here is [201, 'Sleep']."
+        ],
+        "why": "Reuse the same response for the status and returned title. The example returns [201, 'Sleep'].",
+        "out": "[201, 'Sleep']",
+        "cases": [
+          [
+            "save('Sleep')",
+            [
+              201,
+              "Sleep"
+            ]
+          ],
+          [
+            "save('Learn')",
+            [
+              201,
+              "Learn"
+            ]
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Read status before using data on a path that might be missing. The supplied service is local. Try tracing save('Sleep') by hand.",
+        "use": "A small client function can hide transport details from the page that displays a task.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.",
+        "brief": [
+          [
+            "Function",
+            "Define save(title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data."
+          ],
+          [
+            "Return",
+            "A two-item list containing the status and the title echoed under data. POST a body containing \"title\" to /tasks only once."
+          ],
+          [
+            "Test",
+            "Call save('Sleep') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data.",
+      "brief": [
+        [
+          "Function",
+          "Define save(title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. POST /tasks returns 201 and echoes the body in data."
+        ],
+        [
+          "Return",
+          "A two-item list containing the status and the title echoed under data. POST a body containing \"title\" to /tasks only once."
+        ],
+        [
+          "Test",
+          "Call save('Learn') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-07-10"
+    }
+  ],
+  "id": "api-07",
+  "version": 1
+}

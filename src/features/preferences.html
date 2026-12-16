@@ -1,0 +1,109 @@
+<section class="preferences">
+  <label><input type="checkbox" id="dark" />Dark mode</label>
+  <label
+    ><input type="checkbox" id="scenery" />Animate scenery and mascot</label
+  >
+  <h3>Sound &amp; music</h3>
+  <label><input type="checkbox" id="sound" />Master sound</label>
+  <label class="songChoice"
+    >Background music
+    <select id="music">
+      <option value="off">Off</option>
+      <option value="chill">Chill · Moonlit Keys</option>
+      <option value="boost">Boost · Pixel Rush</option>
+    </select></label
+  >
+  <label
+    >Music volume <input type="range" min="0" max="100" id="musicVolume" /><span
+      id="musicValue"
+    ></span
+  ></label>
+  <button id="enableMusic" hidden>Muted · Turn on sound</button>
+  <h3>Coding companion</h3>
+  <div class="nameRow">
+    <label for="mascot">Mascot name</label
+    ><input
+      id="mascot"
+      maxlength="20"
+      placeholder="Byte"
+      autocomplete="off"
+    /><button id="resetMascot">Reset</button>
+  </div>
+  <label><input type="checkbox" id="byteSwitch" />Show mascot</label>
+  <button id="streakPreview">Preview streak celebration</button>
+</section>
+<h3>Editor</h3>
+<label><input type="checkbox" id="enter" />Enter to check and advance</label>
+<p class="small">
+  When off, Enter adds a line. Command or Ctrl + Enter still checks and
+  advances.
+</p>
+<h3 id="fxLabel">Typing effects</h3>
+<section class="fxPanel" aria-labelledby="fxLabel">
+  <div class="fxControls">
+    <label
+      >Style
+      <select id="fxStyle">
+        <option value="off">Off</option>
+        <option value="burst">Pixel Burst</option>
+        <option value="ember">Ember</option>
+        <option value="zap">Neon Zap</option>
+        <option value="stars">Starfall</option>
+        <option value="coins">Coin Pop</option>
+      </select></label
+    >
+    <label
+      >Intensity
+      <input id="fxPower" type="range" min="1" max="3" step="1" /><span
+        id="fxLevel"
+      ></span
+    ></label>
+  </div>
+  <div class="fxStage">
+    <div class="fxLine">
+      <span class="fxPrompt">&gt;</span> <span class="key">print</span>(<span
+        class="string"
+        >"<span id="fxWord">Hello!</span></span
+      ><i id="fxCaret"></i><span class="string">"</span>)
+    </div>
+    <canvas aria-hidden="true" id="fxDemo"></canvas>
+    <button id="fxPreview" aria-label="Preview typing effect">▶ Preview</button>
+  </div>
+  <div class="fxEnd">
+    <label><input id="fxShake" type="checkbox" />Editor shake</label
+    ><span id="fxHint" class="small"></span>
+  </div>
+</section>
+<h3>Sound effects</h3>
+<label
+  >Effects volume <input type="range" min="0" max="100" id="volume" /><span
+    id="volLabel"
+  ></span
+></label>
+<div class="row">
+  <select aria-label="Sound to preview" id="motif"></select
+  ><button id="preview">Preview</button>
+</div>
+<label><input type="checkbox" id="typingSound" />Arcade typing sounds</label>
+<label
+  >Typing volume <input type="range" min="0" max="100" id="typingVolume" /><span
+    id="typingValue"
+  ></span
+></label>
+<div class="row">
+  <button id="tryTap">Preview typing</button
+  ><span class="small" id="tapHint"></span>
+</div>
+
+<h3>Progress backup</h3>
+<p>
+  Download your practice history, drafts and preferences before moving this file
+  or switching browsers. Restore them here on the new device.
+</p>
+<div class="row">
+  <button id="export">Export progress</button
+  ><button id="import">Import progress</button
+  ><input hidden type="file" id="importFile" accept=".json,application/json" />
+</div>
+<p id="importMsg" role="status"></p>
+<button id="accept" hidden>Replace local progress</button>

@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+*.tsbuildinfo
+__pycache__/
+public/runtime/
+supabase/.temp/
+supabase/.branches/
+*-progress.json

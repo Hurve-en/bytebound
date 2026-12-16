@@ -1,0 +1,14 @@
+.info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 12px auto;
+  gap: 12px;
+  font-weight: 700;
+}
+.info button {
+  background: #6effd0;
+  color: #112344;
+  padding: 4px 10px;
+  border: 2px solid #112344;
+}

@@ -1,0 +1,1001 @@
+{
+  "name": "Methods & resources",
+  "items": [
+    {
+      "title": "Return GET and the path separated by a space",
+      "prompt": "Function — Define read(path). Use the arguments so it also works with other inputs.\nReturn — A string containing GET, one space and the given path.\nTest — Call read('/tasks') and print the returned value once, outside the function.",
+      "answer": "def read(path):\n    return 'GET ' + path\n\nprint(read('/tasks'))",
+      "lines": [
+        "Define read. Each call supplies values for path, in that order.",
+        "GET retrieves a representation of a resource.",
+        "Separate the function definition from the example call.",
+        "Run read('/tasks') and display the returned value. The result here is GET /tasks."
+      ],
+      "why": "GET retrieves a representation of a resource. The example returns GET /tasks.",
+      "out": "GET /tasks",
+      "cases": [
+        [
+          "read('/tasks')",
+          "GET /tasks"
+        ],
+        [
+          "read('/users')",
+          "GET /users"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing read('/tasks') by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Return GET and the path separated by a space",
+        "prompt": "Function — Define read(path). Use the arguments so it also works with other inputs.\nReturn — A string containing GET, one space and the given path.\nTest — Call read('/users') and print the returned value once, outside the function.",
+        "answer": "def read(path):\n    return 'GET ' + path\n\nprint(read('/users'))",
+        "lines": [
+          "Define read. Each call supplies values for path, in that order.",
+          "GET retrieves a representation of a resource.",
+          "Separate the function definition from the example call.",
+          "Run read('/users') and display the returned value. The result here is GET /users."
+        ],
+        "why": "GET retrieves a representation of a resource. The example returns GET /users.",
+        "out": "GET /users",
+        "cases": [
+          [
+            "read('/users')",
+            "GET /users"
+          ],
+          [
+            "read('/tasks')",
+            "GET /tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing read('/users') by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define read(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A string containing GET, one space and the given path."
+          ],
+          [
+            "Test",
+            "Call read('/users') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define read(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A string containing GET, one space and the given path."
+        ],
+        [
+          "Test",
+          "Call read('/tasks') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-01"
+    },
+    {
+      "title": "Return POST and the collection path separated by a space",
+      "prompt": "Function — Define create(path). Use the arguments so it also works with other inputs.\nReturn — A string containing POST, one space and the given collection path.\nTest — Call create('/tasks') and print the returned value once, outside the function.",
+      "answer": "def create(path):\n    return 'POST ' + path\n\nprint(create('/tasks'))",
+      "lines": [
+        "Define create. Each call supplies values for path, in that order.",
+        "POST submits data to a collection for processing.",
+        "Separate the function definition from the example call.",
+        "Run create('/tasks') and display the returned value. The result here is POST /tasks."
+      ],
+      "why": "POST submits data to a collection for processing. The example returns POST /tasks.",
+      "out": "POST /tasks",
+      "cases": [
+        [
+          "create('/tasks')",
+          "POST /tasks"
+        ],
+        [
+          "create('/notes')",
+          "POST /notes"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing create('/tasks') by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Return POST and the collection path separated by a space",
+        "prompt": "Function — Define create(path). Use the arguments so it also works with other inputs.\nReturn — A string containing POST, one space and the given collection path.\nTest — Call create('/notes') and print the returned value once, outside the function.",
+        "answer": "def create(path):\n    return 'POST ' + path\n\nprint(create('/notes'))",
+        "lines": [
+          "Define create. Each call supplies values for path, in that order.",
+          "POST submits data to a collection for processing.",
+          "Separate the function definition from the example call.",
+          "Run create('/notes') and display the returned value. The result here is POST /notes."
+        ],
+        "why": "POST submits data to a collection for processing. The example returns POST /notes.",
+        "out": "POST /notes",
+        "cases": [
+          [
+            "create('/notes')",
+            "POST /notes"
+          ],
+          [
+            "create('/tasks')",
+            "POST /tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing create('/notes') by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define create(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A string containing POST, one space and the given collection path."
+          ],
+          [
+            "Test",
+            "Call create('/notes') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define create(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A string containing POST, one space and the given collection path."
+        ],
+        [
+          "Test",
+          "Call create('/tasks') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-02"
+    },
+    {
+      "title": "Build DELETE /tasks/ID",
+      "prompt": "Function — Define remove(task_id). Use the arguments so it also works with other inputs.\nReturn — A string containing DELETE, one space and the task path /tasks/ID with the supplied ID.\nTest — Call remove(1) and print the returned value once, outside the function.",
+      "answer": "def remove(task_id):\n    return f'DELETE /tasks/{task_id}'\n\nprint(remove(1))",
+      "lines": [
+        "Define remove. Each call supplies values for task_id, in that order.",
+        "DELETE targets one resource by its ID.",
+        "Separate the function definition from the example call.",
+        "Run remove(1) and display the returned value. The result here is DELETE /tasks/1."
+      ],
+      "why": "DELETE targets one resource by its ID. The example returns DELETE /tasks/1.",
+      "out": "DELETE /tasks/1",
+      "cases": [
+        [
+          "remove(1)",
+          "DELETE /tasks/1"
+        ],
+        [
+          "remove(4)",
+          "DELETE /tasks/4"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing remove(1) by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Build DELETE /tasks/ID",
+        "prompt": "Function — Define remove(task_id). Use the arguments so it also works with other inputs.\nReturn — A string containing DELETE, one space and the task path /tasks/ID with the supplied ID.\nTest — Call remove(4) and print the returned value once, outside the function.",
+        "answer": "def remove(task_id):\n    return f'DELETE /tasks/{task_id}'\n\nprint(remove(4))",
+        "lines": [
+          "Define remove. Each call supplies values for task_id, in that order.",
+          "DELETE targets one resource by its ID.",
+          "Separate the function definition from the example call.",
+          "Run remove(4) and display the returned value. The result here is DELETE /tasks/4."
+        ],
+        "why": "DELETE targets one resource by its ID. The example returns DELETE /tasks/4.",
+        "out": "DELETE /tasks/4",
+        "cases": [
+          [
+            "remove(4)",
+            "DELETE /tasks/4"
+          ],
+          [
+            "remove(1)",
+            "DELETE /tasks/1"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing remove(4) by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define remove(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A string containing DELETE, one space and the task path /tasks/ID with the supplied ID."
+          ],
+          [
+            "Test",
+            "Call remove(4) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define remove(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A string containing DELETE, one space and the task path /tasks/ID with the supplied ID."
+        ],
+        [
+          "Test",
+          "Call remove(1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-03"
+    },
+    {
+      "title": "Return a PUT request as [method, path, full object]",
+      "prompt": "Function — Define replace(path, task). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PUT\", the supplied path and the complete task dictionary.\nTest — Call replace('/tasks/1', {'title':'A'}) and print the returned value once, outside the function.",
+      "answer": "def replace(path, task):\n    return ['PUT',path,task]\n\nprint(replace('/tasks/1', {'title':'A'}))",
+      "lines": [
+        "Define replace. Each call supplies values for path, task, in that order.",
+        "PUT supplies the complete desired representation for the target.",
+        "Separate the function definition from the example call.",
+        "Run replace('/tasks/1', {'title':'A'}) and display the returned value. The result here is ['PUT', '/tasks/1', {'title': 'A'}]."
+      ],
+      "why": "PUT supplies the complete desired representation for the target. The example returns ['PUT', '/tasks/1', {'title': 'A'}].",
+      "out": "['PUT', '/tasks/1', {'title': 'A'}]",
+      "cases": [
+        [
+          "replace('/tasks/1', {'title':'A'})",
+          [
+            "PUT",
+            "/tasks/1",
+            {
+              "title": "A"
+            }
+          ]
+        ],
+        [
+          "replace('/tasks/2', {'title':'B'})",
+          [
+            "PUT",
+            "/tasks/2",
+            {
+              "title": "B"
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing replace('/tasks/1', {'title':'A'}) by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Return a PUT request as [method, path, full object]",
+        "prompt": "Function — Define replace(path, task). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PUT\", the supplied path and the complete task dictionary.\nTest — Call replace('/tasks/2', {'title':'B'}) and print the returned value once, outside the function.",
+        "answer": "def replace(path, task):\n    return ['PUT',path,task]\n\nprint(replace('/tasks/2', {'title':'B'}))",
+        "lines": [
+          "Define replace. Each call supplies values for path, task, in that order.",
+          "PUT supplies the complete desired representation for the target.",
+          "Separate the function definition from the example call.",
+          "Run replace('/tasks/2', {'title':'B'}) and display the returned value. The result here is ['PUT', '/tasks/2', {'title': 'B'}]."
+        ],
+        "why": "PUT supplies the complete desired representation for the target. The example returns ['PUT', '/tasks/2', {'title': 'B'}].",
+        "out": "['PUT', '/tasks/2', {'title': 'B'}]",
+        "cases": [
+          [
+            "replace('/tasks/2', {'title':'B'})",
+            [
+              "PUT",
+              "/tasks/2",
+              {
+                "title": "B"
+              }
+            ]
+          ],
+          [
+            "replace('/tasks/1', {'title':'A'})",
+            [
+              "PUT",
+              "/tasks/1",
+              {
+                "title": "A"
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing replace('/tasks/2', {'title':'B'}) by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define replace(path, task). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A three-item list containing \"PUT\", the supplied path and the complete task dictionary."
+          ],
+          [
+            "Test",
+            "Call replace('/tasks/2', {'title':'B'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define replace(path, task). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A three-item list containing \"PUT\", the supplied path and the complete task dictionary."
+        ],
+        [
+          "Test",
+          "Call replace('/tasks/1', {'title':'A'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-04"
+    },
+    {
+      "title": "Return a PATCH request as [method, path, changes]",
+      "prompt": "Function — Define edit(path, changes). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PATCH\", the supplied path and the dictionary of changed fields only.\nTest — Call edit('/tasks/1', {'done':True}) and print the returned value once, outside the function.",
+      "answer": "def edit(path, changes):\n    return ['PATCH',path,changes]\n\nprint(edit('/tasks/1', {'done':True}))",
+      "lines": [
+        "Define edit. Each call supplies values for path, changes, in that order.",
+        "PATCH carries a description of changes understood by this API.",
+        "Separate the function definition from the example call.",
+        "Run edit('/tasks/1', {'done':True}) and display the returned value. The result here is ['PATCH', '/tasks/1', {'done': True}]."
+      ],
+      "why": "PATCH carries a description of changes understood by this API. The example returns ['PATCH', '/tasks/1', {'done': True}].",
+      "out": "['PATCH', '/tasks/1', {'done': True}]",
+      "cases": [
+        [
+          "edit('/tasks/1', {'done':True})",
+          [
+            "PATCH",
+            "/tasks/1",
+            {
+              "done": true
+            }
+          ]
+        ],
+        [
+          "edit('/tasks/2', {'title':'Fix'})",
+          [
+            "PATCH",
+            "/tasks/2",
+            {
+              "title": "Fix"
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing edit('/tasks/1', {'done':True}) by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Return a PATCH request as [method, path, changes]",
+        "prompt": "Function — Define edit(path, changes). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PATCH\", the supplied path and the dictionary of changed fields only.\nTest — Call edit('/tasks/2', {'title':'Fix'}) and print the returned value once, outside the function.",
+        "answer": "def edit(path, changes):\n    return ['PATCH',path,changes]\n\nprint(edit('/tasks/2', {'title':'Fix'}))",
+        "lines": [
+          "Define edit. Each call supplies values for path, changes, in that order.",
+          "PATCH carries a description of changes understood by this API.",
+          "Separate the function definition from the example call.",
+          "Run edit('/tasks/2', {'title':'Fix'}) and display the returned value. The result here is ['PATCH', '/tasks/2', {'title': 'Fix'}]."
+        ],
+        "why": "PATCH carries a description of changes understood by this API. The example returns ['PATCH', '/tasks/2', {'title': 'Fix'}].",
+        "out": "['PATCH', '/tasks/2', {'title': 'Fix'}]",
+        "cases": [
+          [
+            "edit('/tasks/2', {'title':'Fix'})",
+            [
+              "PATCH",
+              "/tasks/2",
+              {
+                "title": "Fix"
+              }
+            ]
+          ],
+          [
+            "edit('/tasks/1', {'done':True})",
+            [
+              "PATCH",
+              "/tasks/1",
+              {
+                "done": true
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing edit('/tasks/2', {'title':'Fix'}) by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define edit(path, changes). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A three-item list containing \"PATCH\", the supplied path and the dictionary of changed fields only."
+          ],
+          [
+            "Test",
+            "Call edit('/tasks/2', {'title':'Fix'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define edit(path, changes). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A three-item list containing \"PATCH\", the supplied path and the dictionary of changed fields only."
+        ],
+        [
+          "Test",
+          "Call edit('/tasks/1', {'done':True}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-05"
+    },
+    {
+      "title": "Check for a read method among GET, HEAD and POST",
+      "prompt": "Function — Define reads(method). Use the arguments so it also works with other inputs.\nReturn — True if the method is GET or HEAD. Both read a resource. Return False for POST.\nTest — Call reads('HEAD') and print the returned value once, outside the function.",
+      "answer": "def reads(method):\n    return method in ('GET','HEAD')\n\nprint(reads('HEAD'))",
+      "lines": [
+        "Define reads. Each call supplies values for method, in that order.",
+        "HEAD asks for the headers of a GET without its body.",
+        "Separate the function definition from the example call.",
+        "Run reads('HEAD') and display the returned value. The result here is True."
+      ],
+      "why": "HEAD asks for the headers of a GET without its body. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "reads('HEAD')",
+          true
+        ],
+        [
+          "reads('POST')",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing reads('HEAD') by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Check for a read method among GET, HEAD and POST",
+        "prompt": "Function — Define reads(method). Use the arguments so it also works with other inputs.\nReturn — True if the method is GET or HEAD. Both read a resource. Return False for POST.\nTest — Call reads('POST') and print the returned value once, outside the function.",
+        "answer": "def reads(method):\n    return method in ('GET','HEAD')\n\nprint(reads('POST'))",
+        "lines": [
+          "Define reads. Each call supplies values for method, in that order.",
+          "HEAD asks for the headers of a GET without its body.",
+          "Separate the function definition from the example call.",
+          "Run reads('POST') and display the returned value. The result here is False."
+        ],
+        "why": "HEAD asks for the headers of a GET without its body. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "reads('POST')",
+            false
+          ],
+          [
+            "reads('HEAD')",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing reads('POST') by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define reads(method). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the method is GET or HEAD. Both read a resource. Return False for POST."
+          ],
+          [
+            "Test",
+            "Call reads('POST') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define reads(method). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the method is GET or HEAD. Both read a resource. Return False for POST."
+        ],
+        [
+          "Test",
+          "Call reads('HEAD') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-06"
+    },
+    {
+      "title": "Check if GET, PUT, DELETE or POST is idempotent by HTTP definition",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define repeatable(method). Use the arguments so it also works with other inputs.\nReturn — True for GET, PUT or DELETE and False for POST. Here idempotent means repeating a request has the same intended effect on server state.\nTest — Call repeatable('DELETE') and print the returned value once, outside the function.",
+      "answer": "def repeatable(method):\n    return method in ('GET','PUT','DELETE')\n\nprint(repeatable('DELETE'))",
+      "lines": [
+        "Define repeatable. Each call supplies values for method, in that order.",
+        "Idempotent means repeating the same request has the same intended server effect. Response codes can differ.",
+        "Separate the function definition from the example call.",
+        "Run repeatable('DELETE') and display the returned value. The result here is True."
+      ],
+      "why": "Idempotent means repeating the same request has the same intended server effect. Response codes can differ. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "repeatable('DELETE')",
+          true
+        ],
+        [
+          "repeatable('POST')",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def repeatable(method):\n    return method in ('GET','POST')\n\nprint(repeatable('DELETE'))",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Check the value returned by repeatable before printing it.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Check if GET, PUT, DELETE or POST is idempotent by HTTP definition",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define repeatable(method). Use the arguments so it also works with other inputs.\nReturn — True for GET, PUT or DELETE and False for POST. Here idempotent means repeating a request has the same intended effect on server state.\nTest — Call repeatable('POST') and print the returned value once, outside the function.",
+        "answer": "def repeatable(method):\n    return method in ('GET','PUT','DELETE')\n\nprint(repeatable('POST'))",
+        "lines": [
+          "Define repeatable. Each call supplies values for method, in that order.",
+          "Idempotent means repeating the same request has the same intended server effect. Response codes can differ.",
+          "Separate the function definition from the example call.",
+          "Run repeatable('POST') and display the returned value. The result here is False."
+        ],
+        "why": "Idempotent means repeating the same request has the same intended server effect. Response codes can differ. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "repeatable('POST')",
+            false
+          ],
+          [
+            "repeatable('DELETE')",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def repeatable(method):\n    return method in ('GET','POST')\n\nprint(repeatable('POST'))",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Check the value returned by repeatable before printing it.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define repeatable(method). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True for GET, PUT or DELETE and False for POST. Here idempotent means repeating a request has the same intended effect on server state."
+          ],
+          [
+            "Test",
+            "Call repeatable('POST') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define repeatable(method). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True for GET, PUT or DELETE and False for POST. Here idempotent means repeating a request has the same intended effect on server state."
+        ],
+        [
+          "Test",
+          "Call repeatable('DELETE') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-07"
+    },
+    {
+      "title": "Apply a partial update without mutating the original",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define merge(old, patch). Use the arguments so it also works with other inputs.\nReturn — A new dictionary containing the original fields plus the patch. Let patch values replace matching keys without changing the original.\nTest — Call merge({'id':1}, {'done':True}) and print the returned value once, outside the function.",
+      "answer": "def merge(old, patch):\n    return {**old,**patch}\n\nprint(merge({'id':1}, {'done':True}))",
+      "lines": [
+        "Define merge. Each call supplies values for old, patch, in that order.",
+        "Copy existing fields, then let matching patch keys replace their values.",
+        "Separate the function definition from the example call.",
+        "Run merge({'id':1}, {'done':True}) and display the returned value. The result here is {'id': 1, 'done': True}."
+      ],
+      "why": "Copy existing fields, then let matching patch keys replace their values. The example returns {'id': 1, 'done': True}.",
+      "out": "{'id': 1, 'done': True}",
+      "cases": [
+        [
+          "merge({'id':1}, {'done':True})",
+          {
+            "id": 1,
+            "done": true
+          }
+        ],
+        [
+          "merge({'id':2,'done':False}, {'done':True})",
+          {
+            "id": 2,
+            "done": true
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def merge(old, patch):\n    return {**patch,**old}\n\nprint(merge({'id':1}, {'done':True}))",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Check the value returned by merge before printing it.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Apply a partial update without mutating the original",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define merge(old, patch). Use the arguments so it also works with other inputs.\nReturn — A new dictionary containing the original fields plus the patch. Let patch values replace matching keys without changing the original.\nTest — Call merge({'id':2,'done':False}, {'done':True}) and print the returned value once, outside the function.",
+        "answer": "def merge(old, patch):\n    return {**old,**patch}\n\nprint(merge({'id':2,'done':False}, {'done':True}))",
+        "lines": [
+          "Define merge. Each call supplies values for old, patch, in that order.",
+          "Copy existing fields, then let matching patch keys replace their values.",
+          "Separate the function definition from the example call.",
+          "Run merge({'id':2,'done':False}, {'done':True}) and display the returned value. The result here is {'id': 2, 'done': True}."
+        ],
+        "why": "Copy existing fields, then let matching patch keys replace their values. The example returns {'id': 2, 'done': True}.",
+        "out": "{'id': 2, 'done': True}",
+        "cases": [
+          [
+            "merge({'id':2,'done':False}, {'done':True})",
+            {
+              "id": 2,
+              "done": true
+            }
+          ],
+          [
+            "merge({'id':1}, {'done':True})",
+            {
+              "id": 1,
+              "done": true
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def merge(old, patch):\n    return {**patch,**old}\n\nprint(merge({'id':2,'done':False}, {'done':True}))",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Check the value returned by merge before printing it.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define merge(old, patch). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A new dictionary containing the original fields plus the patch. Let patch values replace matching keys without changing the original."
+          ],
+          [
+            "Test",
+            "Call merge({'id':2,'done':False}, {'done':True}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define merge(old, patch). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A new dictionary containing the original fields plus the patch. Let patch values replace matching keys without changing the original."
+        ],
+        [
+          "Test",
+          "Call merge({'id':1}, {'done':True}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-08"
+    },
+    {
+      "title": "Build [POST, /tasks, a body containing title]",
+      "prompt": "Function — Define new(title). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"POST\", \"/tasks\" and a dictionary with a single \"title\" field.\nTest — Call new('Read') and print the returned value once, outside the function.",
+      "answer": "def new(title):\n    return ['POST','/tasks',{'title':title}]\n\nprint(new('Read'))",
+      "lines": [
+        "Define new. Each call supplies values for title, in that order.",
+        "Keep the method, collection path and new fields in separate positions.",
+        "Separate the function definition from the example call.",
+        "Run new('Read') and display the returned value. The result here is ['POST', '/tasks', {'title': 'Read'}]."
+      ],
+      "why": "Keep the method, collection path and new fields in separate positions. The example returns ['POST', '/tasks', {'title': 'Read'}].",
+      "out": "['POST', '/tasks', {'title': 'Read'}]",
+      "cases": [
+        [
+          "new('Read')",
+          [
+            "POST",
+            "/tasks",
+            {
+              "title": "Read"
+            }
+          ]
+        ],
+        [
+          "new('Code')",
+          [
+            "POST",
+            "/tasks",
+            {
+              "title": "Code"
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing new('Read') by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Build [POST, /tasks, a body containing title]",
+        "prompt": "Function — Define new(title). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"POST\", \"/tasks\" and a dictionary with a single \"title\" field.\nTest — Call new('Code') and print the returned value once, outside the function.",
+        "answer": "def new(title):\n    return ['POST','/tasks',{'title':title}]\n\nprint(new('Code'))",
+        "lines": [
+          "Define new. Each call supplies values for title, in that order.",
+          "Keep the method, collection path and new fields in separate positions.",
+          "Separate the function definition from the example call.",
+          "Run new('Code') and display the returned value. The result here is ['POST', '/tasks', {'title': 'Code'}]."
+        ],
+        "why": "Keep the method, collection path and new fields in separate positions. The example returns ['POST', '/tasks', {'title': 'Code'}].",
+        "out": "['POST', '/tasks', {'title': 'Code'}]",
+        "cases": [
+          [
+            "new('Code')",
+            [
+              "POST",
+              "/tasks",
+              {
+                "title": "Code"
+              }
+            ]
+          ],
+          [
+            "new('Read')",
+            [
+              "POST",
+              "/tasks",
+              {
+                "title": "Read"
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing new('Code') by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define new(title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A three-item list containing \"POST\", \"/tasks\" and a dictionary with a single \"title\" field."
+          ],
+          [
+            "Test",
+            "Call new('Code') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define new(title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A three-item list containing \"POST\", \"/tasks\" and a dictionary with a single \"title\" field."
+        ],
+        [
+          "Test",
+          "Call new('Read') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-09"
+    },
+    {
+      "title": "Build [PATCH, /tasks/ID, a body with done set to True]",
+      "prompt": "Function — Define finish(task_id). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PATCH\", the path /tasks/ID using the supplied ID, and a dictionary with \"done\" set to True.\nTest — Call finish(2) and print the returned value once, outside the function.",
+      "answer": "def finish(task_id):\n    return ['PATCH',f'/tasks/{task_id}',{'done':True}]\n\nprint(finish(2))",
+      "lines": [
+        "Define finish. Each call supplies values for task_id, in that order.",
+        "Identify one task and send just its new completion state.",
+        "Separate the function definition from the example call.",
+        "Run finish(2) and display the returned value. The result here is ['PATCH', '/tasks/2', {'done': True}]."
+      ],
+      "why": "Identify one task and send just its new completion state. The example returns ['PATCH', '/tasks/2', {'done': True}].",
+      "out": "['PATCH', '/tasks/2', {'done': True}]",
+      "cases": [
+        [
+          "finish(2)",
+          [
+            "PATCH",
+            "/tasks/2",
+            {
+              "done": true
+            }
+          ]
+        ],
+        [
+          "finish(9)",
+          [
+            "PATCH",
+            "/tasks/9",
+            {
+              "done": true
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing finish(2) by hand.",
+      "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+      "variation": {
+        "title": "Build [PATCH, /tasks/ID, a body with done set to True]",
+        "prompt": "Function — Define finish(task_id). Use the arguments so it also works with other inputs.\nReturn — A three-item list containing \"PATCH\", the path /tasks/ID using the supplied ID, and a dictionary with \"done\" set to True.\nTest — Call finish(9) and print the returned value once, outside the function.",
+        "answer": "def finish(task_id):\n    return ['PATCH',f'/tasks/{task_id}',{'done':True}]\n\nprint(finish(9))",
+        "lines": [
+          "Define finish. Each call supplies values for task_id, in that order.",
+          "Identify one task and send just its new completion state.",
+          "Separate the function definition from the example call.",
+          "Run finish(9) and display the returned value. The result here is ['PATCH', '/tasks/9', {'done': True}]."
+        ],
+        "why": "Identify one task and send just its new completion state. The example returns ['PATCH', '/tasks/9', {'done': True}].",
+        "out": "['PATCH', '/tasks/9', {'done': True}]",
+        "cases": [
+          [
+            "finish(9)",
+            [
+              "PATCH",
+              "/tasks/9",
+              {
+                "done": true
+              }
+            ]
+          ],
+          [
+            "finish(2)",
+            [
+              "PATCH",
+              "/tasks/2",
+              {
+                "done": true
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Use the collection path for creation and a path ending in an ID for changes to one resource. Try tracing finish(9) by hand.",
+        "use": "Build request descriptions for a task editor that can create, view, update and remove records.",
+        "brief": [
+          [
+            "Function",
+            "Define finish(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A three-item list containing \"PATCH\", the path /tasks/ID using the supplied ID, and a dictionary with \"done\" set to True."
+          ],
+          [
+            "Test",
+            "Call finish(9) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define finish(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A three-item list containing \"PATCH\", the path /tasks/ID using the supplied ID, and a dictionary with \"done\" set to True."
+        ],
+        [
+          "Test",
+          "Call finish(2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-04-10"
+    }
+  ],
+  "id": "api-04",
+  "version": 1
+}

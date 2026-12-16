@@ -1,0 +1,617 @@
+{
+  "name": "List comprehensions",
+  "items": [
+    {
+      "title": "Copy values",
+      "prompt": "Task — Use a list comprehension to copy 0 through 3.\nRule — Keep the numbers in ascending order, including both endpoints.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [x for x in range(4)]\nprint(values)",
+      "why": "range(4) starts at zero and stops before four. Copy each number into a new list. The result is [0, 1, 2, 3].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[0, 1, 2, 3]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "range(4) starts at zero and stops before four. Copy each number into a new list.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Copy values",
+        "prompt": "Task — Use a list comprehension to copy 0 through 5.\nRule — Keep the numbers in ascending order, including both endpoints.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [x for x in range(6)]\nprint(values)",
+        "why": "range(6) produces zero through five. Copy each value in turn. The example prints [0, 1, 2, 3, 4, 5].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[0, 1, 2, 3, 4, 5]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "range(6) produces zero through five. Copy each value in turn.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to copy 0 through 5."
+          ],
+          [
+            "Rule",
+            "Keep the numbers in ascending order, including both endpoints."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to copy 0 through 3."
+        ],
+        [
+          "Rule",
+          "Keep the numbers in ascending order, including both endpoints."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-01"
+    },
+    {
+      "title": "Double items",
+      "prompt": "Task — Use a list comprehension to double each value in [2, 4, 6].\nRule — Keep the input order and include each doubled number once.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [x * 2 for x in [2, 4, 6]]\nprint(values)",
+      "why": "Visit 2, 4 and 6 in order. Multiply each by two before saving it. The result is [4, 8, 12].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[4, 8, 12]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Visit 2, 4 and 6 in order. Multiply each by two before saving it.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Double items",
+        "prompt": "Task — Use a list comprehension to double each value in [3, 5, 7].\nRule — Keep the input order and include each doubled number once.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [x * 2 for x in [3, 5, 7]]\nprint(values)",
+        "why": "Double each number by multiplying it by two. The example prints [6, 10, 14].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[6, 10, 14]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Double each number by multiplying it by two.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to double each value in [3, 5, 7]."
+          ],
+          [
+            "Rule",
+            "Keep the input order and include each doubled number once."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to double each value in [2, 4, 6]."
+        ],
+        [
+          "Rule",
+          "Keep the input order and include each doubled number once."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-02"
+    },
+    {
+      "title": "Squares",
+      "prompt": "Task — Use a list comprehension to square 1 through 4.\nRule — Multiply each number by itself and include both endpoints.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [x ** 2 for x in range(1, 5)]\nprint(values)",
+      "why": "Generate 1 through 4. The ** operator squares each number when its exponent is two. The result is [1, 4, 9, 16].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[1, 4, 9, 16]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Generate 1 through 4. The ** operator squares each number when its exponent is two.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Squares",
+        "prompt": "Task — Use a list comprehension to square 1 through 5.\nRule — Multiply each number by itself and include both endpoints.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [x ** 2 for x in range(1, 6)]\nprint(values)",
+        "why": "Square the integers from one to five. The range stops before six. The example prints [1, 4, 9, 16, 25].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[1, 4, 9, 16, 25]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Square the integers from one to five. The range stops before six.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to square 1 through 5."
+          ],
+          [
+            "Rule",
+            "Multiply each number by itself and include both endpoints."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to square 1 through 4."
+        ],
+        [
+          "Rule",
+          "Multiply each number by itself and include both endpoints."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-03"
+    },
+    {
+      "title": "Even only",
+      "prompt": "Task — Use a list comprehension to keep even numbers from 0 through 6.\nRule — Include both endpoints if they are even.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [x for x in range(7) if x % 2 == 0]\nprint(values)",
+      "why": "Test the remainder after division by two. Keep zero and every other even number through six. The result is [0, 2, 4, 6].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[0, 2, 4, 6]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Test the remainder after division by two. Keep zero and every other even number through six.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Even only",
+        "prompt": "Task — Use a list comprehension to keep even numbers from 0 through 8.\nRule — Include both endpoints if they are even.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [x for x in range(9) if x % 2 == 0]\nprint(values)",
+        "why": "Visit zero through eight and retain values divisible by two. The example prints [0, 2, 4, 6, 8].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[0, 2, 4, 6, 8]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Visit zero through eight and retain values divisible by two.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to keep even numbers from 0 through 8."
+          ],
+          [
+            "Rule",
+            "Include both endpoints if they are even."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to keep even numbers from 0 through 6."
+        ],
+        [
+          "Rule",
+          "Include both endpoints if they are even."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-04"
+    },
+    {
+      "title": "Passing scores",
+      "prompt": "Task — Use a list comprehension to keep scores at least 70 in [61, 70, 88].\nRule — Include the cutoff itself and keep the original order.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [s for s in [61, 70, 88] if s >= 70]\nprint(values)",
+      "why": "Discard 61 because it falls below 70. The >= comparison keeps the boundary value 70 and the higher score 88. The result is [70, 88].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[70, 88]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Discard 61 because it falls below 70. The >= comparison keeps the boundary value 70 and the higher score 88.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Passing scores",
+        "prompt": "Task — Use a list comprehension to keep scores at least 70 in [61, 70, 90].\nRule — Include the cutoff itself and keep the original order.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [s for s in [61, 70, 90] if s >= 70]\nprint(values)",
+        "why": "Keep 70 and 90 because the cutoff includes 70. The example prints [70, 90].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[70, 90]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Keep 70 and 90 because the cutoff includes 70.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to keep scores at least 70 in [61, 70, 90]."
+          ],
+          [
+            "Rule",
+            "Include the cutoff itself and keep the original order."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to keep scores at least 70 in [61, 70, 88]."
+        ],
+        [
+          "Rule",
+          "Include the cutoff itself and keep the original order."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-05"
+    },
+    {
+      "title": "Clean names",
+      "prompt": "Task — Use a list comprehension to trim each name in [\" Ana \", \" Kai \"].\nRule — Remove whitespace from both ends of each string.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [s.strip() for s in [\" Ana \", \" Kai \"]]\nprint(values)",
+      "why": "Call strip on each name to remove spaces at both ends without changing internal characters. The result is ['Ana', 'Kai'].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "['Ana', 'Kai']",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Call strip on each name to remove spaces at both ends without changing internal characters.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Clean names",
+        "prompt": "Task — Use a list comprehension to trim each name in [\" Bea \", \" Kai \"].\nRule — Remove whitespace from both ends of each string.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [s.strip() for s in [\" Bea \", \" Kai \"]]\nprint(values)",
+        "why": "Trim whitespace from the start and end of both names. The example prints ['Bea', 'Kai'].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "['Bea', 'Kai']",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Trim whitespace from the start and end of both names.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to trim each name in [\" Bea \", \" Kai \"]."
+          ],
+          [
+            "Rule",
+            "Remove whitespace from both ends of each string."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to trim each name in [\" Ana \", \" Kai \"]."
+        ],
+        [
+          "Rule",
+          "Remove whitespace from both ends of each string."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-06"
+    },
+    {
+      "title": "Word lengths",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Use a list comprehension to count letters in each of [\"Git\", \"Python\"].\nRule — Return one integer per word in input order.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [len(s) for s in [\"Git\", \"Python\"]]\nprint(values)",
+      "why": "Use len on each word. Git has three characters and Python has six. The result is [3, 6].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[3, 6]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Use len on each word. Git has three characters and Python has six.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "starter": "values = [s for s in [\"Git\", \"Python\"]]\nprint(values)",
+      "variation": {
+        "title": "Word lengths",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Use a list comprehension to count letters in each of [\"Git\", \"Java\"].\nRule — Return one integer per word in input order.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [len(s) for s in [\"Git\", \"Java\"]]\nprint(values)",
+        "why": "Count each word’s characters. Git has three and Java has four. The example prints [3, 4].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[3, 4]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Count each word’s characters. Git has three and Java has four.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "starter": "values = [s for s in [\"Git\", \"Java\"]]\nprint(values)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Task",
+            "Use a list comprehension to count letters in each of [\"Git\", \"Java\"]."
+          ],
+          [
+            "Rule",
+            "Return one integer per word in input order."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Task",
+          "Use a list comprehension to count letters in each of [\"Git\", \"Python\"]."
+        ],
+        [
+          "Rule",
+          "Return one integer per word in input order."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-07"
+    },
+    {
+      "title": "Label scores",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Use a list comprehension to label 60 and 90 as \"pass\" or \"retry\" with a cutoff of 70.\nRule — Use pass for 70 or higher and retry for lower scores. Keep one label per score.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [\"pass\" if n >= 70 else \"retry\" for n in [60, 90]]\nprint(values)",
+      "why": "For each score choose a label. The conditional goes before for because every score needs one label. The result is ['retry', 'pass'].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "['retry', 'pass']",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "For each score choose a label. The conditional goes before for because every score needs one label.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "starter": "values = [\"pass\" if n < 70 else \"retry\" for n in [60, 90]]\nprint(values)",
+      "variation": {
+        "title": "Label scores",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Use a list comprehension to label 60 and 80 as \"pass\" or \"retry\" with a cutoff of 70.\nRule — Use pass for 70 or higher and retry for lower scores. Keep one label per score.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [\"pass\" if n >= 70 else \"retry\" for n in [60, 80]]\nprint(values)",
+        "why": "Assign a label to each score by testing the cutoff. The example prints ['retry', 'pass'].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "['retry', 'pass']",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Assign a label to each score by testing the cutoff.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "starter": "values = [\"pass\" if n < 70 else \"retry\" for n in [60, 80]]\nprint(values)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Task",
+            "Use a list comprehension to label 60 and 80 as \"pass\" or \"retry\" with a cutoff of 70."
+          ],
+          [
+            "Rule",
+            "Use pass for 70 or higher and retry for lower scores. Keep one label per score."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Task",
+          "Use a list comprehension to label 60 and 90 as \"pass\" or \"retry\" with a cutoff of 70."
+        ],
+        [
+          "Rule",
+          "Use pass for 70 or higher and retry for lower scores. Keep one label per score."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-08"
+    },
+    {
+      "title": "Flatten rows",
+      "prompt": "Task — Use a list comprehension to flatten [[1, 2], [3, 4]] into one list.\nRule — Read each row left to right, then move to the next row.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [x for row in [[1, 2], [3, 4]] for x in row]\nprint(values)",
+      "why": "Take each inner list as row, then copy each x from that row into one flat list. The result is [1, 2, 3, 4].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[1, 2, 3, 4]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Take each inner list as row, then copy each x from that row into one flat list.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Flatten rows",
+        "prompt": "Task — Use a list comprehension to flatten [[1, 2], [5, 6]] into one list.\nRule — Read each row left to right, then move to the next row.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [x for row in [[1, 2], [5, 6]] for x in row]\nprint(values)",
+        "why": "The outer loop selects a row. The inner loop copies its elements to the flat list. The example prints [1, 2, 5, 6].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[1, 2, 5, 6]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "The outer loop selects a row. The inner loop copies its elements to the flat list.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to flatten [[1, 2], [5, 6]] into one list."
+          ],
+          [
+            "Rule",
+            "Read each row left to right, then move to the next row."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to flatten [[1, 2], [3, 4]] into one list."
+        ],
+        [
+          "Rule",
+          "Read each row left to right, then move to the next row."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-09"
+    },
+    {
+      "title": "Read API data",
+      "prompt": "Task — Use a list comprehension to extract the id values from [{\"id\": 1}, {\"id\": 2}].\nRule — Keep the original order of the records and include only numeric IDs.\nPrint — One complete Python list on a single line.",
+      "answer": "values = [t[\"id\"] for t in [{\"id\": 1}, {\"id\": 2}]]\nprint(values)",
+      "why": "Each t is a dictionary. Read its id key and collect the two integers in order. The result is [1, 2].",
+      "rule": "ListComp",
+      "test": "",
+      "out": "[1, 2]",
+      "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+      "use": "Map API records to display values or filter a list of results.",
+      "lines": [
+        "Each t is a dictionary. Read its id key and collect the two integers in order.",
+        "Display values. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Read API data",
+        "prompt": "Task — Use a list comprehension to extract the id values from [{\"id\": 1}, {\"id\": 7}].\nRule — Keep the original order of the records and include only numeric IDs.\nPrint — One complete Python list on a single line.",
+        "answer": "values = [t[\"id\"] for t in [{\"id\": 1}, {\"id\": 7}]]\nprint(values)",
+        "why": "Read the id field of each dictionary in order. The example prints [1, 7].",
+        "rule": "ListComp",
+        "test": "",
+        "out": "[1, 7]",
+        "mistake": "Write the output expression before for. A trailing if removes items while an inline if/else transforms them.",
+        "use": "Map API records to display values or filter a list of results.",
+        "lines": [
+          "Read the id field of each dictionary in order.",
+          "Display values. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use a list comprehension to extract the id values from [{\"id\": 1}, {\"id\": 7}]."
+          ],
+          [
+            "Rule",
+            "Keep the original order of the records and include only numeric IDs."
+          ],
+          [
+            "Print",
+            "One complete Python list on a single line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use a list comprehension to extract the id values from [{\"id\": 1}, {\"id\": 2}]."
+        ],
+        [
+          "Rule",
+          "Keep the original order of the records and include only numeric IDs."
+        ],
+        [
+          "Print",
+          "One complete Python list on a single line."
+        ]
+      ],
+      "id": "python-16-10"
+    }
+  ],
+  "id": "python-16",
+  "version": 1
+}

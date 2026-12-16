@@ -1,0 +1,657 @@
+{
+  "name": "Functions",
+  "items": [
+    {
+      "title": "Double",
+      "prompt": "Function — Define double(n). Use the arguments so it also works with other inputs.\nReturn — Twice the input number.\nTest — Call double(4) and print the returned value once, outside the function.",
+      "answer": "def double(n):\n    return n * 2\n\nprint(double(4))",
+      "why": "return sends a value back to the caller. For example, double(9) returns 18. The example prints 8.",
+      "rule": "FunctionDef",
+      "test": "double(9) == 18",
+      "out": "8",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define double(n). Its indented body runs only when called.",
+        "Evaluate n * 2 and give the result to the caller. return sends a value back to the caller. For example, double(9) returns 18.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display double(4). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Double",
+        "prompt": "Function — Define double(n). Use the arguments so it also works with other inputs.\nReturn — Twice the input number.\nTest — Call double(7) and print the returned value once, outside the function.",
+        "answer": "def double(n):\n    return n * 2\n\nprint(double(7))",
+        "why": "return sends a value back to the caller. For example, double(9) returns 18. The example prints 14.",
+        "rule": "FunctionDef",
+        "test": "double(9) == 18",
+        "out": "14",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define double(n). Its indented body runs only when called.",
+          "Evaluate n * 2 and give the result to the caller. return sends a value back to the caller. For example, double(9) returns 18.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display double(7). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define double(n). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "Twice the input number."
+          ],
+          [
+            "Test",
+            "Call double(7) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define double(n). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "Twice the input number."
+        ],
+        [
+          "Test",
+          "Call double(4) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-01"
+    },
+    {
+      "title": "Greet",
+      "prompt": "Function — Define greet(name). Use the arguments so it also works with other inputs.\nReturn — A greeting in the format “Hi, NAME!” with the supplied name in place of NAME.\nTest — Call greet(\"Ana\") and print the returned value once, outside the function.",
+      "answer": "def greet(name):\n    return f\"Hi, {name}!\"\n\nprint(greet(\"Ana\"))",
+      "why": "return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'. The example prints Hi, Ana!.",
+      "rule": "FunctionDef",
+      "test": "greet(\"Kai\") == 'Hi, Kai!'",
+      "out": "Hi, Ana!",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define greet(name). Its indented body runs only when called.",
+        "Evaluate f\"Hi, {name}!\" and give the result to the caller. return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display greet(\"Ana\"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Greet",
+        "prompt": "Function — Define greet(name). Use the arguments so it also works with other inputs.\nReturn — A greeting in the format “Hi, NAME!” with the supplied name in place of NAME.\nTest — Call greet(\"Mia\") and print the returned value once, outside the function.",
+        "answer": "def greet(name):\n    return f\"Hi, {name}!\"\n\nprint(greet(\"Mia\"))",
+        "why": "return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'. The example prints Hi, Mia!.",
+        "rule": "FunctionDef",
+        "test": "greet(\"Kai\") == 'Hi, Kai!'",
+        "out": "Hi, Mia!",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define greet(name). Its indented body runs only when called.",
+          "Evaluate f\"Hi, {name}!\" and give the result to the caller. return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display greet(\"Mia\"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define greet(name). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A greeting in the format “Hi, NAME!” with the supplied name in place of NAME."
+          ],
+          [
+            "Test",
+            "Call greet(\"Mia\") and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define greet(name). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A greeting in the format “Hi, NAME!” with the supplied name in place of NAME."
+        ],
+        [
+          "Test",
+          "Call greet(\"Ana\") and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-02"
+    },
+    {
+      "title": "Add",
+      "prompt": "Function — Define add(a, b). Use the arguments so it also works with other inputs.\nReturn — The sum of a and b.\nTest — Call add(2, 5) and print the returned value once, outside the function.",
+      "answer": "def add(a, b):\n    return a + b\n\nprint(add(2, 5))",
+      "why": "return sends a value back to the caller. For example, add(8, 9) returns 17. The example prints 7.",
+      "rule": "FunctionDef",
+      "test": "add(8, 9) == 17",
+      "out": "7",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define add(a, b). Its indented body runs only when called.",
+        "Evaluate a + b and give the result to the caller. return sends a value back to the caller. For example, add(8, 9) returns 17.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display add(2, 5). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Add",
+        "prompt": "Function — Define add(a, b). Use the arguments so it also works with other inputs.\nReturn — The sum of a and b.\nTest — Call add(3, 6) and print the returned value once, outside the function.",
+        "answer": "def add(a, b):\n    return a + b\n\nprint(add(3, 6))",
+        "why": "return sends a value back to the caller. For example, add(8, 9) returns 17. The example prints 9.",
+        "rule": "FunctionDef",
+        "test": "add(8, 9) == 17",
+        "out": "9",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define add(a, b). Its indented body runs only when called.",
+          "Evaluate a + b and give the result to the caller. return sends a value back to the caller. For example, add(8, 9) returns 17.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display add(3, 6). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define add(a, b). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The sum of a and b."
+          ],
+          [
+            "Test",
+            "Call add(3, 6) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define add(a, b). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The sum of a and b."
+        ],
+        [
+          "Test",
+          "Call add(2, 5) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-03"
+    },
+    {
+      "title": "Is even",
+      "prompt": "Function — Define is_even(n). Use the arguments so it also works with other inputs.\nReturn — True if the integer is divisible by 2, otherwise False.\nTest — Call is_even(8) and print the returned value once, outside the function.",
+      "answer": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(8))",
+      "why": "return sends a value back to the caller. For example, is_even(3) returns False. The example prints True.",
+      "rule": "FunctionDef",
+      "test": "is_even(3) == False",
+      "out": "True",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define is_even(n). Its indented body runs only when called.",
+        "Evaluate n % 2 == 0 and give the result to the caller. return sends a value back to the caller. For example, is_even(3) returns False.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display is_even(8). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Is even",
+        "prompt": "Function — Define is_even(n). Use the arguments so it also works with other inputs.\nReturn — True if the integer is divisible by 2, otherwise False.\nTest — Call is_even(11) and print the returned value once, outside the function.",
+        "answer": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(11))",
+        "why": "return sends a value back to the caller. For example, is_even(3) returns False. The example prints False.",
+        "rule": "FunctionDef",
+        "test": "is_even(3) == False",
+        "out": "False",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define is_even(n). Its indented body runs only when called.",
+          "Evaluate n % 2 == 0 and give the result to the caller. return sends a value back to the caller. For example, is_even(3) returns False.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display is_even(11). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define is_even(n). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the integer is divisible by 2, otherwise False."
+          ],
+          [
+            "Test",
+            "Call is_even(11) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define is_even(n). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the integer is divisible by 2, otherwise False."
+        ],
+        [
+          "Test",
+          "Call is_even(8) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-04"
+    },
+    {
+      "title": "Passed",
+      "prompt": "Function — Define passed(score). Use the arguments so it also works with other inputs.\nReturn — True when the score is at least 70, otherwise False.\nTest — Call passed(69) and print the returned value once, outside the function.",
+      "answer": "def passed(score):\n    return score >= 70\n\nprint(passed(69))",
+      "why": "return sends a value back to the caller. For example, passed(70) returns True. The example prints False.",
+      "rule": "FunctionDef",
+      "test": "passed(70) == True",
+      "out": "False",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define passed(score). Its indented body runs only when called.",
+        "Evaluate score >= 70 and give the result to the caller. return sends a value back to the caller. For example, passed(70) returns True.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display passed(69). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Passed",
+        "prompt": "Function — Define passed(score). Use the arguments so it also works with other inputs.\nReturn — True when the score is at least 70, otherwise False.\nTest — Call passed(81) and print the returned value once, outside the function.",
+        "answer": "def passed(score):\n    return score >= 70\n\nprint(passed(81))",
+        "why": "return sends a value back to the caller. For example, passed(70) returns True. The example prints True.",
+        "rule": "FunctionDef",
+        "test": "passed(70) == True",
+        "out": "True",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define passed(score). Its indented body runs only when called.",
+          "Evaluate score >= 70 and give the result to the caller. return sends a value back to the caller. For example, passed(70) returns True.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display passed(81). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define passed(score). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True when the score is at least 70, otherwise False."
+          ],
+          [
+            "Test",
+            "Call passed(81) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define passed(score). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True when the score is at least 70, otherwise False."
+        ],
+        [
+          "Test",
+          "Call passed(69) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-05"
+    },
+    {
+      "title": "Discount",
+      "prompt": "Function — Define discount(price, amount=5). Use the arguments so it also works with other inputs.\nReturn — The price after subtracting amount. If amount is omitted, subtract 5.\nTest — Call discount(20) and print the returned value once, outside the function.",
+      "answer": "def discount(price, amount=5):\n    return price - amount\n\nprint(discount(20))",
+      "why": "return sends a value back to the caller. For example, discount(17, 8) returns 9. The example prints 15.",
+      "rule": "FunctionDef",
+      "test": "discount(17, 8) == 9",
+      "out": "15",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define discount(price, amount=5). Its indented body runs only when called.",
+        "Evaluate price - amount and give the result to the caller. return sends a value back to the caller. For example, discount(17, 8) returns 9.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display discount(20). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Discount",
+        "prompt": "Function — Define discount(price, amount=5). Use the arguments so it also works with other inputs.\nReturn — The price after subtracting amount. If amount is omitted, subtract 5.\nTest — Call discount(27) and print the returned value once, outside the function.",
+        "answer": "def discount(price, amount=5):\n    return price - amount\n\nprint(discount(27))",
+        "why": "return sends a value back to the caller. For example, discount(17, 8) returns 9. The example prints 22.",
+        "rule": "FunctionDef",
+        "test": "discount(17, 8) == 9",
+        "out": "22",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define discount(price, amount=5). Its indented body runs only when called.",
+          "Evaluate price - amount and give the result to the caller. return sends a value back to the caller. For example, discount(17, 8) returns 9.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display discount(27). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define discount(price, amount=5). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The price after subtracting amount. If amount is omitted, subtract 5."
+          ],
+          [
+            "Test",
+            "Call discount(27) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define discount(price, amount=5). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The price after subtracting amount. If amount is omitted, subtract 5."
+        ],
+        [
+          "Test",
+          "Call discount(20) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-06"
+    },
+    {
+      "title": "First",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define first(items). Use the arguments so it also works with other inputs.\nReturn — The first item of the list, or None if the list is empty.\nTest — Call first([3, 4]) and print the returned value once, outside the function.",
+      "answer": "def first(items):\n    return items[0] if items else None\n\nprint(first([3, 4]))",
+      "why": "return sends a value back to the caller. For example, first([]) returns None. The example prints 3.",
+      "rule": "FunctionDef",
+      "test": "first([]) == None",
+      "out": "3",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define first(items). Its indented body runs only when called.",
+        "Evaluate items[0] if items else None and give the result to the caller. return sends a value back to the caller. For example, first([]) returns None.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display first([3, 4]). Each call writes one line to the output."
+      ],
+      "starter": "def first(items):\n    return items[0] if items else 0\n\nprint(first([3, 4]))",
+      "variation": {
+        "title": "First",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define first(items). Use the arguments so it also works with other inputs.\nReturn — The first item of the list, or None if the list is empty.\nTest — Call first([8, 9]) and print the returned value once, outside the function.",
+        "answer": "def first(items):\n    return items[0] if items else None\n\nprint(first([8, 9]))",
+        "why": "return sends a value back to the caller. For example, first([]) returns None. The example prints 8.",
+        "rule": "FunctionDef",
+        "test": "first([]) == None",
+        "out": "8",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define first(items). Its indented body runs only when called.",
+          "Evaluate items[0] if items else None and give the result to the caller. return sends a value back to the caller. For example, first([]) returns None.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display first([8, 9]). Each call writes one line to the output."
+        ],
+        "starter": "def first(items):\n    return items[0] if items else 0\n\nprint(first([8, 9]))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define first(items). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The first item of the list, or None if the list is empty."
+          ],
+          [
+            "Test",
+            "Call first([8, 9]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define first(items). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The first item of the list, or None if the list is empty."
+        ],
+        [
+          "Test",
+          "Call first([3, 4]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-07"
+    },
+    {
+      "title": "Normalize",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define normalize(text). Use the arguments so it also works with other inputs.\nReturn — A lowercase copy of the text with whitespace removed from both ends.\nTest — Call normalize(\"  HELLO  \") and print the returned value once, outside the function.",
+      "answer": "def normalize(text):\n    return text.strip().lower()\n\nprint(normalize(\"  HELLO  \"))",
+      "why": "return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'. The example prints hello.",
+      "rule": "FunctionDef",
+      "test": "normalize( \" Git \" ) == 'git'",
+      "out": "hello",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define normalize(text). Its indented body runs only when called.",
+        "Evaluate text.strip().lower() and give the result to the caller. return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display normalize(\"  HELLO  \"). Each call writes one line to the output."
+      ],
+      "starter": "def normalize(text):\n    return text.lower()\n\nprint(normalize(\"  HELLO  \"))",
+      "variation": {
+        "title": "Normalize",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define normalize(text). Use the arguments so it also works with other inputs.\nReturn — A lowercase copy of the text with whitespace removed from both ends.\nTest — Call normalize(\"  WORLD  \") and print the returned value once, outside the function.",
+        "answer": "def normalize(text):\n    return text.strip().lower()\n\nprint(normalize(\"  WORLD  \"))",
+        "why": "return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'. The example prints world.",
+        "rule": "FunctionDef",
+        "test": "normalize( \" Git \" ) == 'git'",
+        "out": "world",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define normalize(text). Its indented body runs only when called.",
+          "Evaluate text.strip().lower() and give the result to the caller. return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display normalize(\"  WORLD  \"). Each call writes one line to the output."
+        ],
+        "starter": "def normalize(text):\n    return text.lower()\n\nprint(normalize(\"  WORLD  \"))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define normalize(text). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A lowercase copy of the text with whitespace removed from both ends."
+          ],
+          [
+            "Test",
+            "Call normalize(\"  WORLD  \") and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define normalize(text). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A lowercase copy of the text with whitespace removed from both ends."
+        ],
+        [
+          "Test",
+          "Call normalize(\"  HELLO  \") and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-08"
+    },
+    {
+      "title": "Average",
+      "prompt": "Function — Define average(nums). Use the arguments so it also works with other inputs.\nReturn — The sum of the numbers divided by their count. Return 0 for an empty list.\nTest — Call average([2, 6]) and print the returned value once, outside the function.",
+      "answer": "def average(nums):\n    return sum(nums) / len(nums) if nums else 0\n\nprint(average([2, 6]))",
+      "why": "return sends a value back to the caller. For example, average([]) returns 0. The example prints 4.0.",
+      "rule": "FunctionDef",
+      "test": "average([]) == 0",
+      "out": "4.0",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define average(nums). Its indented body runs only when called.",
+        "Evaluate sum(nums) / len(nums) if nums else 0 and give the result to the caller. return sends a value back to the caller. For example, average([]) returns 0.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display average([2, 6]). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Average",
+        "prompt": "Function — Define average(nums). Use the arguments so it also works with other inputs.\nReturn — The sum of the numbers divided by their count. Return 0 for an empty list.\nTest — Call average([6, 10]) and print the returned value once, outside the function.",
+        "answer": "def average(nums):\n    return sum(nums) / len(nums) if nums else 0\n\nprint(average([6, 10]))",
+        "why": "return sends a value back to the caller. For example, average([]) returns 0. The example prints 8.0.",
+        "rule": "FunctionDef",
+        "test": "average([]) == 0",
+        "out": "8.0",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define average(nums). Its indented body runs only when called.",
+          "Evaluate sum(nums) / len(nums) if nums else 0 and give the result to the caller. return sends a value back to the caller. For example, average([]) returns 0.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display average([6, 10]). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define average(nums). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The sum of the numbers divided by their count. Return 0 for an empty list."
+          ],
+          [
+            "Test",
+            "Call average([6, 10]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define average(nums). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The sum of the numbers divided by their count. Return 0 for an empty list."
+        ],
+        [
+          "Test",
+          "Call average([2, 6]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-09"
+    },
+    {
+      "title": "Lookup",
+      "prompt": "Function — Define lookup(data, key). Use the arguments so it also works with other inputs.\nReturn — The value associated with key in data. Return the string \"missing\" if the key is absent.\nTest — Call lookup({\"id\": 7}, \"id\") and print the returned value once, outside the function.",
+      "answer": "def lookup(data, key):\n    return data.get(key, \"missing\")\n\nprint(lookup({\"id\": 7}, \"id\"))",
+      "why": "return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'. The example prints 7.",
+      "rule": "FunctionDef",
+      "test": "lookup({}, \"id\") == 'missing'",
+      "out": "7",
+      "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+      "use": "Share one validation or formatting rule across several endpoints.",
+      "lines": [
+        "Define lookup(data, key). Its indented body runs only when called.",
+        "Evaluate data.get(key, \"missing\") and give the result to the caller. return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display lookup({\"id\": 7}, \"id\"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Lookup",
+        "prompt": "Function — Define lookup(data, key). Use the arguments so it also works with other inputs.\nReturn — The value associated with key in data. Return the string \"missing\" if the key is absent.\nTest — Call lookup({\"id\": 9}, \"id\") and print the returned value once, outside the function.",
+        "answer": "def lookup(data, key):\n    return data.get(key, \"missing\")\n\nprint(lookup({\"id\": 9}, \"id\"))",
+        "why": "return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'. The example prints 9.",
+        "rule": "FunctionDef",
+        "test": "lookup({}, \"id\") == 'missing'",
+        "out": "9",
+        "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
+        "use": "Share one validation or formatting rule across several endpoints.",
+        "lines": [
+          "Define lookup(data, key). Its indented body runs only when called.",
+          "Evaluate data.get(key, \"missing\") and give the result to the caller. return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display lookup({\"id\": 9}, \"id\"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Function",
+            "Define lookup(data, key). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value associated with key in data. Return the string \"missing\" if the key is absent."
+          ],
+          [
+            "Test",
+            "Call lookup({\"id\": 9}, \"id\") and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define lookup(data, key). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value associated with key in data. Return the string \"missing\" if the key is absent."
+        ],
+        [
+          "Test",
+          "Call lookup({\"id\": 7}, \"id\") and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "python-10-10"
+    }
+  ],
+  "id": "python-10",
+  "version": 1
+}

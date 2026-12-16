@@ -11,7 +11,10 @@ test("Python, ranks, import, offline restart and export", async ({
   const ready = () =>
     expect(page.locator("#status")).toHaveText("Python ready");
   await ready();
-  await page.fill("#editor", 'name = "Hurveen"\nprint(name)');
+  await expect(page.locator("#prompt")).toContainText(
+    "Choose any variable name",
+  );
+  await page.fill("#editor", 'learner = "Hurveen"\nprint(learner)');
   await page.press("#editor", "Enter");
   await expect(page.locator("#xp")).not.toHaveText("0 XP");
   await expect(page.locator("#editor")).not.toHaveValue(/Hurveen/);
@@ -90,8 +93,16 @@ test("all reference answers, starters and wrong answers", async ({ page }) => {
       worker.onmessage = () => resolve();
       worker.onerror = reject;
     });
-    const bad = [];
+    const bad: string[] = [];
     let count = 0;
+    async function check(item: any, source: string, expected: boolean) {
+      const pass = await new Promise((resolve) => {
+        worker.onmessage = (e: any) => resolve(e.data.result[0]);
+        worker.postMessage({ ...item, source });
+      });
+      if (pass !== expected) bad.push(item.title + " — " + source);
+    }
+
     for (const q of items)
       for (const item of [q, q.variation].filter(Boolean))
         for (const source of [
@@ -99,17 +110,95 @@ test("all reference answers, starters and wrong answers", async ({ page }) => {
           item.starter,
           'print("wrong")',
         ].filter(Boolean)) {
-          const pass = await new Promise((resolve) => {
-            worker.onmessage = (e: any) => resolve(e.data.result[0]);
-            worker.postMessage({ ...item, source });
-          });
+          await check(item, source, source === item.answer);
           count++;
-          if (pass !== (source === item.answer)) bad.push(item.title);
         }
+    let renamed = 0;
+    for (const q of items) {
+      for (const item of [q, q.variation].filter(Boolean)) {
+        if (!item.valueType && !item.lambdaCases && !item.instanceClass)
+          continue;
+        const name = item.instanceClass ? "task" : item.answer.split(" ")[0];
+        const alternative = item.answer.replace(
+          new RegExp("\\b" + name + "\\b", "g"),
+          "myChoice",
+        );
+        await check(item, alternative, true);
+        renamed++;
+      }
+    }
+    const lesson = (id: string) => items.find((q) => q.id === id);
+    const number = lesson("python-01-02");
+    await check(number, "count: int = 10\nprint(count)", true);
+    await check(
+      number,
+      "def main():\n    total = 10\n    print(total)\nmain()",
+      true,
+    );
+    await check(number, "print(10)", false);
+    await check(number, "unused = 10\nprint(10)", false);
+    await check(number, "other = 10\ncount = str(other)\nprint(count)", false);
+    await check(
+      lesson("python-13-01"),
+      "twice = lambda x: 12\nprint(twice(6))",
+      false,
+    );
+    await check(
+      lesson("python-10-01"),
+      "def double(value): return value * 2\nprint(double(4))",
+      true,
+    );
+    await check(
+      lesson("python-10-01"),
+      "def double(value): return 8\nprint(double(4))",
+      false,
+    );
+    await check(number, "x=10\nshow=print\nshow(x)", true);
+    await check(number, "x=10\nif False: print(x)\nprint(10)", false);
+    await check(
+      lesson("python-10-01"),
+      "def double(n): return 18\nprint(8)",
+      false,
+    );
+    await check(
+      lesson("python-10-04"),
+      "def is_even(n): return True if n == 8 else 0\nprint(is_even(8))",
+      false,
+    );
+    await check(
+      lesson("python-10-04").variation,
+      "def is_even(n): return False\nprint(is_even(11))",
+      false,
+    );
+    await check(
+      lesson("python-10-05").variation,
+      "def passed(n): return True\nprint(passed(81))",
+      false,
+    );
+    await check(
+      lesson("python-10-09"),
+      "def average(a): return sum(a)/len(a) if a else 0.0\nprint(average([2,6]))",
+      true,
+    );
+    await check(
+      lesson("python-13-04").variation,
+      'last = lambda word: "e"\nprint(last("Code"))',
+      false,
+    );
+    await check(
+      lesson("python-13-06").variation,
+      "positive = lambda num: True\nprint(positive(3))",
+      false,
+    );
+    await check(
+      lesson("python-13-01"),
+      "twice=lambda x:16\nif False: print(twice(6))\nprint(12)",
+      false,
+    );
     worker.terminate();
-    return { count, bad };
+    return { count, bad, renamed };
   }, items);
-  expect(results).toEqual({ count: 1236, bad: [] });
+  expect(results).toEqual({ count: 1236, bad: [], renamed: 42 });
 });
 test("profile tabs, preferences and recovery during temporary practice", async ({
   page,
@@ -139,4 +228,18 @@ test("profile tabs, preferences and recovery during temporary practice", async (
   await page.click("#settings");
   await expect(page.locator("#dark")).toBeChecked();
   expect(errors).toEqual([]);
+});
+
+test("editor respects selections at the character limit", async ({ page }) => {
+  await page.goto("/");
+  const editor = page.locator("#editor");
+  await expect(page.locator("#status")).toHaveText("Python ready");
+  await editor.fill("x".repeat(19996));
+  await editor.press("Tab");
+  await expect(editor).toHaveValue("x".repeat(19996) + "    ");
+  await editor.press("Tab");
+  await expect(editor).toBeFocused();
+  await editor.selectText();
+  await editor.press("Shift+Enter");
+  await expect(editor).toHaveValue("\n");
 });

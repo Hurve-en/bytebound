@@ -1,5 +1,6 @@
 import frameHTML from "./frame.html?raw";
 import workerSource from "./python.js?raw";
+import bindings from "./bindings.py?raw";
 import checker from "./checker.py?raw";
 
 type Grade = [boolean, string, string];
@@ -28,7 +29,7 @@ async function assets() {
   return {
     source: [await loader.text(), await wasm.text(), workerSource].join("\n"),
     assets: Object.fromEntries(files),
-    checker,
+    checker: bindings + "\n" + checker,
   };
 }
 // Only a private message port crosses the boundary. No cookies or storage access.

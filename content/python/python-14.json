@@ -7,7 +7,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value * 2\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(4))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value * 2 to that result. The example prints 8.",
       "rule": "FunctionDef",
-      "test": "echo(6) == 12 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "8",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -30,7 +30,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value * 2\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(10))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value * 2 to that result. The example prints 20.",
         "rule": "FunctionDef",
-        "test": "echo(6) == 12 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "20",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -60,7 +60,18 @@
             "Test",
             "Call echo(10) and print the decorated result. The checker also tries another input."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "echo(10)",
+            20
+          ],
+          [
+            "echo(6)",
+            12
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -76,7 +87,18 @@
           "Call echo(4) and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-01"
+      "id": "python-14-01",
+      "cases": [
+        [
+          "echo(4)",
+          8
+        ],
+        [
+          "echo(6)",
+          12
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Add one",
@@ -84,7 +106,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value + 1\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(9))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value + 1 to that result. The example prints 10.",
       "rule": "FunctionDef",
-      "test": "echo(0) == 1 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "10",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -107,7 +129,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value + 1\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(2))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value + 1 to that result. The example prints 3.",
         "rule": "FunctionDef",
-        "test": "echo(0) == 1 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "3",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -137,7 +159,18 @@
             "Test",
             "Call echo(2) and print the decorated result. The checker also tries another input."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "echo(2)",
+            3
+          ],
+          [
+            "echo(0)",
+            1
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -153,7 +186,18 @@
           "Call echo(9) and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-02"
+      "id": "python-14-02",
+      "cases": [
+        [
+          "echo(9)",
+          10
+        ],
+        [
+          "echo(0)",
+          1
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Make uppercase",
@@ -161,7 +205,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.upper()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"hello\"))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.upper() to that result. The example prints HELLO.",
       "rule": "FunctionDef",
-      "test": "echo(\"git\") == 'GIT' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "HELLO",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -184,7 +228,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.upper()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"world\"))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.upper() to that result. The example prints WORLD.",
         "rule": "FunctionDef",
-        "test": "echo(\"git\") == 'GIT' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "WORLD",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -214,6 +258,16 @@
             "Test",
             "Call echo(\"world\") and print the decorated result. The checker also tries another input."
           ]
+        ],
+        "cases": [
+          [
+            "echo('world')",
+            "WORLD"
+          ],
+          [
+            "echo('git')",
+            "GIT"
+          ]
         ]
       },
       "brief": [
@@ -230,7 +284,17 @@
           "Call echo(\"hello\") and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-03"
+      "id": "python-14-03",
+      "cases": [
+        [
+          "echo('hello')",
+          "HELLO"
+        ],
+        [
+          "echo('git')",
+          "GIT"
+        ]
+      ]
     },
     {
       "title": "Strip spaces",
@@ -238,7 +302,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.strip()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\" API \"))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.strip() to that result. The example prints API.",
       "rule": "FunctionDef",
-      "test": "echo( \" test \" ) == 'test' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "API",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -261,7 +325,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.strip()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\" JSON \"))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.strip() to that result. The example prints JSON.",
         "rule": "FunctionDef",
-        "test": "echo( \" test \" ) == 'test' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "JSON",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -291,6 +355,16 @@
             "Test",
             "Call echo(\" JSON \") and print the decorated result. The checker also tries another input."
           ]
+        ],
+        "cases": [
+          [
+            "echo(' JSON ')",
+            "JSON"
+          ],
+          [
+            "echo(' test ')",
+            "test"
+          ]
         ]
       },
       "brief": [
@@ -307,7 +381,17 @@
           "Call echo(\" API \") and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-04"
+      "id": "python-14-04",
+      "cases": [
+        [
+          "echo(' API ')",
+          "API"
+        ],
+        [
+          "echo(' test ')",
+          "test"
+        ]
+      ]
     },
     {
       "title": "Wrap in brackets",
@@ -315,7 +399,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return f\"[{value}]\"\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Git\"))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies f\"[{value}]\" to that result. The example prints [Git].",
       "rule": "FunctionDef",
-      "test": "echo(\"API\") == '[API]' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "[Git]",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -338,7 +422,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return f\"[{value}]\"\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Web\"))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies f\"[{value}]\" to that result. The example prints [Web].",
         "rule": "FunctionDef",
-        "test": "echo(\"API\") == '[API]' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "[Web]",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -368,6 +452,16 @@
             "Test",
             "Call echo(\"Web\") and print the decorated result. The checker also tries another input."
           ]
+        ],
+        "cases": [
+          [
+            "echo('Web')",
+            "[Web]"
+          ],
+          [
+            "echo('API')",
+            "[API]"
+          ]
         ]
       },
       "brief": [
@@ -384,7 +478,17 @@
           "Call echo(\"Git\") and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-05"
+      "id": "python-14-05",
+      "cases": [
+        [
+          "echo('Git')",
+          "[Git]"
+        ],
+        [
+          "echo('API')",
+          "[API]"
+        ]
+      ]
     },
     {
       "title": "Round output",
@@ -392,7 +496,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return round(value, 2)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(2.3456))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies round(value, 2) to that result. The example prints 2.35.",
       "rule": "FunctionDef",
-      "test": "echo(1.111) == 1.11 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "2.35",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -415,7 +519,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return round(value, 2)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(4.678))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies round(value, 2) to that result. The example prints 4.68.",
         "rule": "FunctionDef",
-        "test": "echo(1.111) == 1.11 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "4.68",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -445,7 +549,18 @@
             "Test",
             "Call echo(4.678) and print the decorated result. The checker also tries another input."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "echo(4.678)",
+            4.68
+          ],
+          [
+            "echo(1.111)",
+            1.11
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -461,7 +576,18 @@
           "Call echo(2.3456) and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-06"
+      "id": "python-14-06",
+      "cases": [
+        [
+          "echo(2.3456)",
+          2.35
+        ],
+        [
+          "echo(1.111)",
+          1.11
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Count characters",
@@ -469,7 +595,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return len(value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Git\"))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies len(value) to that result. The example prints 3.",
       "rule": "FunctionDef",
-      "test": "echo(\"Hello\") == 5 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "3",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -493,7 +619,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return len(value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"JSON\"))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies len(value) to that result. The example prints 4.",
         "rule": "FunctionDef",
-        "test": "echo(\"Hello\") == 5 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "4",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -528,7 +654,18 @@
             "Test",
             "Call echo(\"JSON\") and print the decorated result. The checker also tries another input."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "echo('JSON')",
+            4
+          ],
+          [
+            "echo('Hello')",
+            5
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -548,7 +685,18 @@
           "Call echo(\"Git\") and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-07"
+      "id": "python-14-07",
+      "cases": [
+        [
+          "echo('Git')",
+          3
+        ],
+        [
+          "echo('Hello')",
+          5
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Keep positive",
@@ -556,7 +704,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return max(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-5))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies max(0, value) to that result. The example prints 0.",
       "rule": "FunctionDef",
-      "test": "echo(3) == 3 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "0",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -580,7 +728,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return max(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-9))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies max(0, value) to that result. The example prints 0.",
         "rule": "FunctionDef",
-        "test": "echo(3) == 3 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "0",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -615,7 +763,18 @@
             "Test",
             "Call echo(-9) and print the decorated result. The checker also tries another input."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "echo(-9)",
+            0
+          ],
+          [
+            "echo(3)",
+            3
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -635,7 +794,18 @@
           "Call echo(-5) and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-08"
+      "id": "python-14-08",
+      "cases": [
+        [
+          "echo(-5)",
+          0
+        ],
+        [
+          "echo(3)",
+          3
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Check passing",
@@ -643,7 +813,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value >= 70\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(70))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value >= 70 to that result. The example prints True.",
       "rule": "FunctionDef",
-      "test": "echo(69) == False and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "True",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -666,7 +836,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value >= 70\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(65))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value >= 70 to that result. The example prints False.",
         "rule": "FunctionDef",
-        "test": "echo(69) == False and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "False",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -696,6 +866,20 @@
             "Test",
             "Call echo(65) and print the decorated result. The checker also tries another input."
           ]
+        ],
+        "cases": [
+          [
+            "echo(65)",
+            false
+          ],
+          [
+            "echo(69)",
+            false
+          ],
+          [
+            "echo(70)",
+            true
+          ]
         ]
       },
       "brief": [
@@ -712,7 +896,21 @@
           "Call echo(70) and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-09"
+      "id": "python-14-09",
+      "cases": [
+        [
+          "echo(70)",
+          true
+        ],
+        [
+          "echo(69)",
+          false
+        ],
+        [
+          "echo(70)",
+          true
+        ]
+      ]
     },
     {
       "title": "Wrap a response",
@@ -720,7 +918,7 @@
       "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return {\"data\": value}\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"ok\"))",
       "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies {\"data\": value} to that result. The example prints {'data': 'ok'}.",
       "rule": "FunctionDef",
-      "test": "echo(5) == {'data': 5} and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
       "out": "{'data': 'ok'}",
       "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
       "use": "Apply the same output transformation to several API handlers.",
@@ -743,7 +941,7 @@
         "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return {\"data\": value}\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"done\"))",
         "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies {\"data\": value} to that result. The example prints {'data': 'done'}.",
         "rule": "FunctionDef",
-        "test": "echo(5) == {'data': 5} and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "test": "any(getattr(n, \"name\", None) == \"echo\" and any(getattr(d, \"id\", None) == \"transform\" for d in n.decorator_list) for n in tree.body)",
         "out": "{'data': 'done'}",
         "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
         "use": "Apply the same output transformation to several API handlers.",
@@ -773,6 +971,20 @@
             "Test",
             "Call echo(\"done\") and print the decorated result. The checker also tries another input."
           ]
+        ],
+        "cases": [
+          [
+            "echo('done')",
+            {
+              "data": "done"
+            }
+          ],
+          [
+            "echo(5)",
+            {
+              "data": 5
+            }
+          ]
         ]
       },
       "brief": [
@@ -789,9 +1001,23 @@
           "Call echo(\"ok\") and print the decorated result. The checker also tries another input."
         ]
       ],
-      "id": "python-14-10"
+      "id": "python-14-10",
+      "cases": [
+        [
+          "echo('ok')",
+          {
+            "data": "ok"
+          }
+        ],
+        [
+          "echo(5)",
+          {
+            "data": 5
+          }
+        ]
+      ]
     }
   ],
   "id": "python-14",
-  "version": 1
+  "version": 2
 }

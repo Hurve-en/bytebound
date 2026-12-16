@@ -7,7 +7,7 @@
       "answer": "def double(n):\n    return n * 2\n\nprint(double(4))",
       "why": "return sends a value back to the caller. For example, double(9) returns 18. The example prints 8.",
       "rule": "FunctionDef",
-      "test": "double(9) == 18",
+      "test": "",
       "out": "8",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -23,7 +23,7 @@
         "answer": "def double(n):\n    return n * 2\n\nprint(double(7))",
         "why": "return sends a value back to the caller. For example, double(9) returns 18. The example prints 14.",
         "rule": "FunctionDef",
-        "test": "double(9) == 18",
+        "test": "",
         "out": "14",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -46,7 +46,18 @@
             "Test",
             "Call double(7) and print the returned value once, outside the function."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "double(7)",
+            14
+          ],
+          [
+            "double(9)",
+            18
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -62,7 +73,18 @@
           "Call double(4) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-01"
+      "id": "python-10-01",
+      "cases": [
+        [
+          "double(4)",
+          8
+        ],
+        [
+          "double(9)",
+          18
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Greet",
@@ -70,7 +92,7 @@
       "answer": "def greet(name):\n    return f\"Hi, {name}!\"\n\nprint(greet(\"Ana\"))",
       "why": "return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'. The example prints Hi, Ana!.",
       "rule": "FunctionDef",
-      "test": "greet(\"Kai\") == 'Hi, Kai!'",
+      "test": "",
       "out": "Hi, Ana!",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -86,7 +108,7 @@
         "answer": "def greet(name):\n    return f\"Hi, {name}!\"\n\nprint(greet(\"Mia\"))",
         "why": "return sends a value back to the caller. For example, greet(\"Kai\") returns 'Hi, Kai!'. The example prints Hi, Mia!.",
         "rule": "FunctionDef",
-        "test": "greet(\"Kai\") == 'Hi, Kai!'",
+        "test": "",
         "out": "Hi, Mia!",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -109,6 +131,16 @@
             "Test",
             "Call greet(\"Mia\") and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "greet('Mia')",
+            "Hi, Mia!"
+          ],
+          [
+            "greet('Kai')",
+            "Hi, Kai!"
+          ]
         ]
       },
       "brief": [
@@ -125,7 +157,17 @@
           "Call greet(\"Ana\") and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-02"
+      "id": "python-10-02",
+      "cases": [
+        [
+          "greet('Ana')",
+          "Hi, Ana!"
+        ],
+        [
+          "greet('Kai')",
+          "Hi, Kai!"
+        ]
+      ]
     },
     {
       "title": "Add",
@@ -133,7 +175,7 @@
       "answer": "def add(a, b):\n    return a + b\n\nprint(add(2, 5))",
       "why": "return sends a value back to the caller. For example, add(8, 9) returns 17. The example prints 7.",
       "rule": "FunctionDef",
-      "test": "add(8, 9) == 17",
+      "test": "",
       "out": "7",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -149,7 +191,7 @@
         "answer": "def add(a, b):\n    return a + b\n\nprint(add(3, 6))",
         "why": "return sends a value back to the caller. For example, add(8, 9) returns 17. The example prints 9.",
         "rule": "FunctionDef",
-        "test": "add(8, 9) == 17",
+        "test": "",
         "out": "9",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -172,7 +214,18 @@
             "Test",
             "Call add(3, 6) and print the returned value once, outside the function."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "add(3, 6)",
+            9
+          ],
+          [
+            "add(8, 9)",
+            17
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -188,7 +241,18 @@
           "Call add(2, 5) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-03"
+      "id": "python-10-03",
+      "cases": [
+        [
+          "add(2, 5)",
+          7
+        ],
+        [
+          "add(8, 9)",
+          17
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Is even",
@@ -196,7 +260,7 @@
       "answer": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(8))",
       "why": "return sends a value back to the caller. For example, is_even(3) returns False. The example prints True.",
       "rule": "FunctionDef",
-      "test": "is_even(3) == False",
+      "test": "",
       "out": "True",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -212,7 +276,7 @@
         "answer": "def is_even(n):\n    return n % 2 == 0\n\nprint(is_even(11))",
         "why": "return sends a value back to the caller. For example, is_even(3) returns False. The example prints False.",
         "rule": "FunctionDef",
-        "test": "is_even(3) == False",
+        "test": "",
         "out": "False",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -235,6 +299,20 @@
             "Test",
             "Call is_even(11) and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "is_even(11)",
+            false
+          ],
+          [
+            "is_even(3)",
+            false
+          ],
+          [
+            "is_even(2)",
+            true
+          ]
         ]
       },
       "brief": [
@@ -251,7 +329,21 @@
           "Call is_even(8) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-04"
+      "id": "python-10-04",
+      "cases": [
+        [
+          "is_even(8)",
+          true
+        ],
+        [
+          "is_even(3)",
+          false
+        ],
+        [
+          "is_even(2)",
+          true
+        ]
+      ]
     },
     {
       "title": "Passed",
@@ -259,7 +351,7 @@
       "answer": "def passed(score):\n    return score >= 70\n\nprint(passed(69))",
       "why": "return sends a value back to the caller. For example, passed(70) returns True. The example prints False.",
       "rule": "FunctionDef",
-      "test": "passed(70) == True",
+      "test": "",
       "out": "False",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -275,7 +367,7 @@
         "answer": "def passed(score):\n    return score >= 70\n\nprint(passed(81))",
         "why": "return sends a value back to the caller. For example, passed(70) returns True. The example prints True.",
         "rule": "FunctionDef",
-        "test": "passed(70) == True",
+        "test": "",
         "out": "True",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -298,6 +390,20 @@
             "Test",
             "Call passed(81) and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "passed(81)",
+            true
+          ],
+          [
+            "passed(70)",
+            true
+          ],
+          [
+            "passed(69)",
+            false
+          ]
         ]
       },
       "brief": [
@@ -314,7 +420,21 @@
           "Call passed(69) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-05"
+      "id": "python-10-05",
+      "cases": [
+        [
+          "passed(69)",
+          false
+        ],
+        [
+          "passed(70)",
+          true
+        ],
+        [
+          "passed(69)",
+          false
+        ]
+      ]
     },
     {
       "title": "Discount",
@@ -322,7 +442,7 @@
       "answer": "def discount(price, amount=5):\n    return price - amount\n\nprint(discount(20))",
       "why": "return sends a value back to the caller. For example, discount(17, 8) returns 9. The example prints 15.",
       "rule": "FunctionDef",
-      "test": "discount(17, 8) == 9",
+      "test": "",
       "out": "15",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -338,7 +458,7 @@
         "answer": "def discount(price, amount=5):\n    return price - amount\n\nprint(discount(27))",
         "why": "return sends a value back to the caller. For example, discount(17, 8) returns 9. The example prints 22.",
         "rule": "FunctionDef",
-        "test": "discount(17, 8) == 9",
+        "test": "",
         "out": "22",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -361,7 +481,18 @@
             "Test",
             "Call discount(27) and print the returned value once, outside the function."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "discount(27)",
+            22
+          ],
+          [
+            "discount(17, 8)",
+            9
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -377,7 +508,18 @@
           "Call discount(20) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-06"
+      "id": "python-10-06",
+      "cases": [
+        [
+          "discount(20)",
+          15
+        ],
+        [
+          "discount(17, 8)",
+          9
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "First",
@@ -385,7 +527,7 @@
       "answer": "def first(items):\n    return items[0] if items else None\n\nprint(first([3, 4]))",
       "why": "return sends a value back to the caller. For example, first([]) returns None. The example prints 3.",
       "rule": "FunctionDef",
-      "test": "first([]) == None",
+      "test": "",
       "out": "3",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -402,7 +544,7 @@
         "answer": "def first(items):\n    return items[0] if items else None\n\nprint(first([8, 9]))",
         "why": "return sends a value back to the caller. For example, first([]) returns None. The example prints 8.",
         "rule": "FunctionDef",
-        "test": "first([]) == None",
+        "test": "",
         "out": "8",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -430,6 +572,20 @@
             "Test",
             "Call first([8, 9]) and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "first([8, 9])",
+            8
+          ],
+          [
+            "first([])",
+            null
+          ],
+          [
+            "first([0, 1])",
+            0
+          ]
         ]
       },
       "brief": [
@@ -450,7 +606,21 @@
           "Call first([3, 4]) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-07"
+      "id": "python-10-07",
+      "cases": [
+        [
+          "first([3, 4])",
+          3
+        ],
+        [
+          "first([])",
+          null
+        ],
+        [
+          "first([0, 1])",
+          0
+        ]
+      ]
     },
     {
       "title": "Normalize",
@@ -458,7 +628,7 @@
       "answer": "def normalize(text):\n    return text.strip().lower()\n\nprint(normalize(\"  HELLO  \"))",
       "why": "return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'. The example prints hello.",
       "rule": "FunctionDef",
-      "test": "normalize( \" Git \" ) == 'git'",
+      "test": "",
       "out": "hello",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -475,7 +645,7 @@
         "answer": "def normalize(text):\n    return text.strip().lower()\n\nprint(normalize(\"  WORLD  \"))",
         "why": "return sends a value back to the caller. For example, normalize( \" Git \" ) returns 'git'. The example prints world.",
         "rule": "FunctionDef",
-        "test": "normalize( \" Git \" ) == 'git'",
+        "test": "",
         "out": "world",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -503,6 +673,16 @@
             "Test",
             "Call normalize(\"  WORLD  \") and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "normalize('  WORLD  ')",
+            "world"
+          ],
+          [
+            "normalize(' Git ')",
+            "git"
+          ]
         ]
       },
       "brief": [
@@ -523,7 +703,17 @@
           "Call normalize(\"  HELLO  \") and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-08"
+      "id": "python-10-08",
+      "cases": [
+        [
+          "normalize('  HELLO  ')",
+          "hello"
+        ],
+        [
+          "normalize(' Git ')",
+          "git"
+        ]
+      ]
     },
     {
       "title": "Average",
@@ -531,7 +721,7 @@
       "answer": "def average(nums):\n    return sum(nums) / len(nums) if nums else 0\n\nprint(average([2, 6]))",
       "why": "return sends a value back to the caller. For example, average([]) returns 0. The example prints 4.0.",
       "rule": "FunctionDef",
-      "test": "average([]) == 0",
+      "test": "",
       "out": "4.0",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -547,7 +737,7 @@
         "answer": "def average(nums):\n    return sum(nums) / len(nums) if nums else 0\n\nprint(average([6, 10]))",
         "why": "return sends a value back to the caller. For example, average([]) returns 0. The example prints 8.0.",
         "rule": "FunctionDef",
-        "test": "average([]) == 0",
+        "test": "",
         "out": "8.0",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -570,7 +760,22 @@
             "Test",
             "Call average([6, 10]) and print the returned value once, outside the function."
           ]
-        ]
+        ],
+        "cases": [
+          [
+            "average([6, 10])",
+            8.0
+          ],
+          [
+            "average([])",
+            0
+          ],
+          [
+            "average([1, 2])",
+            1.5
+          ]
+        ],
+        "numericResult": true
       },
       "brief": [
         [
@@ -586,7 +791,22 @@
           "Call average([2, 6]) and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-09"
+      "id": "python-10-09",
+      "cases": [
+        [
+          "average([2, 6])",
+          4.0
+        ],
+        [
+          "average([])",
+          0
+        ],
+        [
+          "average([1, 2])",
+          1.5
+        ]
+      ],
+      "numericResult": true
     },
     {
       "title": "Lookup",
@@ -594,7 +814,7 @@
       "answer": "def lookup(data, key):\n    return data.get(key, \"missing\")\n\nprint(lookup({\"id\": 7}, \"id\"))",
       "why": "return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'. The example prints 7.",
       "rule": "FunctionDef",
-      "test": "lookup({}, \"id\") == 'missing'",
+      "test": "",
       "out": "7",
       "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
       "use": "Share one validation or formatting rule across several endpoints.",
@@ -610,7 +830,7 @@
         "answer": "def lookup(data, key):\n    return data.get(key, \"missing\")\n\nprint(lookup({\"id\": 9}, \"id\"))",
         "why": "return sends a value back to the caller. For example, lookup({}, \"id\") returns 'missing'. The example prints 9.",
         "rule": "FunctionDef",
-        "test": "lookup({}, \"id\") == 'missing'",
+        "test": "",
         "out": "9",
         "mistake": "Printing inside a function and returning a value serve different purposes. A caller needs return to reuse a result.",
         "use": "Share one validation or formatting rule across several endpoints.",
@@ -633,6 +853,20 @@
             "Test",
             "Call lookup({\"id\": 9}, \"id\") and print the returned value once, outside the function."
           ]
+        ],
+        "cases": [
+          [
+            "lookup({'id': 9}, 'id')",
+            9
+          ],
+          [
+            "lookup({}, 'id')",
+            "missing"
+          ],
+          [
+            "lookup({'a': 4}, 'a')",
+            4
+          ]
         ]
       },
       "brief": [
@@ -649,9 +883,23 @@
           "Call lookup({\"id\": 7}, \"id\") and print the returned value once, outside the function."
         ]
       ],
-      "id": "python-10-10"
+      "id": "python-10-10",
+      "cases": [
+        [
+          "lookup({'id': 7}, 'id')",
+          7
+        ],
+        [
+          "lookup({}, 'id')",
+          "missing"
+        ],
+        [
+          "lookup({'a': 4}, 'a')",
+          4
+        ]
+      ]
     }
   ],
   "id": "python-10",
-  "version": 1
+  "version": 2
 }

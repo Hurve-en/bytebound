@@ -17,13 +17,17 @@ test("save snapshots reject stale tabs and retain recovery copy", async () => {
   const draft = { text: "first" };
   await a.save(draft, () => {});
   await b.load();
-  await a.archive(draft);
+  await a.replace(draft, draft);
   const pending = a.save(draft, () => {});
   draft.text = "second";
   await pending;
   let warning = "";
   await b.save(draft, (msg) => (warning = msg));
   expect(warning).toContain("conflict");
+  await expect(b.replace(draft, { text: "unwanted" })).rejects.toThrow(
+    "Another tab",
+  );
+  expect(await a.previous()).toEqual({ text: "first" });
   expect(await b.load()).toEqual({ text: "first" });
   expect(await b.previous()).toEqual({ text: "first" });
   a.close();
@@ -59,5 +63,25 @@ test("offline attempts are scoped to their original account", async () => {
   expect(rows).toHaveLength(1);
   await db.sent([rows[0].id]);
   expect(await db.batch("alice")).toHaveLength(0);
+  db.close();
+});
+
+test("failed replacement rolls back both checkpoints and the queue recovers", async () => {
+  const db = new ProgressStore("restore-test");
+  await db.replace({ text: "prior" }, { text: "playing" });
+  const table = db["saves"];
+  const fail = (_changes: unknown, key: unknown) => {
+    if (key === "current") throw Error("write failed");
+  };
+  table.hook("updating", fail);
+  await expect(
+    db.replace({ text: "playing" }, { text: "import" }),
+  ).rejects.toThrow("write failed");
+  table.hook("updating").unsubscribe(fail);
+  expect(await db.previous()).toEqual({ text: "prior" });
+  expect(await db.load()).toEqual({ text: "playing" });
+  await db.replace({ text: "playing" }, { text: "import" });
+  expect(await db.load()).toEqual({ text: "import" });
+  expect(await db.previous()).toEqual({ text: "playing" });
   db.close();
 });

@@ -3,11 +3,11 @@
   "items": [
     {
       "title": "Your first variable",
-      "prompt": "Given — The learner’s name is \"Hurveen\".\nTask — Create a variable named name and store the learner’s name as text.\nPrint — the value of name on one line without extra words.",
+      "prompt": "Given — The learner’s name is \"Hurveen\".\nTask — Store the learner’s name as text (str). Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "name = \"Hurveen\"\nprint(name)",
       "why": "Quotes create a string. The equals sign assigns it to name. print(name) displays the stored text without the quotes. The example prints Hurveen.",
-      "rule": "Assign",
-      "test": "type(name) is str and name == 'Hurveen'",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "Hurveen",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -17,11 +17,11 @@
       ],
       "variation": {
         "title": "Your first variable",
-        "prompt": "Given — The learner’s name is \"Byte\".\nTask — Create a variable named name and store the learner’s name as text.\nPrint — the value of name on one line without extra words.",
+        "prompt": "Given — The learner’s name is \"Byte\".\nTask — Store the learner’s name as text (str). Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "name = \"Byte\"\nprint(name)",
         "why": "Quotes create a string. The equals sign assigns it to name. print(name) displays the stored text without the quotes. The example prints Byte.",
-        "rule": "Assign",
-        "test": "type(name) is str and name == 'Byte'",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "Byte",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -36,13 +36,14 @@
           ],
           [
             "Task",
-            "Create a variable named name and store the learner’s name as text."
+            "Store the learner’s name as text (str). Choose any variable name."
           ],
           [
             "Print",
-            "the value of name on one line without extra words."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "str"
       },
       "brief": [
         [
@@ -51,22 +52,23 @@
         ],
         [
           "Task",
-          "Create a variable named name and store the learner’s name as text."
+          "Store the learner’s name as text (str). Choose any variable name."
         ],
         [
           "Print",
-          "the value of name on one line without extra words."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-01"
+      "id": "python-01-01",
+      "valueType": "str"
     },
     {
       "title": "Count your lessons",
-      "prompt": "Given — You have 10 lessons.\nTask — Store the lesson count in lessons as a whole number, not a string.\nPrint — lessons as a number.",
+      "prompt": "Given — You have 10 lessons.\nTask — Store the lesson count as a whole number (int). Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "lessons = 10\nprint(lessons)",
       "why": "An integer is a whole number. Quotes would turn 10 into text. The example prints 10.",
-      "rule": "Assign",
-      "test": "type(lessons) is int and lessons == 10",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "10",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -76,11 +78,11 @@
       ],
       "variation": {
         "title": "Count your lessons",
-        "prompt": "Given — You have 12 lessons.\nTask — Store the lesson count in lessons as a whole number, not a string.\nPrint — lessons as a number.",
+        "prompt": "Given — You have 12 lessons.\nTask — Store the lesson count as a whole number (int). Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "lessons = 12\nprint(lessons)",
         "why": "An integer is a whole number. Quotes would turn 12 into text. The example prints 12.",
-        "rule": "Assign",
-        "test": "type(lessons) is int and lessons == 12",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "12",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -95,13 +97,14 @@
           ],
           [
             "Task",
-            "Store the lesson count in lessons as a whole number, not a string."
+            "Store the lesson count as a whole number (int). Choose any variable name."
           ],
           [
             "Print",
-            "lessons as a number."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "int"
       },
       "brief": [
         [
@@ -110,22 +113,23 @@
         ],
         [
           "Task",
-          "Store the lesson count in lessons as a whole number, not a string."
+          "Store the lesson count as a whole number (int). Choose any variable name."
         ],
         [
           "Print",
-          "lessons as a number."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-02"
+      "id": "python-01-02",
+      "valueType": "int"
     },
     {
       "title": "Track study time",
-      "prompt": "Given — You studied for 1.5 hours.\nTask — Create hours as a decimal number (float). Keep the fractional part.\nPrint — hours without the word “hours”.",
+      "prompt": "Given — You studied for 1.5 hours.\nTask — Store the hours as a decimal number (float). Keep the fractional part. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "hours = 1.5\nprint(hours)",
       "why": "A float stores numbers with fractional parts. The example prints 1.5.",
-      "rule": "Assign",
-      "test": "type(hours) is float and hours == 1.5",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "1.5",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -135,11 +139,11 @@
       ],
       "variation": {
         "title": "Track study time",
-        "prompt": "Given — You studied for 2.25 hours.\nTask — Create hours as a decimal number (float). Keep the fractional part.\nPrint — hours without the word “hours”.",
+        "prompt": "Given — You studied for 2.25 hours.\nTask — Store the hours as a decimal number (float). Keep the fractional part. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "hours = 2.25\nprint(hours)",
         "why": "A float stores numbers with fractional parts. The example prints 2.25.",
-        "rule": "Assign",
-        "test": "type(hours) is float and hours == 2.25",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "2.25",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -154,13 +158,14 @@
           ],
           [
             "Task",
-            "Create hours as a decimal number (float). Keep the fractional part."
+            "Store the hours as a decimal number (float). Keep the fractional part. Choose any variable name."
           ],
           [
             "Print",
-            "hours without the word “hours”."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "float"
       },
       "brief": [
         [
@@ -169,22 +174,23 @@
         ],
         [
           "Task",
-          "Create hours as a decimal number (float). Keep the fractional part."
+          "Store the hours as a decimal number (float). Keep the fractional part. Choose any variable name."
         ],
         [
           "Print",
-          "hours without the word “hours”."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-03"
+      "id": "python-01-03",
+      "valueType": "float"
     },
     {
       "title": "Mark a task complete",
-      "prompt": "Given — The task is finished.\nTask — Create a Boolean variable named done. Use True for a finished task and False for an unfinished task.\nPrint — the Boolean value, not a sentence.",
+      "prompt": "Given — The task is finished.\nTask — Store the task status as a bool. Use True for finished and False for unfinished. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "done = True\nprint(done)",
       "why": "True and False are Boolean values. Capitalization matters. The example prints True.",
-      "rule": "Assign",
-      "test": "type(done) is bool and done == True",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "True",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -194,11 +200,11 @@
       ],
       "variation": {
         "title": "Mark a task complete",
-        "prompt": "Given — The task is unfinished.\nTask — Create a Boolean variable named done. Use True for a finished task and False for an unfinished task.\nPrint — the Boolean value, not a sentence.",
+        "prompt": "Given — The task is unfinished.\nTask — Store the task status as a bool. Use True for finished and False for unfinished. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "done = False\nprint(done)",
         "why": "True and False are Boolean values. Capitalization matters. The example prints False.",
-        "rule": "Assign",
-        "test": "type(done) is bool and done == False",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "False",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -213,13 +219,14 @@
           ],
           [
             "Task",
-            "Create a Boolean variable named done. Use True for a finished task and False for an unfinished task."
+            "Store the task status as a bool. Use True for finished and False for unfinished. Choose any variable name."
           ],
           [
             "Print",
-            "the Boolean value, not a sentence."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "bool"
       },
       "brief": [
         [
@@ -228,22 +235,23 @@
         ],
         [
           "Task",
-          "Create a Boolean variable named done. Use True for a finished task and False for an unfinished task."
+          "Store the task status as a bool. Use True for finished and False for unfinished. Choose any variable name."
         ],
         [
           "Print",
-          "the Boolean value, not a sentence."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-04"
+      "id": "python-01-04",
+      "valueType": "bool"
     },
     {
       "title": "Represent a missing score",
-      "prompt": "Given — The score has not been recorded.\nTask — Create score with Python’s special value for missing data. Zero would mean a recorded value.\nPrint — the variable itself.",
+      "prompt": "Given — The score has not been recorded.\nTask — Store Python’s missing value (None). Zero would mean a recorded value. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "score = None\nprint(score)",
       "why": "None represents an absent value. A zero score would mean something different. The example prints None.",
-      "rule": "Assign",
-      "test": "type(score) is type(None) and score == None",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "None",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -253,11 +261,11 @@
       ],
       "variation": {
         "title": "Represent a missing score",
-        "prompt": "Given — The rating has not been recorded.\nTask — Create rating with Python’s special value for missing data. Zero would mean a recorded value.\nPrint — the variable itself.",
+        "prompt": "Given — The rating has not been recorded.\nTask — Store Python’s missing value (None). Zero would mean a recorded value. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "rating = None\nprint(rating)",
         "why": "None represents an absent value. A zero rating would mean something different. The example prints None.",
-        "rule": "Assign",
-        "test": "type(rating) is type(None) and rating == None",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "None",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -272,13 +280,14 @@
           ],
           [
             "Task",
-            "Create rating with Python’s special value for missing data. Zero would mean a recorded value."
+            "Store Python’s missing value (None). Zero would mean a recorded value. Choose any variable name."
           ],
           [
             "Print",
-            "the variable itself."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "NoneType"
       },
       "brief": [
         [
@@ -287,22 +296,23 @@
         ],
         [
           "Task",
-          "Create score with Python’s special value for missing data. Zero would mean a recorded value."
+          "Store Python’s missing value (None). Zero would mean a recorded value. Choose any variable name."
         ],
         [
           "Print",
-          "the variable itself."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-05"
+      "id": "python-01-05",
+      "valueType": "NoneType"
     },
     {
       "title": "Convert a string",
-      "prompt": "Given — A form gives you the text \"21\".\nTask — Convert the text to a whole number and store it in age.\nPrint — age. The checker also verifies that its type is int.",
+      "prompt": "Given — A form gives you the text \"21\".\nTask — Convert the supplied text to an integer (int) and store the result. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "age = int(\"21\")\nprint(age)",
       "why": "int reads the digits and returns a number you can calculate with. The example prints 21.",
-      "rule": "Assign",
-      "test": "type(age) is int and age == 21",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "21",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -312,11 +322,11 @@
       ],
       "variation": {
         "title": "Convert a string",
-        "prompt": "Given — A form gives you the text \"28\".\nTask — Convert the text to a whole number and store it in age.\nPrint — age. The checker also verifies that its type is int.",
+        "prompt": "Given — A form gives you the text \"28\".\nTask — Convert the supplied text to an integer (int) and store the result. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "age = int(\"28\")\nprint(age)",
         "why": "int reads the digits and returns a number you can calculate with. The example prints 28.",
-        "rule": "Assign",
-        "test": "type(age) is int and age == 28",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "28",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -331,13 +341,14 @@
           ],
           [
             "Task",
-            "Convert the text to a whole number and store it in age."
+            "Convert the supplied text to an integer (int) and store the result. Choose any variable name."
           ],
           [
             "Print",
-            "age. The checker also verifies that its type is int."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "int"
       },
       "brief": [
         [
@@ -346,22 +357,23 @@
         ],
         [
           "Task",
-          "Convert the text to a whole number and store it in age."
+          "Convert the supplied text to an integer (int) and store the result. Choose any variable name."
         ],
         [
           "Print",
-          "age. The checker also verifies that its type is int."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-06"
+      "id": "python-01-06",
+      "valueType": "int"
     },
     {
       "title": "Convert a price",
-      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The price arrives as text, \"5.75\".\nTask — Convert the text to a decimal number and store it in price. Keep both digits after the decimal point.\nPrint — price. The checker expects a float.",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The price arrives as text, \"5.75\".\nTask — Convert the price from text to a decimal number (float) and store it. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "price = float(\"5.75\")\nprint(price)",
       "why": "float accepts a decimal point inside the input string. The example prints 5.75.",
-      "rule": "Assign",
-      "test": "type(price) is float and price == 5.75",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "5.75",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -372,11 +384,11 @@
       "starter": "price = int(\"5.75\")\nprint(price)",
       "variation": {
         "title": "Convert a price",
-        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The price arrives as text, \"8.25\".\nTask — Convert the text to a decimal number and store it in price. Keep both digits after the decimal point.\nPrint — price. The checker expects a float.",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The price arrives as text, \"8.25\".\nTask — Convert the price from text to a decimal number (float) and store it. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "price = float(\"8.25\")\nprint(price)",
         "why": "float accepts a decimal point inside the input string. The example prints 8.25.",
-        "rule": "Assign",
-        "test": "type(price) is float and price == 8.25",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "8.25",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -396,13 +408,14 @@
           ],
           [
             "Task",
-            "Convert the text to a decimal number and store it in price. Keep both digits after the decimal point."
+            "Convert the price from text to a decimal number (float) and store it. Choose any variable name."
           ],
           [
             "Print",
-            "price. The checker expects a float."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "float"
       },
       "brief": [
         [
@@ -415,22 +428,23 @@
         ],
         [
           "Task",
-          "Convert the text to a decimal number and store it in price. Keep both digits after the decimal point."
+          "Convert the price from text to a decimal number (float) and store it. Choose any variable name."
         ],
         [
           "Print",
-          "price. The checker expects a float."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-07"
+      "id": "python-01-07",
+      "valueType": "float"
     },
     {
       "title": "Create a text ID",
-      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The ID 104 starts as a number.\nTask — Convert the ID to text and store it in user_id. The digits should stay the same.\nPrint — user_id. The checker verifies that it is a string.",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The ID 104 starts as a number.\nTask — Convert the numeric ID to text (str) and store it. Keep the same digits. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "user_id = str(104)\nprint(user_id)",
       "why": "The printed value looks the same, but str makes it text. The example prints 104.",
-      "rule": "Assign",
-      "test": "type(user_id) is str and user_id == '104'",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "104",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -441,11 +455,11 @@
       "starter": "user_id = 104\nprint(user_id)",
       "variation": {
         "title": "Create a text ID",
-        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The ID 301 starts as a number.\nTask — Convert the ID to text and store it in user_id. The digits should stay the same.\nPrint — user_id. The checker verifies that it is a string.",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The ID 301 starts as a number.\nTask — Convert the numeric ID to text (str) and store it. Keep the same digits. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "user_id = str(301)\nprint(user_id)",
         "why": "The printed value looks the same, but str makes it text. The example prints 301.",
-        "rule": "Assign",
-        "test": "type(user_id) is str and user_id == '301'",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "301",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -465,13 +479,14 @@
           ],
           [
             "Task",
-            "Convert the ID to text and store it in user_id. The digits should stay the same."
+            "Convert the numeric ID to text (str) and store it. Keep the same digits. Choose any variable name."
           ],
           [
             "Print",
-            "user_id. The checker verifies that it is a string."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "str"
       },
       "brief": [
         [
@@ -484,22 +499,23 @@
         ],
         [
           "Task",
-          "Convert the ID to text and store it in user_id. The digits should stay the same."
+          "Convert the numeric ID to text (str) and store it. Keep the same digits. Choose any variable name."
         ],
         [
           "Print",
-          "user_id. The checker verifies that it is a string."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-08"
+      "id": "python-01-08",
+      "valueType": "str"
     },
     {
       "title": "Calculate a total",
-      "prompt": "Given — You complete 3 study sessions of 25 minutes each.\nTask — Multiply the number of sessions by the minutes per session. Store the total in minutes.\nPrint — the total as a whole number without units.",
+      "prompt": "Given — You complete 3 study sessions of 25 minutes each.\nTask — Multiply the session count by the minutes per session. Store the total as an int. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "minutes = 3 * 25\nprint(minutes)",
       "why": "Python evaluates the expression on the right before assigning the result. The example prints 75.",
-      "rule": "Assign",
-      "test": "type(minutes) is int and minutes == 75",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "75",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -509,11 +525,11 @@
       ],
       "variation": {
         "title": "Calculate a total",
-        "prompt": "Given — You complete 3 study sessions of 15 minutes each.\nTask — Multiply the number of sessions by the minutes per session. Store the total in minutes.\nPrint — the total as a whole number without units.",
+        "prompt": "Given — You complete 3 study sessions of 15 minutes each.\nTask — Multiply the session count by the minutes per session. Store the total as an int. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "minutes = 3 * 15\nprint(minutes)",
         "why": "Python evaluates the expression on the right before assigning the result. The example prints 45.",
-        "rule": "Assign",
-        "test": "type(minutes) is int and minutes==45",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "45",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -528,13 +544,14 @@
           ],
           [
             "Task",
-            "Multiply the number of sessions by the minutes per session. Store the total in minutes."
+            "Multiply the session count by the minutes per session. Store the total as an int. Choose any variable name."
           ],
           [
             "Print",
-            "the total as a whole number without units."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "int"
       },
       "brief": [
         [
@@ -543,22 +560,23 @@
         ],
         [
           "Task",
-          "Multiply the number of sessions by the minutes per session. Store the total in minutes."
+          "Multiply the session count by the minutes per session. Store the total as an int. Choose any variable name."
         ],
         [
           "Print",
-          "the total as a whole number without units."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-09"
+      "id": "python-01-09",
+      "valueType": "int"
     },
     {
       "title": "Update a counter",
-      "prompt": "Given — Your current count is 4.\nTask — Set count to that number, then increase the same variable by one.\nPrint — only the updated count.",
+      "prompt": "Given — Your current count is 4.\nTask — Store the starting count as an int, then increase the same variable by one. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
       "answer": "count = 4\ncount += 1\nprint(count)",
       "why": "The second line reads the old count, adds one and stores the new value. The example prints 5.",
-      "rule": "Assign",
-      "test": "type(count) is int and count == 5",
+      "rule": "Assign|AnnAssign",
+      "test": "",
       "out": "5",
       "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
       "use": "Convert text from a signup form before calculating the user’s age.",
@@ -569,11 +587,11 @@
       ],
       "variation": {
         "title": "Update a counter",
-        "prompt": "Given — Your current count is 6.\nTask — Set count to that number, then increase the same variable by one.\nPrint — only the updated count.",
+        "prompt": "Given — Your current count is 6.\nTask — Store the starting count as an int, then increase the same variable by one. Choose any variable name.\nPrint — Print the stored value on its own line, without a label.",
         "answer": "count = 6\ncount += 1\nprint(count)",
         "why": "The second line reads the old count, adds one and stores the new value. The example prints 7.",
-        "rule": "Assign",
-        "test": "type(count) is int and count==7",
+        "rule": "Assign|AnnAssign",
+        "test": "",
         "out": "7",
         "mistake": "Use = to assign a value. Quoting a number changes its type even if print shows the same digits.",
         "use": "Convert text from a signup form before calculating the user’s age.",
@@ -589,13 +607,14 @@
           ],
           [
             "Task",
-            "Set count to that number, then increase the same variable by one."
+            "Store the starting count as an int, then increase the same variable by one. Choose any variable name."
           ],
           [
             "Print",
-            "only the updated count."
+            "Print the stored value on its own line, without a label."
           ]
-        ]
+        ],
+        "valueType": "int"
       },
       "brief": [
         [
@@ -604,16 +623,17 @@
         ],
         [
           "Task",
-          "Set count to that number, then increase the same variable by one."
+          "Store the starting count as an int, then increase the same variable by one. Choose any variable name."
         ],
         [
           "Print",
-          "only the updated count."
+          "Print the stored value on its own line, without a label."
         ]
       ],
-      "id": "python-01-10"
+      "id": "python-01-10",
+      "valueType": "int"
     }
   ],
   "id": "python-01",
-  "version": 1
+  "version": 2
 }

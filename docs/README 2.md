@@ -1,0 +1,137 @@
+<div align="center">
+
+<img src="../public/byte-192.png" alt="Byte, the Bytebound mascot" width="128" />
+
+# Bytebound
+
+### A pixel arcade for Python and API Engineering
+
+**Type real code, see what happened and try again from memory.**
+
+![React](https://img.shields.io/badge/React-142441?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5540CA?style=for-the-badge&logo=vite&logoColor=white)
+![Pyodide](https://img.shields.io/badge/Pyodide-FFD256?style=for-the-badge&logo=python&logoColor=142441)
+![Supabase](https://img.shields.io/badge/Supabase-142441?style=for-the-badge&logo=supabase&logoColor=65F3BC)
+
+![Offline practice](https://img.shields.io/badge/Offline_Practice-006556?style=for-the-badge&logo=pwa&logoColor=white)
+![Vitest](https://img.shields.io/badge/Vitest-142441?style=for-the-badge&logo=vitest&logoColor=65F3BC)
+![Playwright](https://img.shields.io/badge/Playwright-006556?style=for-the-badge)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-213759?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Hurve-en/bytebound/actions/workflows/ci.yml)
+[![MIT License](https://img.shields.io/badge/License-MIT-65F3BC?style=for-the-badge&labelColor=142441)](../LICENSE)
+
+**In development** · 28 topics · 280 exercises · 2 boss challenges
+
+[Quick start](#quick-start) · [Design system](DESIGN_SYSTEM.md) · [Product requirements](PRD.md) · [Game rules](RULES.md)
+
+</div>
+
+---
+
+## 🎮 How it plays
+
+Choose a topic and type a solution in the browser. Python runs on your device. API exercises simulate services so you can practice requests and responses without an API key.
+
+![Bytebound practice screen with a Python exercise, editor and hidden reference answer](images/practice.png)
+
+| Track | Topics | Exercises | Challenge |
+| --- | ---: | ---: | --- |
+| Python | 16 | 160 | 1 boss |
+| API Engineering | 12 | 120 | 1 boss |
+
+- **Learn and Recall** — Try a problem before revealing the reference. Revisit it from a blank editor.
+- **Debug and Predict** — Repair a broken program or predict its output.
+- **Sprint and Boss** — Practice against a two-minute timer or combine several skills in a larger challenge.
+- **Review and Random** — Revisit due exercises or mix up earlier work.
+
+Track mastery and mistakes in your profile. Complete daily quests, climb the rank road and unlock outfits. Adjust music, typing effects, motion and dark mode in Settings.
+
+## Quick start
+
+Use **Node.js 24** and npm. From a fresh checkout, run
+
+```sh
+git clone https://github.com/Hurve-en/bytebound.git
+cd bytebound
+npm ci
+npm run dev
+```
+
+Open [Bytebound](http://localhost:5173/) or use the address Vite prints. The install script copies Pyodide 0.27.7 from the locked dependency. Guest play needs no account or environment file.
+
+| Shortcut | Action |
+| --- | --- |
+| Enter | Check and advance by default |
+| Shift + Enter | Insert a new line |
+| Ctrl / Command + Enter | Check even when Enter inserts a line |
+| Tab | Indent four spaces |
+| Escape, then Tab | Leave the editor |
+
+## 🎨 Design system
+
+Open **Settings → Design system** or visit [the local reference](http://localhost:5173/design-system). Copy a theme color, compare typography and spacing, test feedback or pause motion. Examples leave player progress untouched.
+
+<details>
+<summary>Preview the desktop and phone layouts</summary>
+
+[Desktop reference](images/design-system.png) · [Phone reference](images/design-system-mobile.png)
+
+<img src="images/design-system.png" alt="Bytebound design system showing the color palette, type, spacing, controls and motion" width="760" />
+
+</details>
+
+## 📦 Offline play
+
+For everyday offline play, run `npm run build` followed by `npm run preview -- --host 127.0.0.1`. Open [the production preview](http://127.0.0.1:4173/) online once and wait for **Offline practice ready**. The app caches the Python runtime and lesson files. Play each music track online to cache it. The development server uses a different port and does not install the offline worker.
+
+## Bring your progress over
+
+1. Open the original [portable game](../quiz/Code-Practice-3.html) in the same browser profile and location you used to play. Use Settings → Export progress. Keep this JSON file somewhere safe.
+2. Open the new game and select **Import prior progress** or use Settings → Import progress. Select the JSON and check the counts before confirming replacement.
+3. Check XP, streaks, drafts and outfits. Reload once. Settings also offers the most recent pre-import backup if you need to recover it.
+
+Browser storage belongs to a particular address and browser profile. A hosted app cannot read a local file’s storage. Keep exports when moving between addresses, switching browsers or clearing site data. If a storage conflict appears, export the current tab before reloading. Use one active tab per profile.
+
+## 📚 Project documentation
+
+| Guide | Start here when you need to… |
+| --- | --- |
+| [Product requirements](PRD.md) | Understand the learning goals and acceptance checks |
+| [Design system](DESIGN_SYSTEM.md) | Build a screen with the shared tokens and artwork |
+| [Rules](RULES.md) | Check scoring, streaks, reviews and data contracts |
+| [Project memory](MEMORY.md) | Understand decisions, tradeoffs and current limits |
+| [Agent guide](AGENTS.md) | Make and verify changes in this repository |
+
+### Earlier editions
+
+[Portable game guide](archive/Start-Here-3.md) · [Original guide](archive/Start-Here.md) · [Quiz plan](archive/Quiz-Plan.md) · [Migration plan](archive/Bytebound-Migration-Plan.md)
+
+## Code map
+
+- `src/main.tsx`, `src/components` and `src/app` render the React interface and offline status. Shared pixel styling lives in `src/styles`.
+- `src/app.js` coordinates gameplay. Existing JavaScript modules in `features`, `effects` and `game` preserve the game’s interactions. Typed rules and ranks live in `src/game`. Strict TypeScript checking currently covers TypeScript files.
+- `content` holds one JSON file per topic, boss challenges and the legacy save order. Keep existing IDs and positions stable. Changes to exercise behavior should bump the topic version. Adding more topics requires extending the index map, track boundaries and completion checks. Run the catalog and grading tests after changes.
+- `src/runner` contains the Pyodide client, opaque-origin frame, worker and Python checker. Only the current exercise and code are sent for grading. A four-second timeout restarts the worker.
+- `src/storage` handles IndexedDB, legacy backups, conflict detection and the signed-in attempt queue. `src/cloud` holds optional account controls.
+
+## Verify
+
+`npm run verify` runs Vitest, strict type checks, the Vite production build and Playwright. Local tests use Google Chrome. CI installs Playwright Chromium. Close any unrelated preview on port 4173 first. The grading suite checks reference answers, starters and wrong submissions. Database tests use temporary local PostgreSQL through PGlite.
+
+## Optional hosting and accounts
+
+For static hosting such as Cloudflare Pages, use Node 24, the repository root, build command `npm run build` after dependency installation, and output directory `dist`. Serve from the site root over HTTPS. Publish only the build output.
+
+To enable accounts, apply [the SQL migration](../supabase/migrations/202612160001_progress.sql) once to a fresh Supabase project with email/password authentication. Configure the authentication site URL for your host. Copy `.env.example` to `.env.local`, supply the project URL and **publishable** key, and restart Vite or rebuild. Never put an admin or service-role key in frontend variables. Without both variables the game stays in guest mode.
+
+Signed-in grading events queue locally and retry in batches. Each event has a unique ID, exercise ID, content version, variant, result and UTC timestamp. Database functions check the signed-in owner and reject stale backup revisions. No privileged server key or Edge Function is required.
+
+Full progress moves between devices through explicit **Upload backup** and **Restore backup** actions. These backups include drafts and submitted code. Export both copies before resolving a conflict. XP snapshots never add together. The local player profile remains on the device after sign-out. Avoid sharing one browser profile between players. Daily streaks use the device calendar. Client-reported results are for personal practice.
+
+## Third-party runtime
+
+The game uses [Pyodide 0.27.7](https://github.com/pyodide/pyodide/tree/0.27.7) under [MPL 2.0](https://www.mozilla.org/MPL/2.0/) and the bundled [Python standard library](https://docs.python.org/3/license.html). The original single-file edition remains under `quiz/`. Earlier guides and plans are in the [documentation archive](archive/).
+
+## License
+
+Bytebound is distributed under the [MIT License](../LICENSE).

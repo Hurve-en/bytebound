@@ -25,10 +25,16 @@ The default experience stores progress locally. When configured, Supabase suppor
 
 ## How to judge a release
 
+- **Compatibility** — Run the production suite in Chromium, Firefox and WebKit. For cloud changes, repeat the [live sync checks](PHASE_0.md).
+
 - **Correctness** — Run the checker fixtures for answers, starters and incorrect submissions, plus completion and promotion tests. Investigate every unexpected result.
 - **Continuity** — Import a legacy save, solve an exercise, reload offline and compare the draft, totals and unlocked items.
 - **Usability** — Complete an exercise with the keyboard and inspect the result at phone width, with audio off and reduced motion enabled.
 - **Learning** — In usability sessions, ask a learner to explain a correction and solve a variation without revealing the answer. Count unaided solutions separately from guided passes. No analytics service is required for this check.
+
+## Proposed features
+
+The [feature roadmap](PLANNED_FEATURES.md) covers Byte’s goal chat, personalized paths, five difficulty tiers, daily rewards, a walkable home and a [pixel Pomodoro with per-problem speed records](PLANNED_FEATURES.md#6-pixel-pomodoro-and-personal-bests). These proposals are under review. Current scoring, saves and product scope remain unchanged.
 
 ## Boundaries and open decisions
 

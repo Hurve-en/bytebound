@@ -16,6 +16,17 @@ For every coding request, first give a short senior engineering brief in plain l
 2. Inspect the relevant code, tests and project constraints. Research the problem thoroughly online, prioritizing official documentation and primary sources. Link the sources that inform the decision.
 3. Present two viable approaches that fit the request. Compare both against the same criteria, including maintainability, performance and compatibility with Bytebound. Recommend one, explain why and proceed unless the user requested planning only.
 
+## Audit and learning loop
+
+- For cloud changes, verify the target project and migration status independently of Auth health. Follow the [live checklist](PHASE_0.md) with disposable accounts, verify cleanup and record which checks used local databases.
+
+- For every request, read [past mistakes](MEMORY.md#mistakes-and-regression-guards) before planning. When the maintainer states or corrects a recurring preference, update the relevant instruction here in that same change. Distinguish durable preferences from one-off requests. Consolidate duplicates and replace obsolete advice.
+- For every audit, update this guide with the repeatable check learned and update project memory with confirmed mistakes. Record the symptom, root cause, fix, regression test and remaining limits. Keep unverified suspicions separate. Never record private account data or a real save.
+- Start from the current working tree. Reproduce the report with a small example, capture expected and actual results and check sibling features, variations and edge cases. A repeat audit must challenge at least one earlier assumption with a new test.
+- Compare two viable fixes, choose the smallest change that protects the intended behavior and add a regression test. Include a valid alternative that should pass and a plausible incorrect result that should fail. Verify the change in the environment where it runs.
+- For grading, test alternate names, equal-looking values of different types, hardcoded answers, dead code, boundaries and variations. Check that the visible prompt explains every required interface or technique. For progress, test stale tabs, interrupted writes, invalid imports, recovery and reload. For rewards, check duplicate submissions and transitions between modes.
+- Before handoff, run relevant checks and the full application suite for code changes. Re-read the diff against the original request, including any untracked files. Report confirmed findings in priority order, changes, test evidence, documents updated and remaining gaps. Avoid blanket claims of complete coverage.
+
 ## Clean code and refactoring
 
 - Prefer concise, readable code with clear names and focused responsibilities. When editing existing code, simplify unnecessary complexity and remove duplication within the scope of the task.
@@ -44,6 +55,6 @@ Every change must include a documentation update in the same change set. Identif
 ## Verification and handoff
 
 1. Run `npm test` for rules, storage and SQL. Run `npm run typecheck` for TypeScript changes.
-2. Run `npm run verify` before handing off application changes. It builds before running browser tests. Use local Chrome and keep port 4173 free of unrelated previews.
+2. Run `npm run verify` before handing off application changes. It builds before running browser tests. Install Firefox and WebKit with `npx playwright install firefox webkit` alongside Google Chrome. Keep port 4197 free for the isolated production preview. Run all three engines, including the offline restart.
 3. For UI work, check keyboard navigation, phone and desktop widths, dark mode and reduced motion. For docs, follow local links and verify commands against `package.json`.
 4. Review the diff and untracked files. Report checks actually run, remaining limitations and any configuration the maintainer must supply. Keep credentials and generated artifacts out of Git.

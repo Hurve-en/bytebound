@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { GameBar } from "./components/GameBar";
 import { Practice } from "./components/Practice";
@@ -34,4 +34,14 @@ function Bytebound() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<Bytebound />);
+const guide = /^\/design-system\/?$/.test(location.pathname);
+const System = lazy(() => import("./DesignSystem"));
+createRoot(document.getElementById("root")!).render(
+  guide ? (
+    <Suspense fallback={<p role="status">Loading design system…</p>}>
+      <System />
+    </Suspense>
+  ) : (
+    <Bytebound />
+  ),
+);

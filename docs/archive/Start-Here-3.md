@@ -1,6 +1,6 @@
 # Code Practice 3
 
-Open **Code-Practice-3.html** in Chrome. It runs offline. Keep Code-Practice.html as your previous edition.
+Open [Code-Practice-3.html](../../quiz/Code-Practice-3.html) in Chrome. It runs offline. Keep Code-Practice.html as your previous edition.
 
 ## Continue an existing session
 

@@ -1,0 +1,797 @@
+{
+  "name": "Decorators",
+  "items": [
+    {
+      "title": "Double result",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Double the number returned by the original function.\nTest — Call echo(4) and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value * 2\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(4))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value * 2 to that result. The example prints 8.",
+      "rule": "FunctionDef",
+      "test": "echo(6) == 12 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "8",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply value * 2 to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(4). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Double result",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Double the number returned by the original function.\nTest — Call echo(10) and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value * 2\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(10))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value * 2 to that result. The example prints 20.",
+        "rule": "FunctionDef",
+        "test": "echo(6) == 12 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "20",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply value * 2 to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(10). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Double the number returned by the original function."
+          ],
+          [
+            "Test",
+            "Call echo(10) and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Double the number returned by the original function."
+        ],
+        [
+          "Test",
+          "Call echo(4) and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-01"
+    },
+    {
+      "title": "Add one",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Increase the returned number by one.\nTest — Call echo(9) and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value + 1\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(9))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value + 1 to that result. The example prints 10.",
+      "rule": "FunctionDef",
+      "test": "echo(0) == 1 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "10",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply value + 1 to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(9). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Add one",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Increase the returned number by one.\nTest — Call echo(2) and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value + 1\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(2))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value + 1 to that result. The example prints 3.",
+        "rule": "FunctionDef",
+        "test": "echo(0) == 1 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "3",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply value + 1 to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(2). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Increase the returned number by one."
+          ],
+          [
+            "Test",
+            "Call echo(2) and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Increase the returned number by one."
+        ],
+        [
+          "Test",
+          "Call echo(9) and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-02"
+    },
+    {
+      "title": "Make uppercase",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Convert the returned string to uppercase.\nTest — Call echo(\"hello\") and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.upper()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"hello\"))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.upper() to that result. The example prints HELLO.",
+      "rule": "FunctionDef",
+      "test": "echo(\"git\") == 'GIT' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "HELLO",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply value.upper() to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(\"hello\"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Make uppercase",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Convert the returned string to uppercase.\nTest — Call echo(\"world\") and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.upper()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"world\"))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.upper() to that result. The example prints WORLD.",
+        "rule": "FunctionDef",
+        "test": "echo(\"git\") == 'GIT' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "WORLD",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply value.upper() to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(\"world\"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Convert the returned string to uppercase."
+          ],
+          [
+            "Test",
+            "Call echo(\"world\") and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Convert the returned string to uppercase."
+        ],
+        [
+          "Test",
+          "Call echo(\"hello\") and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-03"
+    },
+    {
+      "title": "Strip spaces",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Remove spaces from both ends of the returned string.\nTest — Call echo(\" API \") and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.strip()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\" API \"))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.strip() to that result. The example prints API.",
+      "rule": "FunctionDef",
+      "test": "echo( \" test \" ) == 'test' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "API",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply value.strip() to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(\" API \"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Strip spaces",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Remove spaces from both ends of the returned string.\nTest — Call echo(\" JSON \") and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value.strip()\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\" JSON \"))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value.strip() to that result. The example prints JSON.",
+        "rule": "FunctionDef",
+        "test": "echo( \" test \" ) == 'test' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "JSON",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply value.strip() to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(\" JSON \"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Remove spaces from both ends of the returned string."
+          ],
+          [
+            "Test",
+            "Call echo(\" JSON \") and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Remove spaces from both ends of the returned string."
+        ],
+        [
+          "Test",
+          "Call echo(\" API \") and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-04"
+    },
+    {
+      "title": "Wrap in brackets",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Enclose the returned text in square brackets, with no extra spaces.\nTest — Call echo(\"Git\") and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return f\"[{value}]\"\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Git\"))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies f\"[{value}]\" to that result. The example prints [Git].",
+      "rule": "FunctionDef",
+      "test": "echo(\"API\") == '[API]' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "[Git]",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply f\"[{value}]\" to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(\"Git\"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Wrap in brackets",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Enclose the returned text in square brackets, with no extra spaces.\nTest — Call echo(\"Web\") and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return f\"[{value}]\"\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Web\"))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies f\"[{value}]\" to that result. The example prints [Web].",
+        "rule": "FunctionDef",
+        "test": "echo(\"API\") == '[API]' and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "[Web]",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply f\"[{value}]\" to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(\"Web\"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Enclose the returned text in square brackets, with no extra spaces."
+          ],
+          [
+            "Test",
+            "Call echo(\"Web\") and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Enclose the returned text in square brackets, with no extra spaces."
+        ],
+        [
+          "Test",
+          "Call echo(\"Git\") and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-05"
+    },
+    {
+      "title": "Round output",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Round the returned number to two decimal places.\nTest — Call echo(2.3456) and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return round(value, 2)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(2.3456))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies round(value, 2) to that result. The example prints 2.35.",
+      "rule": "FunctionDef",
+      "test": "echo(1.111) == 1.11 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "2.35",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply round(value, 2) to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(2.3456). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Round output",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Round the returned number to two decimal places.\nTest — Call echo(4.678) and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return round(value, 2)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(4.678))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies round(value, 2) to that result. The example prints 4.68.",
+        "rule": "FunctionDef",
+        "test": "echo(1.111) == 1.11 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "4.68",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply round(value, 2) to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(4.678). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Round the returned number to two decimal places."
+          ],
+          [
+            "Test",
+            "Call echo(4.678) and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Round the returned number to two decimal places."
+        ],
+        [
+          "Test",
+          "Call echo(2.3456) and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-06"
+    },
+    {
+      "title": "Count characters",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Count all characters in the returned string and return that count.\nTest — Call echo(\"Git\") and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return len(value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Git\"))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies len(value) to that result. The example prints 3.",
+      "rule": "FunctionDef",
+      "test": "echo(\"Hello\") == 5 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "3",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply len(value) to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(\"Git\"). Each call writes one line to the output."
+      ],
+      "starter": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"Git\"))",
+      "variation": {
+        "title": "Count characters",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Count all characters in the returned string and return that count.\nTest — Call echo(\"JSON\") and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return len(value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"JSON\"))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies len(value) to that result. The example prints 4.",
+        "rule": "FunctionDef",
+        "test": "echo(\"Hello\") == 5 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "4",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply len(value) to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(\"JSON\"). Each call writes one line to the output."
+        ],
+        "starter": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"JSON\"))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Count all characters in the returned string and return that count."
+          ],
+          [
+            "Test",
+            "Call echo(\"JSON\") and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Count all characters in the returned string and return that count."
+        ],
+        [
+          "Test",
+          "Call echo(\"Git\") and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-07"
+    },
+    {
+      "title": "Keep positive",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Replace negative results with zero. Leave other numbers unchanged.\nTest — Call echo(-5) and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return max(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-5))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies max(0, value) to that result. The example prints 0.",
+      "rule": "FunctionDef",
+      "test": "echo(3) == 3 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "0",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply max(0, value) to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(-5). Each call writes one line to the output."
+      ],
+      "starter": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return min(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-5))",
+      "variation": {
+        "title": "Keep positive",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Replace negative results with zero. Leave other numbers unchanged.\nTest — Call echo(-9) and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return max(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-9))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies max(0, value) to that result. The example prints 0.",
+        "rule": "FunctionDef",
+        "test": "echo(3) == 3 and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "0",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply max(0, value) to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(-9). Each call writes one line to the output."
+        ],
+        "starter": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return min(0, value)\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(-9))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Replace negative results with zero. Leave other numbers unchanged."
+          ],
+          [
+            "Test",
+            "Call echo(-9) and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Replace negative results with zero. Leave other numbers unchanged."
+        ],
+        [
+          "Test",
+          "Call echo(-5) and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-08"
+    },
+    {
+      "title": "Check passing",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Return True for a score of 70 or more and False otherwise.\nTest — Call echo(70) and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value >= 70\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(70))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value >= 70 to that result. The example prints True.",
+      "rule": "FunctionDef",
+      "test": "echo(69) == False and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "True",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply value >= 70 to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(70). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Check passing",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Return True for a score of 70 or more and False otherwise.\nTest — Call echo(65) and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return value >= 70\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(65))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies value >= 70 to that result. The example prints False.",
+        "rule": "FunctionDef",
+        "test": "echo(69) == False and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "False",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply value >= 70 to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(65). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Return True for a score of 70 or more and False otherwise."
+          ],
+          [
+            "Test",
+            "Call echo(65) and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Return True for a score of 70 or more and False otherwise."
+        ],
+        [
+          "Test",
+          "Call echo(70) and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-09"
+    },
+    {
+      "title": "Wrap a response",
+      "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Return a dictionary with a single key \"data\" holding the original result.\nTest — Call echo(\"ok\") and print the decorated result. The checker also tries another input.",
+      "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return {\"data\": value}\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"ok\"))",
+      "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies {\"data\": value} to that result. The example prints {'data': 'ok'}.",
+      "rule": "FunctionDef",
+      "test": "echo(5) == {'data': 5} and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+      "out": "{'data': 'ok'}",
+      "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+      "use": "Apply the same output transformation to several API handlers.",
+      "lines": [
+        "Receive the original function as func and build a replacement for it.",
+        "Define a nested function that can still call func after transform finishes.",
+        "Call the undecorated function once with x and save what it returns.",
+        "Apply {\"data\": value} to the original return value. Return the transformed value to the caller.",
+        "Give the replacement function back to Python without calling it yet.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Replace echo with transform(echo) when the function is defined.",
+        "Define the original function that gives its input back unchanged.",
+        "Send the original argument back to the wrapper.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display echo(\"ok\"). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Wrap a response",
+        "prompt": "Build — Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once.\nWrapper — Return a dictionary with a single key \"data\" holding the original result.\nTest — Call echo(\"done\") and print the decorated result. The checker also tries another input.",
+        "answer": "def transform(func):\n    def wrapper(x):\n        value = func(x)\n        return {\"data\": value}\n    return wrapper\n\n@transform\ndef echo(x):\n    return x\n\nprint(echo(\"done\"))",
+        "why": "@transform replaces echo with wrapper. The original echo returns x. The wrapper applies {\"data\": value} to that result. The example prints {'data': 'done'}.",
+        "rule": "FunctionDef",
+        "test": "echo(5) == {'data': 5} and any(getattr(d,\"id\",None)==\"transform\" for n in tree.body if hasattr(n,\"decorator_list\") for d in n.decorator_list)",
+        "out": "{'data': 'done'}",
+        "mistake": "Return the wrapper function itself from the decorator. Calling wrapper there would run it too early.",
+        "use": "Apply the same output transformation to several API handlers.",
+        "lines": [
+          "Receive the original function as func and build a replacement for it.",
+          "Define a nested function that can still call func after transform finishes.",
+          "Call the undecorated function once with x and save what it returns.",
+          "Apply {\"data\": value} to the original return value. Return the transformed value to the caller.",
+          "Give the replacement function back to Python without calling it yet.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Replace echo with transform(echo) when the function is defined.",
+          "Define the original function that gives its input back unchanged.",
+          "Send the original argument back to the wrapper.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display echo(\"done\"). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+          ],
+          [
+            "Wrapper",
+            "Return a dictionary with a single key \"data\" holding the original result."
+          ],
+          [
+            "Test",
+            "Call echo(\"done\") and print the decorated result. The checker also tries another input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define echo(x) to return x unchanged. Apply @transform to echo. Your decorator must wrap the original function and call it once."
+        ],
+        [
+          "Wrapper",
+          "Return a dictionary with a single key \"data\" holding the original result."
+        ],
+        [
+          "Test",
+          "Call echo(\"ok\") and print the decorated result. The checker also tries another input."
+        ]
+      ],
+      "id": "python-14-10"
+    }
+  ],
+  "id": "python-14",
+  "version": 1
+}

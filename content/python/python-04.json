@@ -1,0 +1,685 @@
+{
+  "name": "Conditionals",
+  "items": [
+    {
+      "title": "Positive number",
+      "prompt": "Given — n = 5\nTask — Use if and else to decide whether n is strictly greater than zero.\nPrint — positive if it is, otherwise print other.",
+      "answer": "n = 5\nif n > 0:\n    print(\"positive\")\nelse:\n    print(\"other\")",
+      "why": "n > 0 gives True. Only the matching branch runs, so the output is positive.",
+      "rule": "If",
+      "test": "",
+      "out": "positive",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store 5 in n. ",
+        "Test n > 0. Run the indented block only when this condition is true. Here it evaluates to True.",
+        "Display \"positive\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"other\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Positive number",
+        "prompt": "Given — n = -5\nTask — Use if and else to decide whether n is strictly greater than zero.\nPrint — positive if it is, otherwise print other.",
+        "answer": "n = -5\nif n > 0:\n    print(\"positive\")\nelse:\n    print(\"other\")",
+        "why": "n > 0 gives False. Only the matching branch runs. The example prints other.",
+        "rule": "If",
+        "test": "",
+        "out": "other",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store 5 in n. ",
+          "Test n > 0. This condition is False, so skip its indented block.",
+          "Display \"positive\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"other\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "n = -5"
+          ],
+          [
+            "Task",
+            "Use if and else to decide whether n is strictly greater than zero."
+          ],
+          [
+            "Print",
+            "positive if it is, otherwise print other."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "n = 5"
+        ],
+        [
+          "Task",
+          "Use if and else to decide whether n is strictly greater than zero."
+        ],
+        [
+          "Print",
+          "positive if it is, otherwise print other."
+        ]
+      ],
+      "id": "python-04-01"
+    },
+    {
+      "title": "Passing grade",
+      "prompt": "Given — score = 69\nTask — Use if and else. Any score of 70 or higher passes.\nPrint — pass for a passing score or retry otherwise.",
+      "answer": "score = 69\nif score >= 70:\n    print(\"pass\")\nelse:\n    print(\"retry\")",
+      "why": "score >= 70 gives False. Only the matching branch runs, so the output is retry.",
+      "rule": "If",
+      "test": "",
+      "out": "retry",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store 69 in score. ",
+        "Test score >= 70. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"pass\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"retry\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Passing grade",
+        "prompt": "Given — score = 80\nTask — Use if and else. Any score of 70 or higher passes.\nPrint — pass for a passing score or retry otherwise.",
+        "answer": "score = 80\nif score >= 70:\n    print(\"pass\")\nelse:\n    print(\"retry\")",
+        "why": "score >= 70 gives True. Only the matching branch runs. The example prints pass.",
+        "rule": "If",
+        "test": "",
+        "out": "pass",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store 80 in score. ",
+          "Test score >= 70. This condition is True, so run its indented block.",
+          "Display \"pass\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"retry\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "score = 80"
+          ],
+          [
+            "Task",
+            "Use if and else. Any score of 70 or higher passes."
+          ],
+          [
+            "Print",
+            "pass for a passing score or retry otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "score = 69"
+        ],
+        [
+          "Task",
+          "Use if and else. Any score of 70 or higher passes."
+        ],
+        [
+          "Print",
+          "pass for a passing score or retry otherwise."
+        ]
+      ],
+      "id": "python-04-02"
+    },
+    {
+      "title": "Even or odd",
+      "prompt": "Given — n = 14\nTask — Check whether dividing n by 2 leaves a remainder of zero. Use if and else.\nPrint — even for zero remainder or odd otherwise.",
+      "answer": "n = 14\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
+      "why": "n % 2 == 0 gives True. Only the matching branch runs, so the output is even.",
+      "rule": "If",
+      "test": "",
+      "out": "even",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store 14 in n. ",
+        "Test n % 2 == 0. Run the indented block only when this condition is true. Here it evaluates to True.",
+        "Display \"even\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"odd\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Even or odd",
+        "prompt": "Given — n = 13\nTask — Check whether dividing n by 2 leaves a remainder of zero. Use if and else.\nPrint — even for zero remainder or odd otherwise.",
+        "answer": "n = 13\nif n % 2 == 0:\n    print(\"even\")\nelse:\n    print(\"odd\")",
+        "why": "n % 2 == 0 gives False. Only the matching branch runs. The example prints odd.",
+        "rule": "If",
+        "test": "",
+        "out": "odd",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store 13 in n. ",
+          "Test n % 2 == 0. This condition is False, so skip its indented block.",
+          "Display \"even\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"odd\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "n = 13"
+          ],
+          [
+            "Task",
+            "Check whether dividing n by 2 leaves a remainder of zero. Use if and else."
+          ],
+          [
+            "Print",
+            "even for zero remainder or odd otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "n = 14"
+        ],
+        [
+          "Task",
+          "Check whether dividing n by 2 leaves a remainder of zero. Use if and else."
+        ],
+        [
+          "Print",
+          "even for zero remainder or odd otherwise."
+        ]
+      ],
+      "id": "python-04-03"
+    },
+    {
+      "title": "Check a flag",
+      "prompt": "Given — online = False\nTask — Use the online flag in an if statement to choose the connection status.\nPrint — connected when True or offline when False.",
+      "answer": "online = False\nif online:\n    print(\"connected\")\nelse:\n    print(\"offline\")",
+      "why": "online gives False. Only the matching branch runs, so the output is offline.",
+      "rule": "If",
+      "test": "",
+      "out": "offline",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store False in online. ",
+        "Test online. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"connected\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"offline\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Check a flag",
+        "prompt": "Given — online = True\nTask — Use the online flag in an if statement to choose the connection status.\nPrint — connected when True or offline when False.",
+        "answer": "online = True\nif online:\n    print(\"connected\")\nelse:\n    print(\"offline\")",
+        "why": "online gives True. Only the matching branch runs. The example prints connected.",
+        "rule": "If",
+        "test": "",
+        "out": "connected",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store True in online. ",
+          "Test online. This condition is True, so run its indented block.",
+          "Display \"connected\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"offline\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "online = True"
+          ],
+          [
+            "Task",
+            "Use the online flag in an if statement to choose the connection status."
+          ],
+          [
+            "Print",
+            "connected when True or offline when False."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "online = False"
+        ],
+        [
+          "Task",
+          "Use the online flag in an if statement to choose the connection status."
+        ],
+        [
+          "Print",
+          "connected when True or offline when False."
+        ]
+      ],
+      "id": "python-04-04"
+    },
+    {
+      "title": "Empty search",
+      "prompt": "Given — query = \"  \"\nTask — Remove any spaces at the ends. Use an if statement to check whether the remaining text has at least one character.\nPrint — search for nonempty text or empty otherwise.",
+      "answer": "query = \"  \"\nif query.strip():\n    print(\"search\")\nelse:\n    print(\"empty\")",
+      "why": "query.strip() gives . Only the matching branch runs, so the output is empty.",
+      "rule": "If",
+      "test": "",
+      "out": "empty",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store \"  \" in query. ",
+        "Test query.strip(). Run the indented block only when this condition is true. Here it evaluates to .",
+        "Display \"search\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"empty\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Empty search",
+        "prompt": "Given — query = \"git\"\nTask — Remove any spaces at the ends. Use an if statement to check whether the remaining text has at least one character.\nPrint — search for nonempty text or empty otherwise.",
+        "answer": "query = \"git\"\nif query.strip():\n    print(\"search\")\nelse:\n    print(\"empty\")",
+        "why": "query.strip() gives git. Only the matching branch runs. The example prints search.",
+        "rule": "If",
+        "test": "",
+        "out": "search",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store \"git\" in query. ",
+          "Test query.strip(). This condition is git, so run its indented block.",
+          "Display \"search\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"empty\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "query = \"git\""
+          ],
+          [
+            "Task",
+            "Remove any spaces at the ends. Use an if statement to check whether the remaining text has at least one character."
+          ],
+          [
+            "Print",
+            "search for nonempty text or empty otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "query = \"  \""
+        ],
+        [
+          "Task",
+          "Remove any spaces at the ends. Use an if statement to check whether the remaining text has at least one character."
+        ],
+        [
+          "Print",
+          "search for nonempty text or empty otherwise."
+        ]
+      ],
+      "id": "python-04-05"
+    },
+    {
+      "title": "Allowed role",
+      "prompt": "Given — role = \"editor\"\nTask — Use if and else. Only admin and editor roles may change a document.\nPrint — edit if permitted or read otherwise.",
+      "answer": "role = \"editor\"\nif role in (\"admin\", \"editor\"):\n    print(\"edit\")\nelse:\n    print(\"read\")",
+      "why": "role in (\"admin\", \"editor\") gives True. Only the matching branch runs, so the output is edit.",
+      "rule": "If",
+      "test": "",
+      "out": "edit",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store \"editor\" in role. ",
+        "Test role in (\"admin\", \"editor\"). Run the indented block only when this condition is true. Here it evaluates to True.",
+        "Display \"edit\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"read\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Allowed role",
+        "prompt": "Given — role = \"viewer\"\nTask — Use if and else. Only admin and editor roles may change a document.\nPrint — edit if permitted or read otherwise.",
+        "answer": "role = \"viewer\"\nif role in (\"admin\", \"editor\"):\n    print(\"edit\")\nelse:\n    print(\"read\")",
+        "why": "role in (\"admin\", \"editor\") gives False. Only the matching branch runs. The example prints read.",
+        "rule": "If",
+        "test": "",
+        "out": "read",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store \"editor\" in role. ",
+          "Test role in (\"admin\", \"editor\"). This condition is False, so skip its indented block.",
+          "Display \"edit\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"read\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "role = \"viewer\""
+          ],
+          [
+            "Task",
+            "Use if and else. Only admin and editor roles may change a document."
+          ],
+          [
+            "Print",
+            "edit if permitted or read otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "role = \"editor\""
+        ],
+        [
+          "Task",
+          "Use if and else. Only admin and editor roles may change a document."
+        ],
+        [
+          "Print",
+          "edit if permitted or read otherwise."
+        ]
+      ],
+      "id": "python-04-06"
+    },
+    {
+      "title": "Valid percentage",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — score = 101\nTask — Check whether the score is between 0 and 100. Both endpoints are valid. Use if and else.\nPrint — valid or invalid in lowercase.",
+      "answer": "score = 101\nif 0 <= score <= 100:\n    print(\"valid\")\nelse:\n    print(\"invalid\")",
+      "why": "0 <= score <= 100 gives False. Only the matching branch runs, so the output is invalid.",
+      "rule": "If",
+      "test": "",
+      "out": "invalid",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store 101 in score. ",
+        "Test 0 <= score <= 100. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"valid\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"invalid\". Each call writes one line to the output."
+      ],
+      "starter": "score = 101\nif 0 <= score <= 101:\n    print(\"valid\")\nelse:\n    print(\"invalid\")",
+      "variation": {
+        "title": "Valid percentage",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — score = 100\nTask — Check whether the score is between 0 and 100. Both endpoints are valid. Use if and else.\nPrint — valid or invalid in lowercase.",
+        "answer": "score = 100\nif 0 <= score <= 100:\n    print(\"valid\")\nelse:\n    print(\"invalid\")",
+        "why": "0 <= score <= 100 gives True. Only the matching branch runs. The example prints valid.",
+        "rule": "If",
+        "test": "",
+        "out": "valid",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store 100 in score. ",
+          "Test 0 <= score <= 100. This condition is True, so run its indented block.",
+          "Display \"valid\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"invalid\". Each call writes one line to the output."
+        ],
+        "starter": "score = 100\nif 0 <= score < 100:\n    print(\"valid\")\nelse:\n    print(\"invalid\")",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "score = 100"
+          ],
+          [
+            "Task",
+            "Check whether the score is between 0 and 100. Both endpoints are valid. Use if and else."
+          ],
+          [
+            "Print",
+            "valid or invalid in lowercase."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "score = 101"
+        ],
+        [
+          "Task",
+          "Check whether the score is between 0 and 100. Both endpoints are valid. Use if and else."
+        ],
+        [
+          "Print",
+          "valid or invalid in lowercase."
+        ]
+      ],
+      "id": "python-04-07"
+    },
+    {
+      "title": "Two requirements",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — paid = True and active = False\nTask — Use if and else. A subscription allows access only when both flags are True.\nPrint — access if allowed or denied otherwise.",
+      "answer": "paid = True\nactive = False\nif paid and active:\n    print(\"access\")\nelse:\n    print(\"denied\")",
+      "why": "paid and active gives False. Only the matching branch runs, so the output is denied.",
+      "rule": "If",
+      "test": "",
+      "out": "denied",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store True in paid. ",
+        "Store False in active. ",
+        "Test paid and active. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"access\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"denied\". Each call writes one line to the output."
+      ],
+      "starter": "paid = True\nactive = False\nif paid or active:\n    print(\"access\")\nelse:\n    print(\"denied\")",
+      "variation": {
+        "title": "Two requirements",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — paid = False and active = True\nTask — Use if and else. A subscription allows access only when both flags are True.\nPrint — access if allowed or denied otherwise.",
+        "answer": "paid = False\nactive = True\nif paid and active:\n    print(\"access\")\nelse:\n    print(\"denied\")",
+        "why": "paid and active gives False. Only the matching branch runs. The example prints denied.",
+        "rule": "If",
+        "test": "",
+        "out": "denied",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store True in paid. ",
+          "Store True in active.",
+          "Test paid and active. This condition is False, so skip its indented block.",
+          "Display \"access\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"denied\". Each call writes one line to the output."
+        ],
+        "starter": "paid = False\nactive = True\nif paid or active:\n    print(\"access\")\nelse:\n    print(\"denied\")",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "paid = False and active = True"
+          ],
+          [
+            "Task",
+            "Use if and else. A subscription allows access only when both flags are True."
+          ],
+          [
+            "Print",
+            "access if allowed or denied otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "paid = True and active = False"
+        ],
+        [
+          "Task",
+          "Use if and else. A subscription allows access only when both flags are True."
+        ],
+        [
+          "Print",
+          "access if allowed or denied otherwise."
+        ]
+      ],
+      "id": "python-04-08"
+    },
+    {
+      "title": "Fallback choice",
+      "prompt": "Given — owner = False and admin = True\nTask — Use if and else. Either ownership or admin status is enough to grant permission.\nPrint — allow if permitted or deny otherwise.",
+      "answer": "owner = False\nadmin = True\nif owner or admin:\n    print(\"allow\")\nelse:\n    print(\"deny\")",
+      "why": "owner or admin gives True. Only the matching branch runs, so the output is allow.",
+      "rule": "If",
+      "test": "",
+      "out": "allow",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store False in owner. ",
+        "Store True in admin. ",
+        "Test owner or admin. Run the indented block only when this condition is true. Here it evaluates to True.",
+        "Display \"allow\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"deny\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Fallback choice",
+        "prompt": "Given — owner = False and admin = False\nTask — Use if and else. Either ownership or admin status is enough to grant permission.\nPrint — allow if permitted or deny otherwise.",
+        "answer": "owner = False\nadmin = False\nif owner or admin:\n    print(\"allow\")\nelse:\n    print(\"deny\")",
+        "why": "owner or admin gives False. Only the matching branch runs. The example prints deny.",
+        "rule": "If",
+        "test": "",
+        "out": "deny",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store False in owner. ",
+          "Store True in admin. ",
+          "Test owner or admin. This condition is False, so skip its indented block.",
+          "Display \"allow\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"deny\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "owner = False and admin = False"
+          ],
+          [
+            "Task",
+            "Use if and else. Either ownership or admin status is enough to grant permission."
+          ],
+          [
+            "Print",
+            "allow if permitted or deny otherwise."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "owner = False and admin = True"
+        ],
+        [
+          "Task",
+          "Use if and else. Either ownership or admin status is enough to grant permission."
+        ],
+        [
+          "Print",
+          "allow if permitted or deny otherwise."
+        ]
+      ],
+      "id": "python-04-09"
+    },
+    {
+      "title": "Three outcomes",
+      "prompt": "Given — n = 0\nTask — Use if, elif and else to distinguish a number above zero, below zero or equal to zero.\nPrint — exactly one word, positive, negative or zero.",
+      "answer": "n = 0\nif n > 0:\n    print(\"positive\")\nelif n < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")",
+      "why": "n > 0 gives False. n < 0 gives False. Only the matching branch runs, so the output is zero.",
+      "rule": "If",
+      "test": "",
+      "out": "zero",
+      "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+      "use": "Choose between a valid form submission and a useful error message.",
+      "lines": [
+        "Store 0 in n. ",
+        "Test n > 0. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"positive\". Each call writes one line to the output.",
+        "Test n < 0. Run the indented block only when this condition is true. Here it evaluates to False.",
+        "Display \"negative\". Each call writes one line to the output.",
+        "Run this alternative only if no earlier branch matched.",
+        "Display \"zero\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Three outcomes",
+        "prompt": "Given — n = -1\nTask — Use if, elif and else to distinguish a number above zero, below zero or equal to zero.\nPrint — exactly one word, positive, negative or zero.",
+        "answer": "n = -1\nif n > 0:\n    print(\"positive\")\nelif n < 0:\n    print(\"negative\")\nelse:\n    print(\"zero\")",
+        "why": "n > 0 gives False. n < 0 gives True. Only the matching branch runs. The example prints negative.",
+        "rule": "If",
+        "test": "",
+        "out": "negative",
+        "mistake": "A colon starts each branch. Keep the body indented and line else up with if.",
+        "use": "Choose between a valid form submission and a useful error message.",
+        "lines": [
+          "Store 0 in n. ",
+          "Test n > 0. This condition is False, so skip its indented block.",
+          "Display \"positive\". Each call writes one line to the output.",
+          "Test n < 0. This condition is True, so run its indented block.",
+          "Display \"negative\". Each call writes one line to the output.",
+          "Run this alternative only if no earlier branch matched.",
+          "Display \"zero\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "n = -1"
+          ],
+          [
+            "Task",
+            "Use if, elif and else to distinguish a number above zero, below zero or equal to zero."
+          ],
+          [
+            "Print",
+            "exactly one word, positive, negative or zero."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "n = 0"
+        ],
+        [
+          "Task",
+          "Use if, elif and else to distinguish a number above zero, below zero or equal to zero."
+        ],
+        [
+          "Print",
+          "exactly one word, positive, negative or zero."
+        ]
+      ],
+      "id": "python-04-10"
+    }
+  ],
+  "id": "python-04",
+  "version": 1
+}

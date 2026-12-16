@@ -1,0 +1,651 @@
+{
+  "name": "Classes & objects",
+  "items": [
+    {
+      "title": "First class",
+      "prompt": "Build — Define Topic with a class attribute name set to \"Git\".\nPrint — the class attribute directly, without creating an instance.",
+      "answer": "class Topic:\n    name = \"Git\"\n\nprint(Topic.name)",
+      "why": "A class groups attributes and behavior. The example prints Git.",
+      "rule": "ClassDef",
+      "test": "Topic.name==\"Git\"",
+      "out": "Git",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Topic. Its indented block holds the attributes or methods.",
+        "Store \"Git\" in name. ",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Topic.name. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "First class",
+        "prompt": "Build — Define Topic with a class attribute name set to \"API\".\nPrint — the class attribute directly, without creating an instance.",
+        "answer": "class Topic:\n    name = \"API\"\n\nprint(Topic.name)",
+        "why": "A class groups attributes and behavior. The example prints API.",
+        "rule": "ClassDef",
+        "test": "Topic.name==\"API\"",
+        "out": "API",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Topic. Its indented block holds the attributes or methods.",
+          "Store \"API\" in name. ",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Topic.name. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define Topic with a class attribute name set to \"API\"."
+          ],
+          [
+            "Print",
+            "the class attribute directly, without creating an instance."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define Topic with a class attribute name set to \"Git\"."
+        ],
+        [
+          "Print",
+          "the class attribute directly, without creating an instance."
+        ]
+      ],
+      "id": "python-12-01"
+    },
+    {
+      "title": "Create an object",
+      "prompt": "Build — Create a Task instance named task with a default done value of False.\nPrint — the done flag on the instance named task.",
+      "answer": "class Task:\n    done = False\n\ntask = Task()\nprint(task.done)",
+      "why": "Parentheses create an instance. The example prints False.",
+      "rule": "ClassDef",
+      "test": "isinstance(task,Task)",
+      "out": "False",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Task. Its indented block holds the attributes or methods.",
+        "Store False in done. ",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Store Task() in task. ",
+        "Display task.done. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Create an object",
+        "prompt": "Build — Create a Task instance named task with a default done value of True.\nPrint — the done flag on the instance named task.",
+        "answer": "class Task:\n    done = True\n\ntask = Task()\nprint(task.done)",
+        "why": "Parentheses create an instance. The example prints True.",
+        "rule": "ClassDef",
+        "test": "isinstance(task,Task)",
+        "out": "True",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Task. Its indented block holds the attributes or methods.",
+          "Store True in done. ",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Store Task() in task. ",
+          "Display task.done. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Create a Task instance named task with a default done value of True."
+          ],
+          [
+            "Print",
+            "the done flag on the instance named task."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Create a Task instance named task with a default done value of False."
+        ],
+        [
+          "Print",
+          "the done flag on the instance named task."
+        ]
+      ],
+      "id": "python-12-02"
+    },
+    {
+      "title": "Save a title",
+      "prompt": "Build — Create Task(title), store the title, and print the title of Task(\"Read\").\nPrint — the title stored on that instance.",
+      "answer": "class Task:\n    def __init__(self, title):\n        self.title = title\n\nprint(Task(\"Read\").title)",
+      "why": "self refers to this particular instance. The example prints Read.",
+      "rule": "ClassDef",
+      "test": "Task(\"More\").title==\"More\"",
+      "out": "Read",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Task. Its indented block holds the attributes or methods.",
+        "Define __init__(self, title). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Store title in self.title. ",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Task(\"Read\").title. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Save a title",
+        "prompt": "Build — Create Task(title), store the title, and print the title of Task(\"Build\").\nPrint — the title stored on that instance.",
+        "answer": "class Task:\n    def __init__(self, title):\n        self.title = title\n\nprint(Task(\"Build\").title)",
+        "why": "self refers to this particular instance. The example prints Build.",
+        "rule": "ClassDef",
+        "test": "Task(\"More\").title==\"More\"",
+        "out": "Build",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Task. Its indented block holds the attributes or methods.",
+          "Define __init__(self, title). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Store title in self.title. ",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Task(\"Build\").title. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Create Task(title), store the title, and print the title of Task(\"Build\")."
+          ],
+          [
+            "Print",
+            "the title stored on that instance."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Create Task(title), store the title, and print the title of Task(\"Read\")."
+        ],
+        [
+          "Print",
+          "the title stored on that instance."
+        ]
+      ],
+      "id": "python-12-03"
+    },
+    {
+      "title": "Instance method",
+      "prompt": "Build — Give Cat a speak method returning \"meow\".\nPrint — the text returned by calling speak on a Cat instance.",
+      "answer": "class Cat:\n    def speak(self):\n        return \"meow\"\n\nprint(Cat().speak())",
+      "why": "An instance method receives self automatically. The example prints meow.",
+      "rule": "ClassDef",
+      "test": "Cat().speak()==\"meow\"",
+      "out": "meow",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Cat. Its indented block holds the attributes or methods.",
+        "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Evaluate \"meow\" and give the result to the caller. An instance method receives self automatically.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Cat().speak(). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Instance method",
+        "prompt": "Build — Give Cat a speak method returning \"purr\".\nPrint — the text returned by calling speak on a Cat instance.",
+        "answer": "class Cat:\n    def speak(self):\n        return \"purr\"\n\nprint(Cat().speak())",
+        "why": "An instance method receives self automatically. The example prints purr.",
+        "rule": "ClassDef",
+        "test": "Cat().speak()==\"purr\"",
+        "out": "purr",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Cat. Its indented block holds the attributes or methods.",
+          "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Evaluate \"purr\" and give the result to the caller. An instance method receives self automatically.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Cat().speak(). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Give Cat a speak method returning \"purr\"."
+          ],
+          [
+            "Print",
+            "the text returned by calling speak on a Cat instance."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Give Cat a speak method returning \"meow\"."
+        ],
+        [
+          "Print",
+          "the text returned by calling speak on a Cat instance."
+        ]
+      ],
+      "id": "python-12-04"
+    },
+    {
+      "title": "Change state",
+      "prompt": "Build — Define Counter with an instance attribute named value starting at 0. Give it an increment method that adds one. Create an instance and call increment once.\nPrint — the final counter value after one increment.",
+      "answer": "class Counter:\n    def __init__(self):\n        self.value = 0\n    def increment(self):\n        self.value += 1\n\nc = Counter()\nc.increment()\nprint(c.value)",
+      "why": "Each instance can keep a separate count. The example prints 1.",
+      "rule": "ClassDef",
+      "test": "Counter().value==0",
+      "out": "1",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Counter. Its indented block holds the attributes or methods.",
+        "Define __init__(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Store 0 in self.value. ",
+        "Define increment(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Update self.value by adding 1. Save the new value under the same name.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Store Counter() in c. ",
+        "Call the method on c to increase its saved count.",
+        "Display c.value. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Change state",
+        "prompt": "Build — Define Counter with an instance attribute named value starting at 5. Give it an increment method that adds one. Create an instance and call increment once.\nPrint — the final counter value after one increment.",
+        "answer": "class Counter:\n    def __init__(self):\n        self.value = 5\n    def increment(self):\n        self.value += 1\n\nc = Counter()\nc.increment()\nprint(c.value)",
+        "why": "The instance starts at five and increment adds one. The example prints 6.",
+        "rule": "ClassDef",
+        "test": "Counter().value==5",
+        "out": "6",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Counter. Its indented block holds the attributes or methods.",
+          "Define __init__(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Store 5 in self.value. ",
+          "Define increment(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Update self.value by adding 1. Save the new value under the same name.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Store Counter() in c. ",
+          "Call the method on c to increase its saved count.",
+          "Display c.value. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define Counter with an instance attribute named value starting at 5. Give it an increment method that adds one. Create an instance and call increment once."
+          ],
+          [
+            "Print",
+            "the final counter value after one increment."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define Counter with an instance attribute named value starting at 0. Give it an increment method that adds one. Create an instance and call increment once."
+        ],
+        [
+          "Print",
+          "the final counter value after one increment."
+        ]
+      ],
+      "id": "python-12-05"
+    },
+    {
+      "title": "Two objects",
+      "prompt": "Build — Define User with a constructor that stores each supplied name on that instance as name.\nTest — Create two User objects for Ana and Leo.\nPrint — both names on one line, separated by one space.",
+      "answer": "class User:\n    def __init__(self, name):\n        self.name = name\n\na = User(\"Ana\")\nb = User(\"Leo\")\nprint(a.name, b.name)",
+      "why": "Changing one instance need not change the other. The example prints Ana Leo.",
+      "rule": "ClassDef",
+      "test": "User(\"Kim\").name==\"Kim\"",
+      "out": "Ana Leo",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class User. Its indented block holds the attributes or methods.",
+        "Define __init__(self, name). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Store name in self.name. ",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Store User(\"Ana\") in a. ",
+        "Store User(\"Leo\") in b. ",
+        "Display a.name, b.name. Multiple arguments print with a space between them. Each call ends the line."
+      ],
+      "variation": {
+        "title": "Two objects",
+        "prompt": "Build — Define User with a constructor that stores each supplied name on that instance as name.\nTest — Create two User objects for Mia and Leo.\nPrint — both names on one line, separated by one space.",
+        "answer": "class User:\n    def __init__(self, name):\n        self.name = name\n\na = User(\"Mia\")\nb = User(\"Leo\")\nprint(a.name, b.name)",
+        "why": "Changing one instance need not change the other. The example prints Mia Leo.",
+        "rule": "ClassDef",
+        "test": "User(\"Kim\").name==\"Kim\"",
+        "out": "Mia Leo",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class User. Its indented block holds the attributes or methods.",
+          "Define __init__(self, name). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Store name in self.name. ",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Store User(\"Mia\") in a. ",
+          "Store User(\"Leo\") in b. ",
+          "Display a.name, b.name. Multiple arguments print with a space between them. Each call ends the line."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define User with a constructor that stores each supplied name on that instance as name."
+          ],
+          [
+            "Test",
+            "Create two User objects for Mia and Leo."
+          ],
+          [
+            "Print",
+            "both names on one line, separated by one space."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define User with a constructor that stores each supplied name on that instance as name."
+        ],
+        [
+          "Test",
+          "Create two User objects for Ana and Leo."
+        ],
+        [
+          "Print",
+          "both names on one line, separated by one space."
+        ]
+      ],
+      "id": "python-12-06"
+    },
+    {
+      "title": "Compute area",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define Square(side) and give it an area method that returns the area as a number.\nTest — Create a Square with side length 4.\nPrint — the number returned by area, calculated by multiplying the side length by itself.",
+      "answer": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side ** 2\n\nprint(Square(4).area())",
+      "why": "Methods can calculate from stored attributes. The example prints 16.",
+      "rule": "ClassDef",
+      "test": "Square(3).area()==9",
+      "out": "16",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Square. Its indented block holds the attributes or methods.",
+        "Define __init__(self, side). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Store side in self.side. ",
+        "Define area(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Evaluate self.side ** 2 and give the result to the caller. Methods can calculate from stored attributes.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Square(4).area(). Each call writes one line to the output."
+      ],
+      "starter": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * 2\n\nprint(Square(4).area())",
+      "variation": {
+        "title": "Compute area",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Define Square(side) and give it an area method that returns the area as a number.\nTest — Create a Square with side length 6.\nPrint — the number returned by area, calculated by multiplying the side length by itself.",
+        "answer": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side ** 2\n\nprint(Square(6).area())",
+        "why": "Methods can calculate from stored attributes. The example prints 36.",
+        "rule": "ClassDef",
+        "test": "Square(3).area()==9",
+        "out": "36",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Square. Its indented block holds the attributes or methods.",
+          "Define __init__(self, side). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Store side in self.side. ",
+          "Define area(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Evaluate self.side ** 2 and give the result to the caller. Methods can calculate from stored attributes.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Square(6).area(). Each call writes one line to the output."
+        ],
+        "starter": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side * 2\n\nprint(Square(6).area())",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Build",
+            "Define Square(side) and give it an area method that returns the area as a number."
+          ],
+          [
+            "Test",
+            "Create a Square with side length 6."
+          ],
+          [
+            "Print",
+            "the number returned by area, calculated by multiplying the side length by itself."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Build",
+          "Define Square(side) and give it an area method that returns the area as a number."
+        ],
+        [
+          "Test",
+          "Create a Square with side length 4."
+        ],
+        [
+          "Print",
+          "the number returned by area, calculated by multiplying the side length by itself."
+        ]
+      ],
+      "id": "python-12-07"
+    },
+    {
+      "title": "Inherit a field",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Create Admin inheriting the active value True from User.\nPrint — the active flag read through an Admin instance.",
+      "answer": "class User:\n    active = True\n\nclass Admin(User):\n    pass\n\nprint(Admin().active)",
+      "why": "pass leaves the class body empty. Admin inherits from User. The example prints True.",
+      "rule": "ClassDef",
+      "test": "issubclass(Admin,User)",
+      "out": "True",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class User. Its indented block holds the attributes or methods.",
+        "Store True in active. ",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Define the class Admin(User). The name in parentheses supplies inherited behavior.",
+        "Leave the block empty and retain inherited behavior.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Admin().active. Each call writes one line to the output."
+      ],
+      "starter": "class User:\n    active = True\n\nclass Admin:\n    pass\n\nprint(Admin().active)",
+      "variation": {
+        "title": "Inherit a field",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nBuild — Create Admin inheriting the active value False from User.\nPrint — the active flag read through an Admin instance.",
+        "answer": "class User:\n    active = False\n\nclass Admin(User):\n    pass\n\nprint(Admin().active)",
+        "why": "pass leaves the class body empty. Admin inherits from User. The example prints False.",
+        "rule": "ClassDef",
+        "test": "issubclass(Admin,User)",
+        "out": "False",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class User. Its indented block holds the attributes or methods.",
+          "Store False in active. ",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Define the class Admin(User). The name in parentheses supplies inherited behavior.",
+          "Leave the block empty and retain inherited behavior.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Admin().active. Each call writes one line to the output."
+        ],
+        "starter": "class User:\n    active = False\n\nclass Admin:\n    pass\n\nprint(Admin().active)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Build",
+            "Create Admin inheriting the active value False from User."
+          ],
+          [
+            "Print",
+            "the active flag read through an Admin instance."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Build",
+          "Create Admin inheriting the active value True from User."
+        ],
+        [
+          "Print",
+          "the active flag read through an Admin instance."
+        ]
+      ],
+      "id": "python-12-08"
+    },
+    {
+      "title": "Override a method",
+      "prompt": "Build — Define Animal.speak returning \"sound\". Override it in Dog to return \"woof\" and print the result.\nPrint — the text returned by the Dog version of speak.",
+      "answer": "class Animal:\n    def speak(self):\n        return \"sound\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"woof\"\n\nprint(Dog().speak())",
+      "why": "The subclass supplies its own behavior. The example prints woof.",
+      "rule": "ClassDef",
+      "test": "issubclass(Dog,Animal) and Animal().speak()==\"sound\"",
+      "out": "woof",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Animal. Its indented block holds the attributes or methods.",
+        "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Evaluate \"sound\" and give the result to the caller. The subclass supplies its own behavior.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Define the class Dog(Animal). The name in parentheses supplies inherited behavior.",
+        "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Evaluate \"woof\" and give the result to the caller. The subclass supplies its own behavior.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Dog().speak(). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Override a method",
+        "prompt": "Build — Define Animal.speak returning \"sound\". Override it in Dog to return \"bark\" and print the result.\nPrint — the text returned by the Dog version of speak.",
+        "answer": "class Animal:\n    def speak(self):\n        return \"sound\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"bark\"\n\nprint(Dog().speak())",
+        "why": "The subclass supplies its own behavior. The example prints bark.",
+        "rule": "ClassDef",
+        "test": "issubclass(Dog,Animal) and Animal().speak()==\"sound\"",
+        "out": "bark",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Animal. Its indented block holds the attributes or methods.",
+          "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Evaluate \"sound\" and give the result to the caller. The subclass supplies its own behavior.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Define the class Dog(Animal). The name in parentheses supplies inherited behavior.",
+          "Define speak(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Evaluate \"bark\" and give the result to the caller. The subclass supplies its own behavior.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Dog().speak(). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define Animal.speak returning \"sound\". Override it in Dog to return \"bark\" and print the result."
+          ],
+          [
+            "Print",
+            "the text returned by the Dog version of speak."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define Animal.speak returning \"sound\". Override it in Dog to return \"woof\" and print the result."
+        ],
+        [
+          "Print",
+          "the text returned by the Dog version of speak."
+        ]
+      ],
+      "id": "python-12-09"
+    },
+    {
+      "title": "API record",
+      "prompt": "Build — Define Task(title) and as_dict returning a title dictionary.\nTest — Create one task with the title \"Read\".\nPrint — the dictionary returned by as_dict, with a single key named \"title\".",
+      "answer": "class Task:\n    def __init__(self, title):\n        self.title = title\n    def as_dict(self):\n        return {\"title\": self.title}\n\nprint(Task(\"Read\").as_dict())",
+      "why": "A plain dictionary is easy to turn into JSON. The example prints {'title': 'Read'}.",
+      "rule": "ClassDef",
+      "test": "Task(\"Git\").as_dict()=={\"title\":\"Git\"}",
+      "out": "{'title': 'Read'}",
+      "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+      "use": "Represent each task as an object with its own data and operations.",
+      "lines": [
+        "Define the class Task. Its indented block holds the attributes or methods.",
+        "Define __init__(self, title). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Store title in self.title. ",
+        "Define as_dict(self). Its indented body runs only when called. The first parameter refers to this instance.",
+        "Evaluate {\"title\": self.title} and give the result to the caller. A plain dictionary is easy to turn into JSON.",
+        "This blank line separates blocks for readability. Python skips it.",
+        "Display Task(\"Read\").as_dict(). Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "API record",
+        "prompt": "Build — Define Task(title) and as_dict returning a title dictionary.\nTest — Create one task with the title \"Study\".\nPrint — the dictionary returned by as_dict, with a single key named \"title\".",
+        "answer": "class Task:\n    def __init__(self, title):\n        self.title = title\n    def as_dict(self):\n        return {\"title\": self.title}\n\nprint(Task(\"Study\").as_dict())",
+        "why": "A plain dictionary is easy to turn into JSON. The example prints {'title': 'Study'}.",
+        "rule": "ClassDef",
+        "test": "Task(\"Git\").as_dict()=={\"title\":\"Git\"}",
+        "out": "{'title': 'Study'}",
+        "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
+        "use": "Represent each task as an object with its own data and operations.",
+        "lines": [
+          "Define the class Task. Its indented block holds the attributes or methods.",
+          "Define __init__(self, title). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Store title in self.title. ",
+          "Define as_dict(self). Its indented body runs only when called. The first parameter refers to this instance.",
+          "Evaluate {\"title\": self.title} and give the result to the caller. A plain dictionary is easy to turn into JSON.",
+          "This blank line separates blocks for readability. Python skips it.",
+          "Display Task(\"Study\").as_dict(). Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Build",
+            "Define Task(title) and as_dict returning a title dictionary."
+          ],
+          [
+            "Test",
+            "Create one task with the title \"Study\"."
+          ],
+          [
+            "Print",
+            "the dictionary returned by as_dict, with a single key named \"title\"."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Build",
+          "Define Task(title) and as_dict returning a title dictionary."
+        ],
+        [
+          "Test",
+          "Create one task with the title \"Read\"."
+        ],
+        [
+          "Print",
+          "the dictionary returned by as_dict, with a single key named \"title\"."
+        ]
+      ],
+      "id": "python-12-10"
+    }
+  ],
+  "id": "python-12",
+  "version": 1
+}

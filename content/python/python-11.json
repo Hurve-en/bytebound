@@ -1,0 +1,619 @@
+{
+  "name": "Modules & imports",
+  "items": [
+    {
+      "title": "Square root",
+      "prompt": "Task — Use math to get the square root of 81.\nImport — Use math\nPrint — the square root as a float.",
+      "answer": "import math\nprint(math.sqrt(81))",
+      "why": "The dot selects a function from a module. The example prints 9.0.",
+      "rule": "Import",
+      "test": "",
+      "out": "9.0",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load math and access its features through math.",
+        "Display math.sqrt(81). The dot selects a function from a module."
+      ],
+      "variation": {
+        "title": "Square root",
+        "prompt": "Task — Use math to get the square root of 49.\nImport — Use math\nPrint — the square root as a float.",
+        "answer": "import math\nprint(math.sqrt(49))",
+        "why": "The dot selects a function from a module. The example prints 7.0.",
+        "rule": "Import",
+        "test": "",
+        "out": "7.0",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load math and access its features through math.",
+          "Display math.sqrt(49). The dot selects a function from a module."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use math to get the square root of 49."
+          ],
+          [
+            "Import",
+            "Use math"
+          ],
+          [
+            "Print",
+            "the square root as a float."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use math to get the square root of 81."
+        ],
+        [
+          "Import",
+          "Use math"
+        ],
+        [
+          "Print",
+          "the square root as a float."
+        ]
+      ],
+      "id": "python-11-01"
+    },
+    {
+      "title": "Round up",
+      "prompt": "Task — Import ceil from math. Round 3.1 upward.\nImport — Import ceil directly from math\nPrint — the smallest integer greater than or equal to the input.",
+      "answer": "from math import ceil\nprint(ceil(3.1))",
+      "why": "A direct import lets you use the function by name. The example prints 4.",
+      "rule": "ImportFrom",
+      "test": "",
+      "out": "4",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Bring ceil into scope directly from math.",
+        "Display ceil(3.1). A direct import lets you use the function by name."
+      ],
+      "variation": {
+        "title": "Round up",
+        "prompt": "Task — Import ceil from math. Round 6.7 upward.\nImport — Import ceil directly from math\nPrint — the smallest integer greater than or equal to the input.",
+        "answer": "from math import ceil\nprint(ceil(6.7))",
+        "why": "A direct import lets you use the function by name. The example prints 7.",
+        "rule": "ImportFrom",
+        "test": "",
+        "out": "7",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Bring ceil into scope directly from math.",
+          "Display ceil(6.7). A direct import lets you use the function by name."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Import ceil from math. Round 6.7 upward."
+          ],
+          [
+            "Import",
+            "Import ceil directly from math"
+          ],
+          [
+            "Print",
+            "the smallest integer greater than or equal to the input."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Import ceil from math. Round 3.1 upward."
+        ],
+        [
+          "Import",
+          "Import ceil directly from math"
+        ],
+        [
+          "Print",
+          "the smallest integer greater than or equal to the input."
+        ]
+      ],
+      "id": "python-11-02"
+    },
+    {
+      "title": "Factorial",
+      "prompt": "Task — Use math.factorial to calculate 5 factorial.\nImport — Use math\nPrint — the product of all integers from 1 through the given number.",
+      "answer": "import math\nprint(math.factorial(5))",
+      "why": "Factorial multiplies the integers from 1 to 5. The example prints 120.",
+      "rule": "Import",
+      "test": "",
+      "out": "120",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load math and access its features through math.",
+        "Display math.factorial(5). Factorial multiplies the integers from 1 to 5."
+      ],
+      "variation": {
+        "title": "Factorial",
+        "prompt": "Task — Use math.factorial to calculate 6 factorial.\nImport — Use math\nPrint — the product of all integers from 1 through the given number.",
+        "answer": "import math\nprint(math.factorial(6))",
+        "why": "Factorial multiplies the integers from 1 to 6. The example prints 720.",
+        "rule": "Import",
+        "test": "",
+        "out": "720",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load math and access its features through math.",
+          "Display math.factorial(6). Factorial multiplies the integers from 1 to 6."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use math.factorial to calculate 6 factorial."
+          ],
+          [
+            "Import",
+            "Use math"
+          ],
+          [
+            "Print",
+            "the product of all integers from 1 through the given number."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use math.factorial to calculate 5 factorial."
+        ],
+        [
+          "Import",
+          "Use math"
+        ],
+        [
+          "Print",
+          "the product of all integers from 1 through the given number."
+        ]
+      ],
+      "id": "python-11-03"
+    },
+    {
+      "title": "Short alias",
+      "prompt": "Task — Import math as m and round pi to 2 decimals.\nImport — Use math as m\nPrint — pi with the requested rounding.",
+      "answer": "import math as m\nprint(round(m.pi, 2))",
+      "why": "An alias gives the module a shorter local name. The example prints 3.14.",
+      "rule": "Import",
+      "test": "",
+      "out": "3.14",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load math and access its features through m.",
+        "Display round(m.pi, 2). An alias gives the module a shorter local name."
+      ],
+      "variation": {
+        "title": "Short alias",
+        "prompt": "Task — Import math as m and round pi to 3 decimals.\nImport — Use math as m\nPrint — pi with the requested rounding.",
+        "answer": "import math as m\nprint(round(m.pi, 3))",
+        "why": "The second argument sets the number of digits after the decimal point. The example prints 3.142.",
+        "rule": "Import",
+        "test": "",
+        "out": "3.142",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load math and access its features through m.",
+          "Round pi to three decimal places, then display the result."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Import math as m and round pi to 3 decimals."
+          ],
+          [
+            "Import",
+            "Use math as m"
+          ],
+          [
+            "Print",
+            "pi with the requested rounding."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Import math as m and round pi to 2 decimals."
+        ],
+        [
+          "Import",
+          "Use math as m"
+        ],
+        [
+          "Print",
+          "pi with the requested rounding."
+        ]
+      ],
+      "id": "python-11-04"
+    },
+    {
+      "title": "Median",
+      "prompt": "Task — Use statistics to find the median of [9, 3, 5].\nImport — Use statistics\nPrint — the middle number after sorting.",
+      "answer": "import statistics\nprint(statistics.median([9, 3, 5]))",
+      "why": "The median is the middle value after sorting. The example prints 5.",
+      "rule": "Import",
+      "test": "",
+      "out": "5",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load statistics and access its features through statistics.",
+        "Display statistics.median([9, 3, 5]). The median is the middle value after sorting."
+      ],
+      "variation": {
+        "title": "Median",
+        "prompt": "Task — Use statistics to find the median of [9, 3, 7].\nImport — Use statistics\nPrint — the middle number after sorting.",
+        "answer": "import statistics\nprint(statistics.median([9, 3, 7]))",
+        "why": "The median is the middle value after sorting. The example prints 7.",
+        "rule": "Import",
+        "test": "",
+        "out": "7",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load statistics and access its features through statistics.",
+          "Display statistics.median([9, 3, 7]). The median is the middle value after sorting."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use statistics to find the median of [9, 3, 7]."
+          ],
+          [
+            "Import",
+            "Use statistics"
+          ],
+          [
+            "Print",
+            "the middle number after sorting."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use statistics to find the median of [9, 3, 5]."
+        ],
+        [
+          "Import",
+          "Use statistics"
+        ],
+        [
+          "Print",
+          "the middle number after sorting."
+        ]
+      ],
+      "id": "python-11-05"
+    },
+    {
+      "title": "Read JSON",
+      "prompt": "Task — Decode the JSON text {\"id\": 7} and read id.\nImport — Use json\nPrint — only the numeric ID.",
+      "answer": "import json\ndata = json.loads('{\"id\": 7}')\nprint(data[\"id\"])",
+      "why": "loads converts JSON text to Python objects. The example prints 7.",
+      "rule": "Import",
+      "test": "",
+      "out": "7",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load json and access its features through json.",
+        "Store json.loads('{\"id\": 7}') in data. ",
+        "Display data[\"id\"]. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Read JSON",
+        "prompt": "Task — Decode the JSON text {\"id\": 22} and read id.\nImport — Use json\nPrint — only the numeric ID.",
+        "answer": "import json\ndata = json.loads('{\"id\": 22}')\nprint(data[\"id\"])",
+        "why": "loads converts JSON text to Python objects. The example prints 22.",
+        "rule": "Import",
+        "test": "",
+        "out": "22",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load json and access its features through json.",
+          "Store json.loads('{\"id\": 22}') in data. ",
+          "Display data[\"id\"]. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Decode the JSON text {\"id\": 22} and read id."
+          ],
+          [
+            "Import",
+            "Use json"
+          ],
+          [
+            "Print",
+            "only the numeric ID."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Decode the JSON text {\"id\": 7} and read id."
+        ],
+        [
+          "Import",
+          "Use json"
+        ],
+        [
+          "Print",
+          "only the numeric ID."
+        ]
+      ],
+      "id": "python-11-06"
+    },
+    {
+      "title": "Write JSON",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Encode a dictionary with done set to True as JSON.\nImport — Use json\nPrint — one JSON string with a lowercase Boolean.",
+      "answer": "import json\nprint(json.dumps({\"done\": True}))",
+      "why": "JSON writes Booleans in lowercase. The example prints {\"done\": true}.",
+      "rule": "Import",
+      "test": "",
+      "out": "{\"done\": true}",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Load json and access its features through json.",
+        "Display json.dumps({\"done\": True}). JSON writes Booleans in lowercase."
+      ],
+      "starter": "import json\nprint(json.loads({\"done\": True}))",
+      "variation": {
+        "title": "Write JSON",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Encode a dictionary with done set to False as JSON.\nImport — Use json\nPrint — one JSON string with a lowercase Boolean.",
+        "answer": "import json\nprint(json.dumps({\"done\": False}))",
+        "why": "JSON writes Booleans in lowercase. The example prints {\"done\": false}.",
+        "rule": "Import",
+        "test": "",
+        "out": "{\"done\": false}",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Load json and access its features through json.",
+          "Display json.dumps({\"done\": False}). JSON writes Booleans in lowercase."
+        ],
+        "starter": "import json\nprint(json.loads({\"done\": False}))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Task",
+            "Encode a dictionary with done set to False as JSON."
+          ],
+          [
+            "Import",
+            "Use json"
+          ],
+          [
+            "Print",
+            "one JSON string with a lowercase Boolean."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Task",
+          "Encode a dictionary with done set to True as JSON."
+        ],
+        [
+          "Import",
+          "Use json"
+        ],
+        [
+          "Print",
+          "one JSON string with a lowercase Boolean."
+        ]
+      ],
+      "id": "python-11-07"
+    },
+    {
+      "title": "Date parts",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Import date and read the year of December 14, 2026.\nImport — Import date directly from datetime\nPrint — only the four-digit year.",
+      "answer": "from datetime import date\nprint(date(2026, 12, 14).year)",
+      "why": "The year attribute is an integer. The example prints 2026.",
+      "rule": "ImportFrom",
+      "test": "",
+      "out": "2026",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Bring date into scope directly from datetime.",
+        "Display date(2026, 12, 14).year. The year attribute is an integer."
+      ],
+      "starter": "from datetime import date\nprint(date(2026, 12, 14).month)",
+      "variation": {
+        "title": "Date parts",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTask — Import date and read the year of December 14, 2027.\nImport — Import date directly from datetime\nPrint — only the four-digit year.",
+        "answer": "from datetime import date\nprint(date(2027, 12, 14).year)",
+        "why": "The year attribute is an integer. The example prints 2027.",
+        "rule": "ImportFrom",
+        "test": "",
+        "out": "2027",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Bring date into scope directly from datetime.",
+          "Display date(2027, 12, 14).year. The year attribute is an integer."
+        ],
+        "starter": "from datetime import date\nprint(date(2027, 12, 14).month)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Task",
+            "Import date and read the year of December 14, 2027."
+          ],
+          [
+            "Import",
+            "Import date directly from datetime"
+          ],
+          [
+            "Print",
+            "only the four-digit year."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Task",
+          "Import date and read the year of December 14, 2026."
+        ],
+        [
+          "Import",
+          "Import date directly from datetime"
+        ],
+        [
+          "Print",
+          "only the four-digit year."
+        ]
+      ],
+      "id": "python-11-08"
+    },
+    {
+      "title": "Count letters",
+      "prompt": "Task — Use Counter from collections to count lowercase \"a\" in \"banana\".\nImport — Import Counter directly from collections\nPrint — the number of lowercase a characters.",
+      "answer": "from collections import Counter\nprint(Counter(\"banana\")[\"a\"])",
+      "why": "Counter builds a count for each distinct item. The example prints 3.",
+      "rule": "ImportFrom",
+      "test": "",
+      "out": "3",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Bring Counter into scope directly from collections.",
+        "Display Counter(\"banana\")[\"a\"]. Counter builds a count for each distinct item."
+      ],
+      "variation": {
+        "title": "Count letters",
+        "prompt": "Task — Use Counter from collections to count lowercase \"a\" in \"papaya\".\nImport — Import Counter directly from collections\nPrint — the number of lowercase a characters.",
+        "answer": "from collections import Counter\nprint(Counter(\"papaya\")[\"a\"])",
+        "why": "Counter groups equal letters and records the number of occurrences. The example prints 3.",
+        "rule": "ImportFrom",
+        "test": "",
+        "out": "3",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Bring Counter into scope directly from collections.",
+          "Display Counter(\"papaya\")[\"a\"]. Counter builds a count for each distinct item."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use Counter from collections to count lowercase \"a\" in \"papaya\"."
+          ],
+          [
+            "Import",
+            "Import Counter directly from collections"
+          ],
+          [
+            "Print",
+            "the number of lowercase a characters."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use Counter from collections to count lowercase \"a\" in \"banana\"."
+        ],
+        [
+          "Import",
+          "Import Counter directly from collections"
+        ],
+        [
+          "Print",
+          "the number of lowercase a characters."
+        ]
+      ],
+      "id": "python-11-09"
+    },
+    {
+      "title": "Encode a query",
+      "prompt": "Task — Use urlencode to encode q with the value cats & dogs.\nImport — Import urlencode directly from urllib.parse\nPrint — one URL-encoded query string, without a leading question mark.",
+      "answer": "from urllib.parse import urlencode\nprint(urlencode({\"q\": \"cats & dogs\"}))",
+      "why": "Spaces become plus signs and the literal ampersand becomes %26. The example prints q=cats+%26+dogs.",
+      "rule": "ImportFrom",
+      "test": "",
+      "out": "q=cats+%26+dogs",
+      "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+      "use": "Use the standard library to process application data without adding a dependency.",
+      "lines": [
+        "Bring urlencode into scope directly from urllib.parse.",
+        "Display urlencode({\"q\": \"cats & dogs\"}). Spaces become plus signs and the literal ampersand becomes %26."
+      ],
+      "variation": {
+        "title": "Encode a query",
+        "prompt": "Task — Use urlencode to encode q with the value birds & dogs.\nImport — Import urlencode directly from urllib.parse\nPrint — one URL-encoded query string, without a leading question mark.",
+        "answer": "from urllib.parse import urlencode\nprint(urlencode({\"q\": \"birds & dogs\"}))",
+        "why": "Spaces become plus signs and the literal ampersand becomes %26. The example prints q=birds+%26+dogs.",
+        "rule": "ImportFrom",
+        "test": "",
+        "out": "q=birds+%26+dogs",
+        "mistake": "An import binds a name. Call it through the module unless you imported the function directly.",
+        "use": "Use the standard library to process application data without adding a dependency.",
+        "lines": [
+          "Bring urlencode into scope directly from urllib.parse.",
+          "Display urlencode({\"q\": \"birds & dogs\"}). Spaces become plus signs and the literal ampersand becomes %26."
+        ],
+        "brief": [
+          [
+            "Task",
+            "Use urlencode to encode q with the value birds & dogs."
+          ],
+          [
+            "Import",
+            "Import urlencode directly from urllib.parse"
+          ],
+          [
+            "Print",
+            "one URL-encoded query string, without a leading question mark."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Task",
+          "Use urlencode to encode q with the value cats & dogs."
+        ],
+        [
+          "Import",
+          "Import urlencode directly from urllib.parse"
+        ],
+        [
+          "Print",
+          "one URL-encoded query string, without a leading question mark."
+        ]
+      ],
+      "id": "python-11-10"
+    }
+  ],
+  "id": "python-11",
+  "version": 1
+}

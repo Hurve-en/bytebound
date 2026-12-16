@@ -1,0 +1,971 @@
+{
+  "name": "Pagination & filtering",
+  "items": [
+    {
+      "title": "Get the next link or None if absent",
+      "prompt": "Function — Define link(page). Use the arguments so it also works with other inputs.\nReturn — The value under \"next\", or None if that key is absent.\nTest — Call link({'next':'/p2'}) and print the returned value once, outside the function.",
+      "answer": "def link(page):\n    return page.get('next')\n\nprint(link({'next':'/p2'}))",
+      "lines": [
+        "Define link. Each call supplies values for page, in that order.",
+        "get returns None when the service omits the link.",
+        "Separate the function definition from the example call.",
+        "Run link({'next':'/p2'}) and display the returned value. The result here is /p2."
+      ],
+      "why": "get returns None when the service omits the link. The example returns /p2.",
+      "out": "/p2",
+      "cases": [
+        [
+          "link({'next':'/p2'})",
+          "/p2"
+        ],
+        [
+          "link({})",
+          null
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing link({'next':'/p2'}) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Get the next link or None if absent",
+        "prompt": "Function — Define link(page). Use the arguments so it also works with other inputs.\nReturn — The value under \"next\", or None if that key is absent.\nTest — Call link({}) and print the returned value once, outside the function.",
+        "answer": "def link(page):\n    return page.get('next')\n\nprint(link({}))",
+        "lines": [
+          "Define link. Each call supplies values for page, in that order.",
+          "get returns None when the service omits the link.",
+          "Separate the function definition from the example call.",
+          "Run link({}) and display the returned value. The result here is None."
+        ],
+        "why": "get returns None when the service omits the link. The example returns None.",
+        "out": "None",
+        "cases": [
+          [
+            "link({})",
+            null
+          ],
+          [
+            "link({'next':'/p2'})",
+            "/p2"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing link({}) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define link(page). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value under \"next\", or None if that key is absent."
+          ],
+          [
+            "Test",
+            "Call link({}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define link(page). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value under \"next\", or None if that key is absent."
+        ],
+        [
+          "Test",
+          "Call link({'next':'/p2'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-01"
+    },
+    {
+      "title": "Check if another page exists",
+      "prompt": "Function — Define more(page). Use the arguments so it also works with other inputs.\nReturn — True when \"next\" contains a nonempty link. Return False for a missing, empty or null link.\nTest — Call more({'next':'/p2'}) and print the returned value once, outside the function.",
+      "answer": "def more(page):\n    return bool(page.get('next'))\n\nprint(more({'next':'/p2'}))",
+      "lines": [
+        "Define more. Each call supplies values for page, in that order.",
+        "A nonempty next link allows another fetch.",
+        "Separate the function definition from the example call.",
+        "Run more({'next':'/p2'}) and display the returned value. The result here is True."
+      ],
+      "why": "A nonempty next link allows another fetch. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "more({'next':'/p2'})",
+          true
+        ],
+        [
+          "more({'next':None})",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing more({'next':'/p2'}) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Check if another page exists",
+        "prompt": "Function — Define more(page). Use the arguments so it also works with other inputs.\nReturn — True when \"next\" contains a nonempty link. Return False for a missing, empty or null link.\nTest — Call more({'next':None}) and print the returned value once, outside the function.",
+        "answer": "def more(page):\n    return bool(page.get('next'))\n\nprint(more({'next':None}))",
+        "lines": [
+          "Define more. Each call supplies values for page, in that order.",
+          "A nonempty next link allows another fetch.",
+          "Separate the function definition from the example call.",
+          "Run more({'next':None}) and display the returned value. The result here is False."
+        ],
+        "why": "A nonempty next link allows another fetch. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "more({'next':None})",
+            false
+          ],
+          [
+            "more({'next':'/p2'})",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing more({'next':None}) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define more(page). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True when \"next\" contains a nonempty link. Return False for a missing, empty or null link."
+          ],
+          [
+            "Test",
+            "Call more({'next':None}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define more(page). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True when \"next\" contains a nonempty link. Return False for a missing, empty or null link."
+        ],
+        [
+          "Test",
+          "Call more({'next':'/p2'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-02"
+    },
+    {
+      "title": "Join two pages of rows",
+      "prompt": "Function — Define combine(a, b). Use the arguments so it also works with other inputs.\nReturn — One list containing all entries of a followed by all entries of b. Do not nest the lists.\nTest — Call combine([1,2], [3]) and print the returned value once, outside the function.",
+      "answer": "def combine(a, b):\n    return a+b\n\nprint(combine([1,2], [3]))",
+      "lines": [
+        "Define combine. Each call supplies values for a, b, in that order.",
+        "List addition creates a combined sequence in page order.",
+        "Separate the function definition from the example call.",
+        "Run combine([1,2], [3]) and display the returned value. The result here is [1, 2, 3]."
+      ],
+      "why": "List addition creates a combined sequence in page order. The example returns [1, 2, 3].",
+      "out": "[1, 2, 3]",
+      "cases": [
+        [
+          "combine([1,2], [3])",
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        [
+          "combine([], [4])",
+          [
+            4
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing combine([1,2], [3]) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Join two pages of rows",
+        "prompt": "Function — Define combine(a, b). Use the arguments so it also works with other inputs.\nReturn — One list containing all entries of a followed by all entries of b. Do not nest the lists.\nTest — Call combine([], [4]) and print the returned value once, outside the function.",
+        "answer": "def combine(a, b):\n    return a+b\n\nprint(combine([], [4]))",
+        "lines": [
+          "Define combine. Each call supplies values for a, b, in that order.",
+          "List addition creates a combined sequence in page order.",
+          "Separate the function definition from the example call.",
+          "Run combine([], [4]) and display the returned value. The result here is [4]."
+        ],
+        "why": "List addition creates a combined sequence in page order. The example returns [4].",
+        "out": "[4]",
+        "cases": [
+          [
+            "combine([], [4])",
+            [
+              4
+            ]
+          ],
+          [
+            "combine([1,2], [3])",
+            [
+              1,
+              2,
+              3
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing combine([], [4]) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define combine(a, b). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "One list containing all entries of a followed by all entries of b. Do not nest the lists."
+          ],
+          [
+            "Test",
+            "Call combine([], [4]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define combine(a, b). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "One list containing all entries of a followed by all entries of b. Do not nest the lists."
+        ],
+        [
+          "Test",
+          "Call combine([1,2], [3]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-03"
+    },
+    {
+      "title": "Calculate a zero-based offset for a one-based page",
+      "prompt": "Function — Define offset(page, size). Use the arguments so it also works with other inputs.\nReturn — The number of rows to skip before the requested page. Page numbering starts at 1 and each full page has size rows.\nTest — Call offset(3, 10) and print the returned value once, outside the function.",
+      "answer": "def offset(page, size):\n    return (page-1)*size\n\nprint(offset(3, 10))",
+      "lines": [
+        "Define offset. Each call supplies values for page, size, in that order.",
+        "Count only full pages preceding the requested page.",
+        "Separate the function definition from the example call.",
+        "Run offset(3, 10) and display the returned value. The result here is 20."
+      ],
+      "why": "Count only full pages preceding the requested page. The example returns 20.",
+      "out": "20",
+      "cases": [
+        [
+          "offset(3, 10)",
+          20
+        ],
+        [
+          "offset(1, 5)",
+          0
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing offset(3, 10) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Calculate a zero-based offset for a one-based page",
+        "prompt": "Function — Define offset(page, size). Use the arguments so it also works with other inputs.\nReturn — The number of rows to skip before the requested page. Page numbering starts at 1 and each full page has size rows.\nTest — Call offset(1, 5) and print the returned value once, outside the function.",
+        "answer": "def offset(page, size):\n    return (page-1)*size\n\nprint(offset(1, 5))",
+        "lines": [
+          "Define offset. Each call supplies values for page, size, in that order.",
+          "Count only full pages preceding the requested page.",
+          "Separate the function definition from the example call.",
+          "Run offset(1, 5) and display the returned value. The result here is 0."
+        ],
+        "why": "Count only full pages preceding the requested page. The example returns 0.",
+        "out": "0",
+        "cases": [
+          [
+            "offset(1, 5)",
+            0
+          ],
+          [
+            "offset(3, 10)",
+            20
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing offset(1, 5) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define offset(page, size). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The number of rows to skip before the requested page. Page numbering starts at 1 and each full page has size rows."
+          ],
+          [
+            "Test",
+            "Call offset(1, 5) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define offset(page, size). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The number of rows to skip before the requested page. Page numbering starts at 1 and each full page has size rows."
+        ],
+        [
+          "Test",
+          "Call offset(3, 10) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-04"
+    },
+    {
+      "title": "Return up to size items starting at offset",
+      "prompt": "Function — Define slice_page(rows, offset, size). Use the arguments so it also works with other inputs.\nReturn — At most size entries beginning at the zero-based position offset. Stop at the end if fewer rows remain.\nTest — Call slice_page([1,2,3], 1, 2) and print the returned value once, outside the function.",
+      "answer": "def slice_page(rows, offset, size):\n    return rows[offset:offset+size]\n\nprint(slice_page([1,2,3], 1, 2))",
+      "lines": [
+        "Define slice_page. Each call supplies values for rows, offset, size, in that order.",
+        "Slices exclude the stop index and safely stop at the end.",
+        "Separate the function definition from the example call.",
+        "Run slice_page([1,2,3], 1, 2) and display the returned value. The result here is [2, 3]."
+      ],
+      "why": "Slices exclude the stop index and safely stop at the end. The example returns [2, 3].",
+      "out": "[2, 3]",
+      "cases": [
+        [
+          "slice_page([1,2,3], 1, 2)",
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          "slice_page([4], 0, 3)",
+          [
+            4
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing slice_page([1,2,3], 1, 2) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Return up to size items starting at offset",
+        "prompt": "Function — Define slice_page(rows, offset, size). Use the arguments so it also works with other inputs.\nReturn — At most size entries beginning at the zero-based position offset. Stop at the end if fewer rows remain.\nTest — Call slice_page([4], 0, 3) and print the returned value once, outside the function.",
+        "answer": "def slice_page(rows, offset, size):\n    return rows[offset:offset+size]\n\nprint(slice_page([4], 0, 3))",
+        "lines": [
+          "Define slice_page. Each call supplies values for rows, offset, size, in that order.",
+          "Slices exclude the stop index and safely stop at the end.",
+          "Separate the function definition from the example call.",
+          "Run slice_page([4], 0, 3) and display the returned value. The result here is [4]."
+        ],
+        "why": "Slices exclude the stop index and safely stop at the end. The example returns [4].",
+        "out": "[4]",
+        "cases": [
+          [
+            "slice_page([4], 0, 3)",
+            [
+              4
+            ]
+          ],
+          [
+            "slice_page([1,2,3], 1, 2)",
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing slice_page([4], 0, 3) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define slice_page(rows, offset, size). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "At most size entries beginning at the zero-based position offset. Stop at the end if fewer rows remain."
+          ],
+          [
+            "Test",
+            "Call slice_page([4], 0, 3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define slice_page(rows, offset, size). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "At most size entries beginning at the zero-based position offset. Stop at the end if fewer rows remain."
+        ],
+        [
+          "Test",
+          "Call slice_page([1,2,3], 1, 2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-05"
+    },
+    {
+      "title": "Round total divided by size up to whole pages",
+      "prompt": "Function — Define pages(total, size). Use the arguments so it also works with other inputs.\nReturn — The smallest whole number of pages that can hold total records, with at most size records per page. Count partial pages.\nTest — Call pages(21, 10) and print the returned value once, outside the function.",
+      "answer": "import math\ndef pages(total, size):\n    return math.ceil(total/size)\n\nprint(pages(21, 10))",
+      "lines": [
+        "Load math for rounding up fractional page counts.",
+        "Define pages. Each call supplies values for total, size, in that order.",
+        "Even a single item left over needs a page.",
+        "Separate the function definition from the example call.",
+        "Run pages(21, 10) and display the returned value. The result here is 3."
+      ],
+      "why": "Even a single item left over needs a page. The example returns 3.",
+      "out": "3",
+      "cases": [
+        [
+          "pages(21, 10)",
+          3
+        ],
+        [
+          "pages(20, 10)",
+          2
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing pages(21, 10) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Round total divided by size up to whole pages",
+        "prompt": "Function — Define pages(total, size). Use the arguments so it also works with other inputs.\nReturn — The smallest whole number of pages that can hold total records, with at most size records per page. Count partial pages.\nTest — Call pages(20, 10) and print the returned value once, outside the function.",
+        "answer": "import math\ndef pages(total, size):\n    return math.ceil(total/size)\n\nprint(pages(20, 10))",
+        "lines": [
+          "Load math for rounding up fractional page counts.",
+          "Define pages. Each call supplies values for total, size, in that order.",
+          "Even a single item left over needs a page.",
+          "Separate the function definition from the example call.",
+          "Run pages(20, 10) and display the returned value. The result here is 2."
+        ],
+        "why": "Even a single item left over needs a page. The example returns 2.",
+        "out": "2",
+        "cases": [
+          [
+            "pages(20, 10)",
+            2
+          ],
+          [
+            "pages(21, 10)",
+            3
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing pages(20, 10) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define pages(total, size). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The smallest whole number of pages that can hold total records, with at most size records per page. Count partial pages."
+          ],
+          [
+            "Test",
+            "Call pages(20, 10) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define pages(total, size). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The smallest whole number of pages that can hold total records, with at most size records per page. Count partial pages."
+        ],
+        [
+          "Test",
+          "Call pages(21, 10) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-06"
+    },
+    {
+      "title": "Keep only tasks whose done flag is False",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define open_tasks(rows). Use the arguments so it also works with other inputs.\nReturn — Only task dictionaries whose done field is False. Preserve their original order.\nTest — Call open_tasks([{'done':True},{'done':False}]) and print the returned value once, outside the function.",
+      "answer": "def open_tasks(rows):\n    return [t for t in rows if not t['done']]\n\nprint(open_tasks([{'done':True},{'done':False}]))",
+      "lines": [
+        "Define open_tasks. Each call supplies values for rows, in that order.",
+        "The filter excludes completed tasks and keeps the original dictionaries.",
+        "Separate the function definition from the example call.",
+        "Run open_tasks([{'done':True},{'done':False}]) and display the returned value. The result here is [{'done': False}]."
+      ],
+      "why": "The filter excludes completed tasks and keeps the original dictionaries. The example returns [{'done': False}].",
+      "out": "[{'done': False}]",
+      "cases": [
+        [
+          "open_tasks([{'done':True},{'done':False}])",
+          [
+            {
+              "done": false
+            }
+          ]
+        ],
+        [
+          "open_tasks([])",
+          []
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def open_tasks(rows):\n    return [t for t in rows if t['done']]\n\nprint(open_tasks([{'done':True},{'done':False}]))",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Check the value returned by open_tasks before printing it.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Keep only tasks whose done flag is False",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define open_tasks(rows). Use the arguments so it also works with other inputs.\nReturn — Only task dictionaries whose done field is False. Preserve their original order.\nTest — Call open_tasks([]) and print the returned value once, outside the function.",
+        "answer": "def open_tasks(rows):\n    return [t for t in rows if not t['done']]\n\nprint(open_tasks([]))",
+        "lines": [
+          "Define open_tasks. Each call supplies values for rows, in that order.",
+          "The filter excludes completed tasks and keeps the original dictionaries.",
+          "Separate the function definition from the example call.",
+          "Run open_tasks([]) and display the returned value. The result here is []."
+        ],
+        "why": "The filter excludes completed tasks and keeps the original dictionaries. The example returns [].",
+        "out": "[]",
+        "cases": [
+          [
+            "open_tasks([])",
+            []
+          ],
+          [
+            "open_tasks([{'done':True},{'done':False}])",
+            [
+              {
+                "done": false
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def open_tasks(rows):\n    return [t for t in rows if t['done']]\n\nprint(open_tasks([]))",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Check the value returned by open_tasks before printing it.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define open_tasks(rows). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "Only task dictionaries whose done field is False. Preserve their original order."
+          ],
+          [
+            "Test",
+            "Call open_tasks([]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define open_tasks(rows). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "Only task dictionaries whose done field is False. Preserve their original order."
+        ],
+        [
+          "Test",
+          "Call open_tasks([{'done':True},{'done':False}]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-07"
+    },
+    {
+      "title": "Flatten the data lists of all pages",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define flatten(pages). Use the arguments so it also works with other inputs.\nReturn — One flat list of all records found in each page’s data list, in page order.\nTest — Call flatten([{'data':[1]},{'data':[2]}]) and print the returned value once, outside the function.",
+      "answer": "def flatten(pages):\n    return [row for p in pages for row in p['data']]\n\nprint(flatten([{'data':[1]},{'data':[2]}]))",
+      "lines": [
+        "Define flatten. Each call supplies values for pages, in that order.",
+        "Visit pages first and then each row within that page.",
+        "Separate the function definition from the example call.",
+        "Run flatten([{'data':[1]},{'data':[2]}]) and display the returned value. The result here is [1, 2]."
+      ],
+      "why": "Visit pages first and then each row within that page. The example returns [1, 2].",
+      "out": "[1, 2]",
+      "cases": [
+        [
+          "flatten([{'data':[1]},{'data':[2]}])",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "flatten([{'data':[]}])",
+          []
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def flatten(pages):\n    return [p['data'] for p in pages]\n\nprint(flatten([{'data':[1]},{'data':[2]}]))",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Check the value returned by flatten before printing it.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Flatten the data lists of all pages",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define flatten(pages). Use the arguments so it also works with other inputs.\nReturn — One flat list of all records found in each page’s data list, in page order.\nTest — Call flatten([{'data':[]}]) and print the returned value once, outside the function.",
+        "answer": "def flatten(pages):\n    return [row for p in pages for row in p['data']]\n\nprint(flatten([{'data':[]}]))",
+        "lines": [
+          "Define flatten. Each call supplies values for pages, in that order.",
+          "Visit pages first and then each row within that page.",
+          "Separate the function definition from the example call.",
+          "Run flatten([{'data':[]}]) and display the returned value. The result here is []."
+        ],
+        "why": "Visit pages first and then each row within that page. The example returns [].",
+        "out": "[]",
+        "cases": [
+          [
+            "flatten([{'data':[]}])",
+            []
+          ],
+          [
+            "flatten([{'data':[1]},{'data':[2]}])",
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def flatten(pages):\n    return [p['data'] for p in pages]\n\nprint(flatten([{'data':[]}]))",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Check the value returned by flatten before printing it.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define flatten(pages). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "One flat list of all records found in each page’s data list, in page order."
+          ],
+          [
+            "Test",
+            "Call flatten([{'data':[]}]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define flatten(pages). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "One flat list of all records found in each page’s data list, in page order."
+        ],
+        [
+          "Test",
+          "Call flatten([{'data':[1]},{'data':[2]}]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-08"
+    },
+    {
+      "title": "Return unique IDs sorted from a list of IDs",
+      "prompt": "Function — Define unique(ids). Use the arguments so it also works with other inputs.\nReturn — A list of IDs in ascending order with duplicates removed.\nTest — Call unique([2,1,2]) and print the returned value once, outside the function.",
+      "answer": "def unique(ids):\n    return sorted(set(ids))\n\nprint(unique([2,1,2]))",
+      "lines": [
+        "Define unique. Each call supplies values for ids, in that order.",
+        "A set removes repeats and sorting produces a consistent list.",
+        "Separate the function definition from the example call.",
+        "Run unique([2,1,2]) and display the returned value. The result here is [1, 2]."
+      ],
+      "why": "A set removes repeats and sorting produces a consistent list. The example returns [1, 2].",
+      "out": "[1, 2]",
+      "cases": [
+        [
+          "unique([2,1,2])",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "unique([3,3])",
+          [
+            3
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing unique([2,1,2]) by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Return unique IDs sorted from a list of IDs",
+        "prompt": "Function — Define unique(ids). Use the arguments so it also works with other inputs.\nReturn — A list of IDs in ascending order with duplicates removed.\nTest — Call unique([3,3]) and print the returned value once, outside the function.",
+        "answer": "def unique(ids):\n    return sorted(set(ids))\n\nprint(unique([3,3]))",
+        "lines": [
+          "Define unique. Each call supplies values for ids, in that order.",
+          "A set removes repeats and sorting produces a consistent list.",
+          "Separate the function definition from the example call.",
+          "Run unique([3,3]) and display the returned value. The result here is [3]."
+        ],
+        "why": "A set removes repeats and sorting produces a consistent list. The example returns [3].",
+        "out": "[3]",
+        "cases": [
+          [
+            "unique([3,3])",
+            [
+              3
+            ]
+          ],
+          [
+            "unique([2,1,2])",
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing unique([3,3]) by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "brief": [
+          [
+            "Function",
+            "Define unique(ids). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A list of IDs in ascending order with duplicates removed."
+          ],
+          [
+            "Test",
+            "Call unique([3,3]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define unique(ids). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A list of IDs in ascending order with duplicates removed."
+        ],
+        [
+          "Test",
+          "Call unique([2,1,2]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-09"
+    },
+    {
+      "title": "Follow next links until None and return all IDs",
+      "prompt": "Function — Define collect(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — A list of all task IDs in server order. GET the starting path, collect the IDs from data, then follow next until it is None.\nTest — Call collect('/tasks') and print the returned value once, outside the function.",
+      "answer": "def collect(path):\n    ids=[]\n    while path:\n        page=send('GET',path)\n        ids.extend(t['id'] for t in page['data'])\n        path=page['next']\n    return ids\n\nprint(collect('/tasks'))",
+      "lines": [
+        "Define collect. Each call supplies values for path, in that order.",
+        "Start with an empty list shared by all pages.",
+        "Continue only while a next address exists.",
+        "Fetch one page at the current address.",
+        "Append the IDs in server order.",
+        "Replace the current path with the next link or None.",
+        "The loop ends on the final page and returns every ID collected.",
+        "Separate the function definition from the example call.",
+        "Run collect('/tasks') and display the returned value. The result here is [1, 2]."
+      ],
+      "why": "The loop ends on the final page and returns every ID collected. The example returns [1, 2].",
+      "out": "[1, 2]",
+      "cases": [
+        [
+          "collect('/tasks')",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "collect('/tasks?page=2')",
+          [
+            2
+          ]
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+      "starter": "",
+      "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing collect('/tasks') by hand.",
+      "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+      "variation": {
+        "title": "Follow next links until None and return all IDs",
+        "prompt": "Function — Define collect(path). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.\nReturn — A list of all task IDs in server order. GET the starting path, collect the IDs from data, then follow next until it is None.\nTest — Call collect('/tasks?page=2') and print the returned value once, outside the function.",
+        "answer": "def collect(path):\n    ids=[]\n    while path:\n        page=send('GET',path)\n        ids.extend(t['id'] for t in page['data'])\n        path=page['next']\n    return ids\n\nprint(collect('/tasks?page=2'))",
+        "lines": [
+          "Define collect. Each call supplies values for path, in that order.",
+          "Start with an empty list shared by all pages.",
+          "Continue only while a next address exists.",
+          "Fetch one page at the current address.",
+          "Append the IDs in server order.",
+          "Replace the current path with the next link or None.",
+          "The loop ends on the final page and returns every ID collected.",
+          "Separate the function definition from the example call.",
+          "Run collect('/tasks?page=2') and display the returned value. The result here is [2]."
+        ],
+        "why": "The loop ends on the final page and returns every ID collected. The example returns [2].",
+        "out": "[2]",
+        "cases": [
+          [
+            "collect('/tasks?page=2')",
+            [
+              2
+            ]
+          ],
+          [
+            "collect('/tasks')",
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='send' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}",
+        "starter": "",
+        "mistake": "Page numbers here start at one. Python indexes start at zero. Never follow a missing next link. Try tracing collect('/tasks?page=2') by hand.",
+        "use": "A long task list needs predictable navigation, including empty results and a last partial page.",
+        "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+        "brief": [
+          [
+            "Function",
+            "Define collect(path). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+          ],
+          [
+            "Return",
+            "A list of all task IDs in server order. GET the starting path, collect the IDs from data, then follow next until it is None."
+          ],
+          [
+            "Test",
+            "Call collect('/tasks?page=2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None.",
+      "brief": [
+        [
+          "Function",
+          "Define collect(path). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies send(method, path, body=None). It returns a dictionary with status, data and next. GET /tasks starts two pages. Each data list contains task records with id and title. The last next link is None."
+        ],
+        [
+          "Return",
+          "A list of all task IDs in server order. GET the starting path, collect the IDs from data, then follow next until it is None."
+        ],
+        [
+          "Test",
+          "Call collect('/tasks') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-08-10"
+    }
+  ],
+  "id": "api-08",
+  "version": 1
+}

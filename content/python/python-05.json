@@ -1,0 +1,623 @@
+{
+  "name": "Lists",
+  "items": [
+    {
+      "title": "Build a list",
+      "prompt": "Given — Two subjects, \"Git\" and \"Python\".\nTask — Build a list of these strings in the given order.\nPrint — the whole list on one line.",
+      "answer": "topics = [\"Git\", \"Python\"]\nprint(topics)",
+      "why": "Square brackets create an ordered collection. The example prints ['Git', 'Python'].",
+      "rule": "List",
+      "test": "",
+      "out": "['Git', 'Python']",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [\"Git\", \"Python\"] in topics. Square brackets create an ordered collection.",
+        "Display topics. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Build a list",
+        "prompt": "Given — Two subjects, \"CSS\" and \"Python\".\nTask — Build a list of these strings in the given order.\nPrint — the whole list on one line.",
+        "answer": "topics = [\"CSS\", \"Python\"]\nprint(topics)",
+        "why": "Square brackets create an ordered collection. The example prints ['CSS', 'Python'].",
+        "rule": "List",
+        "test": "",
+        "out": "['CSS', 'Python']",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [\"CSS\", \"Python\"] in topics. Square brackets create an ordered collection.",
+          "Display topics. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Two subjects, \"CSS\" and \"Python\"."
+          ],
+          [
+            "Task",
+            "Build a list of these strings in the given order."
+          ],
+          [
+            "Print",
+            "the whole list on one line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Two subjects, \"Git\" and \"Python\"."
+        ],
+        [
+          "Task",
+          "Build a list of these strings in the given order."
+        ],
+        [
+          "Print",
+          "the whole list on one line."
+        ]
+      ],
+      "id": "python-05-01"
+    },
+    {
+      "title": "Read an item",
+      "prompt": "Given — The list [4, 7, 9].\nTask — Use an index to read the second item. Remember that positions start at zero.\nPrint — the selected number only.",
+      "answer": "nums = [4, 7, 9]\nprint(nums[1])",
+      "why": "Index 1 points to the second element. The example prints 7.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "7",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [4, 7, 9] in nums. ",
+        "Display nums[1]. Index 1 points to the second element."
+      ],
+      "variation": {
+        "title": "Read an item",
+        "prompt": "Given — The list [4, 10, 9].\nTask — Use an index to read the second item. Remember that positions start at zero.\nPrint — the selected number only.",
+        "answer": "nums = [4, 10, 9]\nprint(nums[1])",
+        "why": "Index 1 points to the second element. The example prints 10.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "10",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [4, 10, 9] in nums. ",
+          "Display nums[1]. Index 1 points to the second element."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [4, 10, 9]."
+          ],
+          [
+            "Task",
+            "Use an index to read the second item. Remember that positions start at zero."
+          ],
+          [
+            "Print",
+            "the selected number only."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [4, 7, 9]."
+        ],
+        [
+          "Task",
+          "Use an index to read the second item. Remember that positions start at zero."
+        ],
+        [
+          "Print",
+          "the selected number only."
+        ]
+      ],
+      "id": "python-05-02"
+    },
+    {
+      "title": "Add a task",
+      "prompt": "Given — The current task list is [\"code\"].\nTask — Append \"test\" to the end of the list.\nPrint — the updated list, not the return value of append.",
+      "answer": "tasks = [\"code\"]\ntasks.append(\"test\")\nprint(tasks)",
+      "why": "append changes the existing list in place. The example prints ['code', 'test'].",
+      "rule": "Attribute",
+      "test": "",
+      "out": "['code', 'test']",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [\"code\"] in tasks. ",
+        "Add test to the end of the existing list.",
+        "Display tasks. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Add a task",
+        "prompt": "Given — The current task list is [\"code\"].\nTask — Append \"ship\" to the end of the list.\nPrint — the updated list, not the return value of append.",
+        "answer": "tasks = [\"code\"]\ntasks.append(\"ship\")\nprint(tasks)",
+        "why": "append changes the existing list in place. The example prints ['code', 'ship'].",
+        "rule": "Attribute",
+        "test": "",
+        "out": "['code', 'ship']",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [\"code\"] in tasks. ",
+          "Add ship to the end of the existing list.",
+          "Display tasks. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The current task list is [\"code\"]."
+          ],
+          [
+            "Task",
+            "Append \"ship\" to the end of the list."
+          ],
+          [
+            "Print",
+            "the updated list, not the return value of append."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The current task list is [\"code\"]."
+        ],
+        [
+          "Task",
+          "Append \"test\" to the end of the list."
+        ],
+        [
+          "Print",
+          "the updated list, not the return value of append."
+        ]
+      ],
+      "id": "python-05-03"
+    },
+    {
+      "title": "Correct a score",
+      "prompt": "Given — The scores are [50, 90].\nTask — Replace the first score with 75 by assigning to its position. Leave the second score unchanged.\nPrint — the updated list.",
+      "answer": "scores = [50, 90]\nscores[0] = 75\nprint(scores)",
+      "why": "Assigning an index replaces just that position. The example prints [75, 90].",
+      "rule": "Subscript",
+      "test": "",
+      "out": "[75, 90]",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [50, 90] in scores. ",
+        "Store 75 in scores[0]. ",
+        "Display scores. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Correct a score",
+        "prompt": "Given — The scores are [50, 90].\nTask — Replace the first score with 87 by assigning to its position. Leave the second score unchanged.\nPrint — the updated list.",
+        "answer": "scores = [50, 90]\nscores[0] = 87\nprint(scores)",
+        "why": "Assigning an index replaces just that position. The example prints [87, 90].",
+        "rule": "Subscript",
+        "test": "",
+        "out": "[87, 90]",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [50, 90] in scores. ",
+          "Store 87 in scores[0]. ",
+          "Display scores. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The scores are [50, 90]."
+          ],
+          [
+            "Task",
+            "Replace the first score with 87 by assigning to its position. Leave the second score unchanged."
+          ],
+          [
+            "Print",
+            "the updated list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The scores are [50, 90]."
+        ],
+        [
+          "Task",
+          "Replace the first score with 75 by assigning to its position. Leave the second score unchanged."
+        ],
+        [
+          "Print",
+          "the updated list."
+        ]
+      ],
+      "id": "python-05-04"
+    },
+    {
+      "title": "Count entries",
+      "prompt": "Given — The list [1, 1, 2].\nTask — Count all entries, including repeated values.\nPrint — the total count as an integer.",
+      "answer": "nums = [1, 1, 2]\nprint(len(nums))",
+      "why": "len counts repeated values too. The example prints 3.",
+      "rule": "List",
+      "test": "",
+      "out": "3",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [1, 1, 2] in nums. ",
+        "Display len(nums). len counts repeated values too."
+      ],
+      "variation": {
+        "title": "Count entries",
+        "prompt": "Given — The list [1, 1, 2, 3].\nTask — Count all entries, including repeated values.\nPrint — the total count as an integer.",
+        "answer": "nums = [1, 1, 2, 3]\nprint(len(nums))",
+        "why": "len counts all four list positions, including duplicates.",
+        "rule": "List",
+        "test": "",
+        "out": "4",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [1, 1, 2, 3] in nums. ",
+          "Display len(nums). len counts repeated values too."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [1, 1, 2, 3]."
+          ],
+          [
+            "Task",
+            "Count all entries, including repeated values."
+          ],
+          [
+            "Print",
+            "the total count as an integer."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [1, 1, 2]."
+        ],
+        [
+          "Task",
+          "Count all entries, including repeated values."
+        ],
+        [
+          "Print",
+          "the total count as an integer."
+        ]
+      ],
+      "id": "python-05-05"
+    },
+    {
+      "title": "Remove a value",
+      "prompt": "Given — The list [\"HTML\", \"CSS\", \"Git\"].\nTask — Remove the item with the value \"CSS\". Preserve the order of the other subjects.\nPrint — the remaining list.",
+      "answer": "topics = [\"HTML\", \"CSS\", \"Git\"]\ntopics.remove(\"CSS\")\nprint(topics)",
+      "why": "remove deletes the first matching value. The example prints ['HTML', 'Git'].",
+      "rule": "Attribute",
+      "test": "",
+      "out": "['HTML', 'Git']",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [\"HTML\", \"CSS\", \"Git\"] in topics. ",
+        "Delete the first matching CSS item.",
+        "Display topics. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Remove a value",
+        "prompt": "Given — The list [\"HTML\", \"CSS\", \"API\"].\nTask — Remove the item with the value \"CSS\". Preserve the order of the other subjects.\nPrint — the remaining list.",
+        "answer": "topics = [\"HTML\", \"CSS\", \"API\"]\ntopics.remove(\"CSS\")\nprint(topics)",
+        "why": "remove deletes the first matching value. The example prints ['HTML', 'API'].",
+        "rule": "Attribute",
+        "test": "",
+        "out": "['HTML', 'API']",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [\"HTML\", \"CSS\", \"API\"] in topics. ",
+          "Delete the first matching CSS item.",
+          "Display topics. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [\"HTML\", \"CSS\", \"API\"]."
+          ],
+          [
+            "Task",
+            "Remove the item with the value \"CSS\". Preserve the order of the other subjects."
+          ],
+          [
+            "Print",
+            "the remaining list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [\"HTML\", \"CSS\", \"Git\"]."
+        ],
+        [
+          "Task",
+          "Remove the item with the value \"CSS\". Preserve the order of the other subjects."
+        ],
+        [
+          "Print",
+          "the remaining list."
+        ]
+      ],
+      "id": "python-05-06"
+    },
+    {
+      "title": "Take the last",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The list [2, 4, 6].\nTask — Use pop to remove the last item and obtain its value.\nPrint — the removed number only.",
+      "answer": "nums = [2, 4, 6]\nprint(nums.pop())",
+      "why": "pop removes and returns one item. The example prints 6.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "6",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [2, 4, 6] in nums. ",
+        "Display nums.pop(). pop removes and returns one item."
+      ],
+      "starter": "nums = [2, 4, 6]\nprint(nums.pop(0))",
+      "variation": {
+        "title": "Take the last",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The list [2, 4, 9].\nTask — Use pop to remove the last item and obtain its value.\nPrint — the removed number only.",
+        "answer": "nums = [2, 4, 9]\nprint(nums.pop())",
+        "why": "pop removes and returns one item. The example prints 9.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "9",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [2, 4, 9] in nums. ",
+          "Display nums.pop(). pop removes and returns one item."
+        ],
+        "starter": "nums = [2, 4, 9]\nprint(nums.pop(0))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The list [2, 4, 9]."
+          ],
+          [
+            "Task",
+            "Use pop to remove the last item and obtain its value."
+          ],
+          [
+            "Print",
+            "the removed number only."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The list [2, 4, 6]."
+        ],
+        [
+          "Task",
+          "Use pop to remove the last item and obtain its value."
+        ],
+        [
+          "Print",
+          "the removed number only."
+        ]
+      ],
+      "id": "python-05-07"
+    },
+    {
+      "title": "Top two",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The scores are [90, 85, 72].\nTask — Use a slice to take only the first two scores. Keep their original order.\nPrint — the two scores as a list.",
+      "answer": "scores = [90, 85, 72]\nprint(scores[:2])",
+      "why": "The stop index is excluded. The example prints [90, 85].",
+      "rule": "Slice",
+      "test": "",
+      "out": "[90, 85]",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [90, 85, 72] in scores. ",
+        "Display scores[:2]. The stop index is excluded."
+      ],
+      "starter": "scores = [90, 85, 72]\nprint(scores[2:])",
+      "variation": {
+        "title": "Top two",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The scores are [90, 81, 72].\nTask — Use a slice to take only the first two scores. Keep their original order.\nPrint — the two scores as a list.",
+        "answer": "scores = [90, 81, 72]\nprint(scores[:2])",
+        "why": "The stop index is excluded. The example prints [90, 81].",
+        "rule": "Slice",
+        "test": "",
+        "out": "[90, 81]",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [90, 81, 72] in scores. ",
+          "Display scores[:2]. The stop index is excluded."
+        ],
+        "starter": "scores = [90, 81, 72]\nprint(scores[2:])",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The scores are [90, 81, 72]."
+          ],
+          [
+            "Task",
+            "Use a slice to take only the first two scores. Keep their original order."
+          ],
+          [
+            "Print",
+            "the two scores as a list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The scores are [90, 85, 72]."
+        ],
+        [
+          "Task",
+          "Use a slice to take only the first two scores. Keep their original order."
+        ],
+        [
+          "Print",
+          "the two scores as a list."
+        ]
+      ],
+      "id": "python-05-08"
+    },
+    {
+      "title": "Sort scores",
+      "prompt": "Given — The scores are [2, 8, 5].\nTask — Sort the scores from highest to lowest.\nPrint — the sorted list.",
+      "answer": "scores = [2, 8, 5]\nprint(sorted(scores, reverse=True))",
+      "why": "sorted builds a new list. reverse changes its order. The example prints [8, 5, 2].",
+      "rule": "List",
+      "test": "",
+      "out": "[8, 5, 2]",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [2, 8, 5] in scores. ",
+        "Display sorted(scores, reverse=True). sorted builds a new list. reverse changes its order."
+      ],
+      "variation": {
+        "title": "Sort scores",
+        "prompt": "Given — The scores are [2, 11, 5].\nTask — Sort the scores from highest to lowest.\nPrint — the sorted list.",
+        "answer": "scores = [2, 11, 5]\nprint(sorted(scores, reverse=True))",
+        "why": "sorted builds a new list. reverse changes its order. The example prints [11, 5, 2].",
+        "rule": "List",
+        "test": "",
+        "out": "[11, 5, 2]",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [2, 11, 5] in scores. ",
+          "Display sorted(scores, reverse=True). sorted builds a new list. reverse changes its order."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The scores are [2, 11, 5]."
+          ],
+          [
+            "Task",
+            "Sort the scores from highest to lowest."
+          ],
+          [
+            "Print",
+            "the sorted list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The scores are [2, 8, 5]."
+        ],
+        [
+          "Task",
+          "Sort the scores from highest to lowest."
+        ],
+        [
+          "Print",
+          "the sorted list."
+        ]
+      ],
+      "id": "python-05-09"
+    },
+    {
+      "title": "Average score",
+      "prompt": "Given — The scores are [70, 80, 90].\nTask — Calculate the mean by adding all scores and dividing by the number of scores. Keep the decimal part.\nPrint — the average as a float.",
+      "answer": "scores = [70, 80, 90]\nprint(sum(scores) / len(scores))",
+      "why": "The mean divides the sum by the number of items. The example prints 80.0.",
+      "rule": "BinOp",
+      "test": "",
+      "out": "80.0",
+      "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+      "use": "Maintain an ordered queue of tasks and show only the first few results.",
+      "lines": [
+        "Store [70, 80, 90] in scores. ",
+        "Display sum(scores) / len(scores). The mean divides the sum by the number of items."
+      ],
+      "variation": {
+        "title": "Average score",
+        "prompt": "Given — The scores are [70, 80, 99].\nTask — Calculate the mean by adding all scores and dividing by the number of scores. Keep the decimal part.\nPrint — the average as a float.",
+        "answer": "scores = [70, 80, 99]\nprint(sum(scores) / len(scores))",
+        "why": "The mean divides the sum by the number of items. The example prints 83.0.",
+        "rule": "BinOp",
+        "test": "",
+        "out": "83.0",
+        "mistake": "Indexes start at zero. An operation like append changes the original list and returns None.",
+        "use": "Maintain an ordered queue of tasks and show only the first few results.",
+        "lines": [
+          "Store [70, 80, 99] in scores. ",
+          "Display sum(scores) / len(scores). The mean divides the sum by the number of items."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The scores are [70, 80, 99]."
+          ],
+          [
+            "Task",
+            "Calculate the mean by adding all scores and dividing by the number of scores. Keep the decimal part."
+          ],
+          [
+            "Print",
+            "the average as a float."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The scores are [70, 80, 90]."
+        ],
+        [
+          "Task",
+          "Calculate the mean by adding all scores and dividing by the number of scores. Keep the decimal part."
+        ],
+        [
+          "Print",
+          "the average as a float."
+        ]
+      ],
+      "id": "python-05-10"
+    }
+  ],
+  "id": "python-05",
+  "version": 1
+}

@@ -1,0 +1,637 @@
+{
+  "name": "Loops",
+  "items": [
+    {
+      "title": "Count from zero",
+      "prompt": "Given — The integers from 0 through 2, inclusive.\nTask — Use a for loop to visit each integer in ascending order.\nPrint — one number per line.",
+      "answer": "for n in range(3):\n    print(n)",
+      "why": "range stops before 3. The example prints 0 then 1 then 2.",
+      "rule": "For",
+      "test": "",
+      "out": "0\n1\n2",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from range(3) and assign each to n before running the block.",
+        "Display n. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Count from zero",
+        "prompt": "Given — The integers from 0 through 3, inclusive.\nTask — Use a for loop to visit each integer in ascending order.\nPrint — one number per line.",
+        "answer": "for n in range(4):\n    print(n)",
+        "why": "range stops before four. The example prints 0 then 1 then 2 then 3.",
+        "rule": "For",
+        "test": "",
+        "out": "0\n1\n2\n3",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from range(4) and assign each to n before running the block.",
+          "Display n. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The integers from 0 through 3, inclusive."
+          ],
+          [
+            "Task",
+            "Use a for loop to visit each integer in ascending order."
+          ],
+          [
+            "Print",
+            "one number per line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The integers from 0 through 2, inclusive."
+        ],
+        [
+          "Task",
+          "Use a for loop to visit each integer in ascending order."
+        ],
+        [
+          "Print",
+          "one number per line."
+        ]
+      ],
+      "id": "python-09-01"
+    },
+    {
+      "title": "Read a list",
+      "prompt": "Given — The list [\"Git\", \"CSS\"].\nTask — Use a for loop to visit the topics in their original order.\nPrint — one topic per line without quotes.",
+      "answer": "for topic in [\"Git\", \"CSS\"]:\n    print(topic)",
+      "why": "Each iteration assigns the next item to topic. The example prints Git then CSS.",
+      "rule": "For",
+      "test": "",
+      "out": "Git\nCSS",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from [\"Git\", \"CSS\"] and assign each to topic before running the block.",
+        "Display topic. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Read a list",
+        "prompt": "Given — The list [\"Git\", \"HTML\"].\nTask — Use a for loop to visit the topics in their original order.\nPrint — one topic per line without quotes.",
+        "answer": "for topic in [\"Git\", \"HTML\"]:\n    print(topic)",
+        "why": "Each iteration assigns the next item to topic. The example prints Git then HTML.",
+        "rule": "For",
+        "test": "",
+        "out": "Git\nHTML",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from [\"Git\", \"HTML\"] and assign each to topic before running the block.",
+          "Display topic. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [\"Git\", \"HTML\"]."
+          ],
+          [
+            "Task",
+            "Use a for loop to visit the topics in their original order."
+          ],
+          [
+            "Print",
+            "one topic per line without quotes."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [\"Git\", \"CSS\"]."
+        ],
+        [
+          "Task",
+          "Use a for loop to visit the topics in their original order."
+        ],
+        [
+          "Print",
+          "one topic per line without quotes."
+        ]
+      ],
+      "id": "python-09-02"
+    },
+    {
+      "title": "Every other number",
+      "prompt": "Given — Start at 2 and stop after 6.\nTask — Use a for loop that advances by 2 each time. Include both endpoints.\nPrint — one number per line.",
+      "answer": "for n in range(2, 7, 2):\n    print(n)",
+      "why": "The third argument is the step. The example prints 2 then 4 then 6.",
+      "rule": "For",
+      "test": "",
+      "out": "2\n4\n6",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from range(2, 7, 2) and assign each to n before running the block.",
+        "Display n. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Every other number",
+        "prompt": "Given — Start at 2 and stop after 8.\nTask — Use a for loop that advances by 2 each time. Include both endpoints.\nPrint — one number per line.",
+        "answer": "for n in range(2, 9, 2):\n    print(n)",
+        "why": "The step of two visits even numbers below nine. The example prints 2 then 4 then 6 then 8.",
+        "rule": "For",
+        "test": "",
+        "out": "2\n4\n6\n8",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from range(2, 9, 2) and assign each to n before running the block.",
+          "Display n. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Start at 2 and stop after 8."
+          ],
+          [
+            "Task",
+            "Use a for loop that advances by 2 each time. Include both endpoints."
+          ],
+          [
+            "Print",
+            "one number per line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Start at 2 and stop after 6."
+        ],
+        [
+          "Task",
+          "Use a for loop that advances by 2 each time. Include both endpoints."
+        ],
+        [
+          "Print",
+          "one number per line."
+        ]
+      ],
+      "id": "python-09-03"
+    },
+    {
+      "title": "Count down",
+      "prompt": "Given — Start at 3.\nTask — Use a while loop to count down by one. Stop before printing zero.\nPrint — each number on a separate line.",
+      "answer": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1",
+      "why": "Decrementing n eventually makes the condition false. The example prints 3 then 2 then 1.",
+      "rule": "While",
+      "test": "",
+      "out": "3\n2\n1",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Store 3 in n. ",
+        "Recheck n > 0 before each iteration. Stop as soon as it becomes false.",
+        "Display n. Each call writes one line to the output.",
+        "Update n by subtracting 1. Save the new value under the same name."
+      ],
+      "variation": {
+        "title": "Count down",
+        "prompt": "Given — Start at 5.\nTask — Use a while loop to count down by one. Stop before printing zero.\nPrint — each number on a separate line.",
+        "answer": "n = 5\nwhile n > 0:\n    print(n)\n    n -= 1",
+        "why": "Decrementing n eventually makes the condition false. The example prints 5 then 4 then 3 then 2 then 1.",
+        "rule": "While",
+        "test": "",
+        "out": "5\n4\n3\n2\n1",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Store 5 in n. ",
+          "Recheck n > 0 before each iteration. Stop as soon as it becomes false.",
+          "Display n. Each call writes one line to the output.",
+          "Update n by subtracting 1. Save the new value under the same name."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Start at 5."
+          ],
+          [
+            "Task",
+            "Use a while loop to count down by one. Stop before printing zero."
+          ],
+          [
+            "Print",
+            "each number on a separate line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Start at 3."
+        ],
+        [
+          "Task",
+          "Use a while loop to count down by one. Stop before printing zero."
+        ],
+        [
+          "Print",
+          "each number on a separate line."
+        ]
+      ],
+      "id": "python-09-04"
+    },
+    {
+      "title": "Accumulate a sum",
+      "prompt": "Given — The list [2, 4, 6].\nTask — Start a running total at zero. Use a for loop to add each number once.\nPrint — only the final total after the loop.",
+      "answer": "total = 0\nfor n in [2, 4, 6]:\n    total += n\nprint(total)",
+      "why": "The final print is outside the loop. The example prints 12.",
+      "rule": "For",
+      "test": "",
+      "out": "12",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Store 0 in total. ",
+        "Take successive values from [2, 4, 6] and assign each to n before running the block.",
+        "Update total by adding n. Save the new value under the same name.",
+        "Display total. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Accumulate a sum",
+        "prompt": "Given — The list [2, 4, 9].\nTask — Start a running total at zero. Use a for loop to add each number once.\nPrint — only the final total after the loop.",
+        "answer": "total = 0\nfor n in [2, 4, 9]:\n    total += n\nprint(total)",
+        "why": "The final print is outside the loop. The example prints 15.",
+        "rule": "For",
+        "test": "",
+        "out": "15",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Store 0 in total. ",
+          "Take successive values from [2, 4, 9] and assign each to n before running the block.",
+          "Update total by adding n. Save the new value under the same name.",
+          "Display total. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [2, 4, 9]."
+          ],
+          [
+            "Task",
+            "Start a running total at zero. Use a for loop to add each number once."
+          ],
+          [
+            "Print",
+            "only the final total after the loop."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [2, 4, 6]."
+        ],
+        [
+          "Task",
+          "Start a running total at zero. Use a for loop to add each number once."
+        ],
+        [
+          "Print",
+          "only the final total after the loop."
+        ]
+      ],
+      "id": "python-09-05"
+    },
+    {
+      "title": "Filter scores",
+      "prompt": "Given — Scores are [55, 70, 91].\nTask — Loop through the scores in order. Keep only those greater than or equal to 70.\nPrint — each passing score on its own line.",
+      "answer": "for score in [55, 70, 91]:\n    if score >= 70:\n        print(score)",
+      "why": "The inner block runs only for a passing score. The example prints 70 then 91.",
+      "rule": "For",
+      "test": "",
+      "out": "70\n91",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from [55, 70, 91] and assign each to score before running the block.",
+        "Test score >= 70. Run the indented block only when this condition is true.",
+        "Display score. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Filter scores",
+        "prompt": "Given — Scores are [55, 70, 77].\nTask — Loop through the scores in order. Keep only those greater than or equal to 70.\nPrint — each passing score on its own line.",
+        "answer": "for score in [55, 70, 77]:\n    if score >= 70:\n        print(score)",
+        "why": "The inner block runs only for a passing score. The example prints 70 then 77.",
+        "rule": "For",
+        "test": "",
+        "out": "70\n77",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from [55, 70, 77] and assign each to score before running the block.",
+          "Test score >= 70. Run the indented block only when this condition is true.",
+          "Display score. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Scores are [55, 70, 77]."
+          ],
+          [
+            "Task",
+            "Loop through the scores in order. Keep only those greater than or equal to 70."
+          ],
+          [
+            "Print",
+            "each passing score on its own line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Scores are [55, 70, 91]."
+        ],
+        [
+          "Task",
+          "Loop through the scores in order. Keep only those greater than or equal to 70."
+        ],
+        [
+          "Print",
+          "each passing score on its own line."
+        ]
+      ],
+      "id": "python-09-06"
+    },
+    {
+      "title": "Stop early",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The numbers 1 through 5, in order.\nTask — Use break to end the loop as soon as you reach 3. Do not print the stopping number.\nPrint — each earlier number on its own line.",
+      "answer": "for n in range(1, 6):\n    if n == 3:\n        break\n    print(n)",
+      "why": "break exits the loop entirely. The example prints 1 then 2.",
+      "rule": "Break",
+      "test": "",
+      "out": "1\n2",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from range(1, 6) and assign each to n before running the block.",
+        "Test n == 3. Run the indented block only when this condition is true.",
+        "Exit the nearest loop immediately.",
+        "Display n. Each call writes one line to the output."
+      ],
+      "starter": "for n in range(1, 6):\n    if n == 3:\n        continue\n    print(n)",
+      "variation": {
+        "title": "Stop early",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The numbers 1 through 5, in order.\nTask — Use break to end the loop as soon as you reach 4. Do not print the stopping number.\nPrint — each earlier number on its own line.",
+        "answer": "for n in range(1, 6):\n    if n == 4:\n        break\n    print(n)",
+        "why": "break stops the loop before it prints four. The example prints 1 then 2 then 3.",
+        "rule": "Break",
+        "test": "",
+        "out": "1\n2\n3",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from range(1, 6) and assign each to n before running the block.",
+          "Test n == 4. Run the indented block only when this condition is true.",
+          "Exit the nearest loop immediately.",
+          "Display n. Each call writes one line to the output."
+        ],
+        "starter": "for n in range(1, 6):\n    if n == 4:\n        continue\n    print(n)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The numbers 1 through 5, in order."
+          ],
+          [
+            "Task",
+            "Use break to end the loop as soon as you reach 4. Do not print the stopping number."
+          ],
+          [
+            "Print",
+            "each earlier number on its own line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The numbers 1 through 5, in order."
+        ],
+        [
+          "Task",
+          "Use break to end the loop as soon as you reach 3. Do not print the stopping number."
+        ],
+        [
+          "Print",
+          "each earlier number on its own line."
+        ]
+      ],
+      "id": "python-09-07"
+    },
+    {
+      "title": "Skip one",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The list [1, 2, 3].\nTask — Use continue to skip the number 2. Keep processing the remaining values.\nPrint — the other numbers in order, one per line.",
+      "answer": "for n in [1, 2, 3]:\n    if n == 2:\n        continue\n    print(n)",
+      "why": "continue skips the remaining work in one iteration. The example prints 1 then 3.",
+      "rule": "Continue",
+      "test": "",
+      "out": "1\n3",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from [1, 2, 3] and assign each to n before running the block.",
+        "Test n == 2. Run the indented block only when this condition is true.",
+        "Skip the remaining statements for just this iteration.",
+        "Display n. Each call writes one line to the output."
+      ],
+      "starter": "for n in [1, 2, 3]:\n    if n == 2:\n        break\n    print(n)",
+      "variation": {
+        "title": "Skip one",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The list [1, 2, 3, 4].\nTask — Use continue to skip the number 2. Keep processing the remaining values.\nPrint — the other numbers in order, one per line.",
+        "answer": "for n in [1, 2, 3, 4]:\n    if n == 2:\n        continue\n    print(n)",
+        "why": "continue skips the remaining work in one iteration. The example prints 1 then 3 then 4.",
+        "rule": "Continue",
+        "test": "",
+        "out": "1\n3\n4",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from [1, 2, 3, 4] and assign each to n before running the block.",
+          "Test n == 2. Run the indented block only when this condition is true.",
+          "Skip the remaining statements for just this iteration.",
+          "Display n. Each call writes one line to the output."
+        ],
+        "starter": "for n in [1, 2, 3, 4]:\n    if n == 2:\n        break\n    print(n)",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The list [1, 2, 3, 4]."
+          ],
+          [
+            "Task",
+            "Use continue to skip the number 2. Keep processing the remaining values."
+          ],
+          [
+            "Print",
+            "the other numbers in order, one per line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The list [1, 2, 3]."
+        ],
+        [
+          "Task",
+          "Use continue to skip the number 2. Keep processing the remaining values."
+        ],
+        [
+          "Print",
+          "the other numbers in order, one per line."
+        ]
+      ],
+      "id": "python-09-08"
+    },
+    {
+      "title": "Number lessons",
+      "prompt": "Given — The topics are Git and Python, in that order.\nTask — Use enumerate to number each topic starting at 1.\nPrint — one line per topic with the number, one space and the topic name.",
+      "answer": "for i, name in enumerate([\"Git\", \"Python\"], 1):\n    print(i, name)",
+      "why": "enumerate pairs a counter with each item. The example prints 1 Git then 2 Python.",
+      "rule": "For",
+      "test": "",
+      "out": "1 Git\n2 Python",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from enumerate([\"Git\", \"Python\"], 1) and assign each to i, name before running the block.",
+        "Display i, name. enumerate pairs a counter with each item."
+      ],
+      "variation": {
+        "title": "Number lessons",
+        "prompt": "Given — The topics are Git and CSS, in that order.\nTask — Use enumerate to number each topic starting at 1.\nPrint — one line per topic with the number, one space and the topic name.",
+        "answer": "for i, name in enumerate([\"Git\", \"CSS\"], 1):\n    print(i, name)",
+        "why": "enumerate pairs a counter with each item. The example prints 1 Git then 2 CSS.",
+        "rule": "For",
+        "test": "",
+        "out": "1 Git\n2 CSS",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from enumerate([\"Git\", \"CSS\"], 1) and assign each to i, name before running the block.",
+          "Display i, name. enumerate pairs a counter with each item."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The topics are Git and CSS, in that order."
+          ],
+          [
+            "Task",
+            "Use enumerate to number each topic starting at 1."
+          ],
+          [
+            "Print",
+            "one line per topic with the number, one space and the topic name."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The topics are Git and Python, in that order."
+        ],
+        [
+          "Task",
+          "Use enumerate to number each topic starting at 1."
+        ],
+        [
+          "Print",
+          "one line per topic with the number, one space and the topic name."
+        ]
+      ],
+      "id": "python-09-09"
+    },
+    {
+      "title": "Pair coordinates",
+      "prompt": "Given — Both x and y can take each integer from 0 to 1.\nTask — Use nested for loops. For each x in ascending order, visit all y values from smallest to largest.\nPrint — each pair as x and y separated by one space, one pair per line.",
+      "answer": "for x in range(2):\n    for y in range(2):\n        print(x, y)",
+      "why": "The inner loop finishes once per outer value. The example prints 0 0 then 0 1 then 1 0 then 1 1.",
+      "rule": "For",
+      "test": "",
+      "out": "0 0\n0 1\n1 0\n1 1",
+      "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+      "use": "Process a collection of tasks, skipping invalid rows.",
+      "lines": [
+        "Take successive values from range(2) and assign each to x before running the block.",
+        "Take successive values from range(2) and assign each to y before running the block.",
+        "Display x, y. Multiple arguments print with a space between them. Each call ends the line."
+      ],
+      "variation": {
+        "title": "Pair coordinates",
+        "prompt": "Given — Both x and y can take each integer from 0 to 2.\nTask — Use nested for loops. For each x in ascending order, visit all y values from smallest to largest.\nPrint — each pair as x and y separated by one space, one pair per line.",
+        "answer": "for x in range(3):\n    for y in range(3):\n        print(x, y)",
+        "why": "Each outer value combines with all three inner values. The example prints 0 0 then 0 1 then 0 2 then 1 0 then 1 1 then 1 2 then 2 0 then 2 1 then 2 2.",
+        "rule": "For",
+        "test": "",
+        "out": "0 0\n0 1\n0 2\n1 0\n1 1\n1 2\n2 0\n2 1\n2 2",
+        "mistake": "Keep only the statements that repeat inside the loop. A while loop needs a way to stop.",
+        "use": "Process a collection of tasks, skipping invalid rows.",
+        "lines": [
+          "Take successive values from range(3) and assign each to x before running the block.",
+          "Take successive values from range(3) and assign each to y before running the block.",
+          "Display x, y. Multiple arguments print with a space between them. Each call ends the line."
+        ],
+        "brief": [
+          [
+            "Given",
+            "Both x and y can take each integer from 0 to 2."
+          ],
+          [
+            "Task",
+            "Use nested for loops. For each x in ascending order, visit all y values from smallest to largest."
+          ],
+          [
+            "Print",
+            "each pair as x and y separated by one space, one pair per line."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "Both x and y can take each integer from 0 to 1."
+        ],
+        [
+          "Task",
+          "Use nested for loops. For each x in ascending order, visit all y values from smallest to largest."
+        ],
+        [
+          "Print",
+          "each pair as x and y separated by one space, one pair per line."
+        ]
+      ],
+      "id": "python-09-10"
+    }
+  ],
+  "id": "python-09",
+  "version": 1
+}

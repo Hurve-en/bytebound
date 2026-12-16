@@ -1,0 +1,27 @@
+<!doctype html>
+<meta
+  http-equiv="Content-Security-Policy"
+  content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'"
+/>
+<script>
+  addEventListener("message", function init(event) {
+    if (event.source !== parent || !event.ports[0]) return;
+    removeEventListener("message", init);
+    const port = event.ports[0];
+    try {
+      const { source, assets, checker } = event.data;
+      const blob = URL.createObjectURL(
+        new Blob([source], { type: "text/javascript" }),
+      );
+      const worker = new Worker(blob);
+      URL.revokeObjectURL(blob);
+      worker.onmessage = (e) => port.postMessage(e.data);
+      worker.onerror = (e) =>
+        port.postMessage({ error: e.message || "Python worker failed" });
+      port.onmessage = (e) => worker.postMessage(e.data);
+      worker.postMessage({ assets, checker }, Object.values(assets));
+    } catch (e) {
+      port.postMessage({ error: String(e) });
+    }
+  });
+</script>

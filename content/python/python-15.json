@@ -1,0 +1,665 @@
+{
+  "name": "Exceptions",
+  "items": [
+    {
+      "title": "Invalid number",
+      "prompt": "Try — Run int(\"ten\") inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Use digits” without quotation marks.",
+      "answer": "try:\n    int(\"ten\")\nexcept ValueError:\n    print(\"Use digits\")",
+      "why": "int(\"ten\") raises ValueError. The matching except block handles it and execution can continue. The example prints Use digits.",
+      "rule": "Try",
+      "test": "",
+      "out": "Use digits",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "int(\"ten\") raises ValueError. The matching except block handles it and execution can continue.",
+        "Handle ValueError here. Other types of errors continue to propagate.",
+        "Display \"Use digits\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Invalid number",
+        "prompt": "Try — Run int(\"six\") inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Use digits” without quotation marks.",
+        "answer": "try:\n    int(\"six\")\nexcept ValueError:\n    print(\"Use digits\")",
+        "why": "int(\"six\") raises ValueError. The matching except block handles it and execution can continue. The example prints Use digits.",
+        "rule": "Try",
+        "test": "",
+        "out": "Use digits",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "int(\"six\") raises ValueError. The matching except block handles it and execution can continue.",
+          "Handle ValueError here. Other types of errors continue to propagate.",
+          "Display \"Use digits\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run int(\"six\") inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch ValueError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Use digits” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run int(\"ten\") inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch ValueError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Use digits” without quotation marks."
+        ]
+      ],
+      "id": "python-15-01"
+    },
+    {
+      "title": "Division by zero",
+      "prompt": "Try — Run 10 / 0 inside a try block. Keep the failing operation as written.\nHandle — Catch ZeroDivisionError so the program continues without a traceback.\nPrint — Only the message “Cannot divide” without quotation marks.",
+      "answer": "try:\n    10 / 0\nexcept ZeroDivisionError:\n    print(\"Cannot divide\")",
+      "why": "10 / 0 raises ZeroDivisionError. The matching except block handles it and execution can continue. The example prints Cannot divide.",
+      "rule": "Try",
+      "test": "",
+      "out": "Cannot divide",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "10 / 0 raises ZeroDivisionError. The matching except block handles it and execution can continue.",
+        "Handle ZeroDivisionError here. Other types of errors continue to propagate.",
+        "Display \"Cannot divide\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Division by zero",
+        "prompt": "Try — Run 25 / 0 inside a try block. Keep the failing operation as written.\nHandle — Catch ZeroDivisionError so the program continues without a traceback.\nPrint — Only the message “Cannot divide” without quotation marks.",
+        "answer": "try:\n    25 / 0\nexcept ZeroDivisionError:\n    print(\"Cannot divide\")",
+        "why": "25 / 0 raises ZeroDivisionError. The matching except block handles it and execution can continue. The example prints Cannot divide.",
+        "rule": "Try",
+        "test": "",
+        "out": "Cannot divide",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "25 / 0 raises ZeroDivisionError. The matching except block handles it and execution can continue.",
+          "Handle ZeroDivisionError here. Other types of errors continue to propagate.",
+          "Display \"Cannot divide\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run 25 / 0 inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch ZeroDivisionError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Cannot divide” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run 10 / 0 inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch ZeroDivisionError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Cannot divide” without quotation marks."
+        ]
+      ],
+      "id": "python-15-02"
+    },
+    {
+      "title": "Missing key",
+      "prompt": "Try — Run {}[\"id\"] inside a try block. Keep the failing operation as written.\nHandle — Catch KeyError so the program continues without a traceback.\nPrint — Only the message “Missing ID” without quotation marks.",
+      "answer": "try:\n    {}[\"id\"]\nexcept KeyError:\n    print(\"Missing ID\")",
+      "why": "{}[\"id\"] raises KeyError. The matching except block handles it and execution can continue. The example prints Missing ID.",
+      "rule": "Try",
+      "test": "",
+      "out": "Missing ID",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "{}[\"id\"] raises KeyError. The matching except block handles it and execution can continue.",
+        "Handle KeyError here. Other types of errors continue to propagate.",
+        "Display \"Missing ID\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Missing key",
+        "prompt": "Try — Run {}[\"user\"] inside a try block. Keep the failing operation as written.\nHandle — Catch KeyError so the program continues without a traceback.\nPrint — Only the message “Missing ID” without quotation marks.",
+        "answer": "try:\n    {}[\"user\"]\nexcept KeyError:\n    print(\"Missing ID\")",
+        "why": "{}[\"user\"] raises KeyError. The matching except block handles it and execution can continue. The example prints Missing ID.",
+        "rule": "Try",
+        "test": "",
+        "out": "Missing ID",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "{}[\"user\"] raises KeyError. The matching except block handles it and execution can continue.",
+          "Handle KeyError here. Other types of errors continue to propagate.",
+          "Display \"Missing ID\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run {}[\"user\"] inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch KeyError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Missing ID” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run {}[\"id\"] inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch KeyError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Missing ID” without quotation marks."
+        ]
+      ],
+      "id": "python-15-03"
+    },
+    {
+      "title": "Missing item",
+      "prompt": "Try — Run [1][4] inside a try block. Keep the failing operation as written.\nHandle — Catch IndexError so the program continues without a traceback.\nPrint — Only the message “Out of range” without quotation marks.",
+      "answer": "try:\n    [1][4]\nexcept IndexError:\n    print(\"Out of range\")",
+      "why": "[1][4] raises IndexError. The matching except block handles it and execution can continue. The example prints Out of range.",
+      "rule": "Try",
+      "test": "",
+      "out": "Out of range",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "[1][4] raises IndexError. The matching except block handles it and execution can continue.",
+        "Handle IndexError here. Other types of errors continue to propagate.",
+        "Display \"Out of range\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Missing item",
+        "prompt": "Try — Run [2][7] inside a try block. Keep the failing operation as written.\nHandle — Catch IndexError so the program continues without a traceback.\nPrint — Only the message “Out of range” without quotation marks.",
+        "answer": "try:\n    [2][7]\nexcept IndexError:\n    print(\"Out of range\")",
+        "why": "[2][7] raises IndexError. The matching except block handles it and execution can continue. The example prints Out of range.",
+        "rule": "Try",
+        "test": "",
+        "out": "Out of range",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "[2][7] raises IndexError. The matching except block handles it and execution can continue.",
+          "Handle IndexError here. Other types of errors continue to propagate.",
+          "Display \"Out of range\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run [2][7] inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch IndexError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Out of range” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run [1][4] inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch IndexError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Out of range” without quotation marks."
+        ]
+      ],
+      "id": "python-15-04"
+    },
+    {
+      "title": "Mixed types",
+      "prompt": "Try — Run \"5\" + 1 inside a try block. Keep the failing operation as written.\nHandle — Catch TypeError so the program continues without a traceback.\nPrint — Only the message “Wrong type” without quotation marks.",
+      "answer": "try:\n    \"5\" + 1\nexcept TypeError:\n    print(\"Wrong type\")",
+      "why": "\"5\" + 1 raises TypeError. The matching except block handles it and execution can continue. The example prints Wrong type.",
+      "rule": "Try",
+      "test": "",
+      "out": "Wrong type",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "\"5\" + 1 raises TypeError. The matching except block handles it and execution can continue.",
+        "Handle TypeError here. Other types of errors continue to propagate.",
+        "Display \"Wrong type\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Mixed types",
+        "prompt": "Try — Run \"6\" + 1 inside a try block. Keep the failing operation as written.\nHandle — Catch TypeError so the program continues without a traceback.\nPrint — Only the message “Wrong type” without quotation marks.",
+        "answer": "try:\n    \"6\" + 1\nexcept TypeError:\n    print(\"Wrong type\")",
+        "why": "\"6\" + 1 raises TypeError. The matching except block handles it and execution can continue. The example prints Wrong type.",
+        "rule": "Try",
+        "test": "",
+        "out": "Wrong type",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "\"6\" + 1 raises TypeError. The matching except block handles it and execution can continue.",
+          "Handle TypeError here. Other types of errors continue to propagate.",
+          "Display \"Wrong type\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run \"6\" + 1 inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch TypeError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Wrong type” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run \"5\" + 1 inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch TypeError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Wrong type” without quotation marks."
+        ]
+      ],
+      "id": "python-15-05"
+    },
+    {
+      "title": "Unknown attribute",
+      "prompt": "Try — Run None.upper() inside a try block. Keep the failing operation as written.\nHandle — Catch AttributeError so the program continues without a traceback.\nPrint — Only the message “Missing method” without quotation marks.",
+      "answer": "try:\n    None.upper()\nexcept AttributeError:\n    print(\"Missing method\")",
+      "why": "None.upper() raises AttributeError. The matching except block handles it and execution can continue. The example prints Missing method.",
+      "rule": "Try",
+      "test": "",
+      "out": "Missing method",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "None.upper() raises AttributeError. The matching except block handles it and execution can continue.",
+        "Handle AttributeError here. Other types of errors continue to propagate.",
+        "Display \"Missing method\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Unknown attribute",
+        "prompt": "Try — Run None.lower() inside a try block. Keep the failing operation as written.\nHandle — Catch AttributeError so the program continues without a traceback.\nPrint — Only the message “Missing method” without quotation marks.",
+        "answer": "try:\n    None.lower()\nexcept AttributeError:\n    print(\"Missing method\")",
+        "why": "None.lower() raises AttributeError. The matching except block handles it and execution can continue. The example prints Missing method.",
+        "rule": "Try",
+        "test": "",
+        "out": "Missing method",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "None.lower() raises AttributeError. The matching except block handles it and execution can continue.",
+          "Handle AttributeError here. Other types of errors continue to propagate.",
+          "Display \"Missing method\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Run None.lower() inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch AttributeError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Missing method” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Run None.upper() inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch AttributeError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Missing method” without quotation marks."
+        ]
+      ],
+      "id": "python-15-06"
+    },
+    {
+      "title": "Bad float",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTry — Run float(\"five\") inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Invalid price” without quotation marks.",
+      "answer": "try:\n    float(\"five\")\nexcept ValueError:\n    print(\"Invalid price\")",
+      "why": "float(\"five\") raises ValueError. The matching except block handles it and execution can continue. The example prints Invalid price.",
+      "rule": "Try",
+      "test": "",
+      "out": "Invalid price",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "float(\"five\") raises ValueError. The matching except block handles it and execution can continue.",
+        "Handle ValueError here. Other types of errors continue to propagate.",
+        "Display \"Invalid price\". Each call writes one line to the output."
+      ],
+      "starter": "try:\n    float(\"five\")\nexcept TypeError:\n    print(\"Invalid price\")",
+      "variation": {
+        "title": "Bad float",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTry — Run float(\"nine\") inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Invalid price” without quotation marks.",
+        "answer": "try:\n    float(\"nine\")\nexcept ValueError:\n    print(\"Invalid price\")",
+        "why": "float(\"nine\") raises ValueError. The matching except block handles it and execution can continue. The example prints Invalid price.",
+        "rule": "Try",
+        "test": "",
+        "out": "Invalid price",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "float(\"nine\") raises ValueError. The matching except block handles it and execution can continue.",
+          "Handle ValueError here. Other types of errors continue to propagate.",
+          "Display \"Invalid price\". Each call writes one line to the output."
+        ],
+        "starter": "try:\n    float(\"nine\")\nexcept TypeError:\n    print(\"Invalid price\")",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Try",
+            "Run float(\"nine\") inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch ValueError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Invalid price” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Try",
+          "Run float(\"five\") inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch ValueError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Invalid price” without quotation marks."
+        ]
+      ],
+      "id": "python-15-07"
+    },
+    {
+      "title": "Unpack a pair",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTry — Run a, b = [1] inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Need two values” without quotation marks.",
+      "answer": "try:\n    a, b = [1]\nexcept ValueError:\n    print(\"Need two values\")",
+      "why": "a, b = [1] raises ValueError. The matching except block handles it and execution can continue. The example prints Need two values.",
+      "rule": "Try",
+      "test": "",
+      "out": "Need two values",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "a, b = [1] raises ValueError. The matching except block handles it and execution can continue.",
+        "Handle ValueError here. Other types of errors continue to propagate.",
+        "Display \"Need two values\". Each call writes one line to the output."
+      ],
+      "starter": "try:\n    a, b = [1]\nexcept IndexError:\n    print(\"Need two values\")",
+      "variation": {
+        "title": "Unpack a pair",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nTry — Run a, b = [3] inside a try block. Keep the failing operation as written.\nHandle — Catch ValueError so the program continues without a traceback.\nPrint — Only the message “Need two values” without quotation marks.",
+        "answer": "try:\n    a, b = [3]\nexcept ValueError:\n    print(\"Need two values\")",
+        "why": "a, b = [3] raises ValueError. The matching except block handles it and execution can continue. The example prints Need two values.",
+        "rule": "Try",
+        "test": "",
+        "out": "Need two values",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "a, b = [3] raises ValueError. The matching except block handles it and execution can continue.",
+          "Handle ValueError here. Other types of errors continue to propagate.",
+          "Display \"Need two values\". Each call writes one line to the output."
+        ],
+        "starter": "try:\n    a, b = [3]\nexcept IndexError:\n    print(\"Need two values\")",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Try",
+            "Run a, b = [3] inside a try block. Keep the failing operation as written."
+          ],
+          [
+            "Handle",
+            "Catch ValueError so the program continues without a traceback."
+          ],
+          [
+            "Print",
+            "Only the message “Need two values” without quotation marks."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Try",
+          "Run a, b = [1] inside a try block. Keep the failing operation as written."
+        ],
+        [
+          "Handle",
+          "Catch ValueError so the program continues without a traceback."
+        ],
+        [
+          "Print",
+          "Only the message “Need two values” without quotation marks."
+        ]
+      ],
+      "id": "python-15-08"
+    },
+    {
+      "title": "Always finish",
+      "prompt": "Try — Convert \"x\" to an integer in a try block.\nHandle — Catch ValueError and print Invalid. Use finally to print Done whether or not conversion succeeds.\nPrint — Each message on its own line, in execution order.",
+      "answer": "try:\n    int(\"x\")\nexcept ValueError:\n    print(\"Invalid\")\nfinally:\n    print(\"Done\")",
+      "why": "finally runs whether the conversion succeeds or fails. The example prints Invalid then Done.",
+      "rule": "Try",
+      "test": "",
+      "out": "Invalid\nDone",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Attempt the indented code and watch for an exception.",
+        "finally runs whether the conversion succeeds or fails.",
+        "Handle ValueError here. Other types of errors continue to propagate.",
+        "Display \"Invalid\". Each call writes one line to the output.",
+        "Always run the following cleanup, even when an exception occurs.",
+        "Display \"Done\". Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Always finish",
+        "prompt": "Try — Convert \"z\" to an integer in a try block.\nHandle — Catch ValueError and print Invalid. Use finally to print Done whether or not conversion succeeds.\nPrint — Each message on its own line, in execution order.",
+        "answer": "try:\n    int(\"z\")\nexcept ValueError:\n    print(\"Invalid\")\nfinally:\n    print(\"Done\")",
+        "why": "finally runs whether the conversion succeeds or fails. The example prints Invalid then Done.",
+        "rule": "Try",
+        "test": "",
+        "out": "Invalid\nDone",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Attempt the indented code and watch for an exception.",
+          "finally runs whether the conversion succeeds or fails.",
+          "Handle ValueError here. Other types of errors continue to propagate.",
+          "Display \"Invalid\". Each call writes one line to the output.",
+          "Always run the following cleanup, even when an exception occurs.",
+          "Display \"Done\". Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Try",
+            "Convert \"z\" to an integer in a try block."
+          ],
+          [
+            "Handle",
+            "Catch ValueError and print Invalid. Use finally to print Done whether or not conversion succeeds."
+          ],
+          [
+            "Print",
+            "Each message on its own line, in execution order."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Try",
+          "Convert \"x\" to an integer in a try block."
+        ],
+        [
+          "Handle",
+          "Catch ValueError and print Invalid. Use finally to print Done whether or not conversion succeeds."
+        ],
+        [
+          "Print",
+          "Each message on its own line, in execution order."
+        ]
+      ],
+      "id": "python-15-09"
+    },
+    {
+      "title": "Reject a negative",
+      "prompt": "Given — age = -1\nTask — If the age is negative, raise ValueError with the message \"Negative age\". Catch that error in the same program.\nPrint — The message carried by the exception, without the error type.",
+      "answer": "age = -1\ntry:\n    if age < 0:\n        raise ValueError(\"Negative age\")\nexcept ValueError as error:\n    print(error)",
+      "why": "raise signals an invalid value. The except block binds the error to a name. The example prints Negative age.",
+      "rule": "Raise",
+      "test": "",
+      "out": "Negative age",
+      "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+      "use": "Turn invalid user input into a clear message without stopping the application.",
+      "lines": [
+        "Store -1 in age. ",
+        "Attempt the indented code and watch for an exception.",
+        "Test age < 0. Run the indented block only when this condition is true.",
+        "Signal an error immediately and transfer control to the matching handler.",
+        "Handle ValueError here. Other types of errors continue to propagate.",
+        "Display error. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Reject a negative",
+        "prompt": "Given — age = -2\nTask — If the age is negative, raise ValueError with the message \"Negative age\". Catch that error in the same program.\nPrint — The message carried by the exception, without the error type.",
+        "answer": "age = -2\ntry:\n    if age < 0:\n        raise ValueError(\"Negative age\")\nexcept ValueError as error:\n    print(error)",
+        "why": "raise signals an invalid value. The except block binds the error to a name. The example prints Negative age.",
+        "rule": "Raise",
+        "test": "",
+        "out": "Negative age",
+        "mistake": "Catch the specific exception raised by the failing operation and indent the recovery step under except.",
+        "use": "Turn invalid user input into a clear message without stopping the application.",
+        "lines": [
+          "Store -2 in age. ",
+          "Attempt the indented code and watch for an exception.",
+          "Test age < 0. Run the indented block only when this condition is true.",
+          "Signal an error immediately and transfer control to the matching handler.",
+          "Handle ValueError here. Other types of errors continue to propagate.",
+          "Display error. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "age = -2"
+          ],
+          [
+            "Task",
+            "If the age is negative, raise ValueError with the message \"Negative age\". Catch that error in the same program."
+          ],
+          [
+            "Print",
+            "The message carried by the exception, without the error type."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "age = -1"
+        ],
+        [
+          "Task",
+          "If the age is negative, raise ValueError with the message \"Negative age\". Catch that error in the same program."
+        ],
+        [
+          "Print",
+          "The message carried by the exception, without the error type."
+        ]
+      ],
+      "id": "python-15-10"
+    }
+  ],
+  "id": "python-15",
+  "version": 1
+}

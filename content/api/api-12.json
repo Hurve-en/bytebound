@@ -1,0 +1,959 @@
+{
+  "name": "Tests & integration",
+  "items": [
+    {
+      "title": "Check that the reply status matches the expected code",
+      "prompt": "Function — Define matches(reply, expected). Use the arguments so it also works with other inputs.\nReturn — True if the response’s status equals the expected number, otherwise False.\nTest — Call matches({'status':200}, 200) and print the returned value once, outside the function.",
+      "answer": "def matches(reply, expected):\n    return reply['status']==expected\n\nprint(matches({'status':200}, 200))",
+      "lines": [
+        "Define matches. Each call supplies values for reply, expected, in that order.",
+        "Compare the actual status to the expected number to produce a test result.",
+        "Separate the function definition from the example call.",
+        "Run matches({'status':200}, 200) and display the returned value. The result here is True."
+      ],
+      "why": "Compare the actual status to the expected number to produce a test result. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "matches({'status':200}, 200)",
+          true
+        ],
+        [
+          "matches({'status':201}, 200)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing matches({'status':200}, 200) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check that the reply status matches the expected code",
+        "prompt": "Function — Define matches(reply, expected). Use the arguments so it also works with other inputs.\nReturn — True if the response’s status equals the expected number, otherwise False.\nTest — Call matches({'status':201}, 200) and print the returned value once, outside the function.",
+        "answer": "def matches(reply, expected):\n    return reply['status']==expected\n\nprint(matches({'status':201}, 200))",
+        "lines": [
+          "Define matches. Each call supplies values for reply, expected, in that order.",
+          "Compare the actual status to the expected number to produce a test result.",
+          "Separate the function definition from the example call.",
+          "Run matches({'status':201}, 200) and display the returned value. The result here is False."
+        ],
+        "why": "Compare the actual status to the expected number to produce a test result. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "matches({'status':201}, 200)",
+            false
+          ],
+          [
+            "matches({'status':200}, 200)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing matches({'status':201}, 200) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "brief": [
+          [
+            "Function",
+            "Define matches(reply, expected). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the response’s status equals the expected number, otherwise False."
+          ],
+          [
+            "Test",
+            "Call matches({'status':201}, 200) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define matches(reply, expected). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the response’s status equals the expected number, otherwise False."
+        ],
+        [
+          "Test",
+          "Call matches({'status':200}, 200) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-01"
+    },
+    {
+      "title": "Check that a response contains status and data",
+      "prompt": "Function — Define shape(reply). Use the arguments so it also works with other inputs.\nReturn — True if the reply contains both \"status\" and \"data\" keys. Extra keys are allowed.\nTest — Call shape({'status':200,'data':[]}) and print the returned value once, outside the function.",
+      "answer": "def shape(reply):\n    return {'status','data'}<=set(reply)\n\nprint(shape({'status':200,'data':[]}))",
+      "lines": [
+        "Define shape. Each call supplies values for reply, in that order.",
+        "A shape test checks field presence without depending on particular data.",
+        "Separate the function definition from the example call.",
+        "Run shape({'status':200,'data':[]}) and display the returned value. The result here is True."
+      ],
+      "why": "A shape test checks field presence without depending on particular data. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "shape({'status':200,'data':[]})",
+          true
+        ],
+        [
+          "shape({'status':200})",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing shape({'status':200,'data':[]}) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check that a response contains status and data",
+        "prompt": "Function — Define shape(reply). Use the arguments so it also works with other inputs.\nReturn — True if the reply contains both \"status\" and \"data\" keys. Extra keys are allowed.\nTest — Call shape({'status':200}) and print the returned value once, outside the function.",
+        "answer": "def shape(reply):\n    return {'status','data'}<=set(reply)\n\nprint(shape({'status':200}))",
+        "lines": [
+          "Define shape. Each call supplies values for reply, in that order.",
+          "A shape test checks field presence without depending on particular data.",
+          "Separate the function definition from the example call.",
+          "Run shape({'status':200}) and display the returned value. The result here is False."
+        ],
+        "why": "A shape test checks field presence without depending on particular data. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "shape({'status':200})",
+            false
+          ],
+          [
+            "shape({'status':200,'data':[]})",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing shape({'status':200}) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "brief": [
+          [
+            "Function",
+            "Define shape(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the reply contains both \"status\" and \"data\" keys. Extra keys are allowed."
+          ],
+          [
+            "Test",
+            "Call shape({'status':200}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define shape(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the reply contains both \"status\" and \"data\" keys. Extra keys are allowed."
+        ],
+        [
+          "Test",
+          "Call shape({'status':200,'data':[]}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-02"
+    },
+    {
+      "title": "Check that a list response has the expected length",
+      "prompt": "Function — Define length(reply, n). Use the arguments so it also works with other inputs.\nReturn — True if the list in the reply’s data field has exactly n elements.\nTest — Call length({'data':[1]}, 1) and print the returned value once, outside the function.",
+      "answer": "def length(reply, n):\n    return len(reply['data'])==n\n\nprint(length({'data':[1]}, 1))",
+      "lines": [
+        "Define length. Each call supplies values for reply, n, in that order.",
+        "Count the returned records rather than the outer fields.",
+        "Separate the function definition from the example call.",
+        "Run length({'data':[1]}, 1) and display the returned value. The result here is True."
+      ],
+      "why": "Count the returned records rather than the outer fields. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "length({'data':[1]}, 1)",
+          true
+        ],
+        [
+          "length({'data':[]}, 3)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing length({'data':[1]}, 1) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check that a list response has the expected length",
+        "prompt": "Function — Define length(reply, n). Use the arguments so it also works with other inputs.\nReturn — True if the list in the reply’s data field has exactly n elements.\nTest — Call length({'data':[]}, 3) and print the returned value once, outside the function.",
+        "answer": "def length(reply, n):\n    return len(reply['data'])==n\n\nprint(length({'data':[]}, 3))",
+        "lines": [
+          "Define length. Each call supplies values for reply, n, in that order.",
+          "Count the returned records rather than the outer fields.",
+          "Separate the function definition from the example call.",
+          "Run length({'data':[]}, 3) and display the returned value. The result here is False."
+        ],
+        "why": "Count the returned records rather than the outer fields. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "length({'data':[]}, 3)",
+            false
+          ],
+          [
+            "length({'data':[1]}, 1)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing length({'data':[]}, 3) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "brief": [
+          [
+            "Function",
+            "Define length(reply, n). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the list in the reply’s data field has exactly n elements."
+          ],
+          [
+            "Test",
+            "Call length({'data':[]}, 3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define length(reply, n). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the list in the reply’s data field has exactly n elements."
+        ],
+        [
+          "Test",
+          "Call length({'data':[1]}, 1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-03"
+    },
+    {
+      "title": "Test whether handle returns 200 for the supplied ID",
+      "prompt": "Function — Define works(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True if calling handle with the supplied task ID produces status 200.\nTest — Call works(1) and print the returned value once, outside the function.",
+      "answer": "def works(task_id):\n    return handle(task_id)['status']==200\n\nprint(works(1))",
+      "lines": [
+        "Define works. Each call supplies values for task_id, in that order.",
+        "Call the handler and inspect its status as a client would.",
+        "Separate the function definition from the example call.",
+        "Run works(1) and display the returned value. The result here is True."
+      ],
+      "why": "Call the handler and inspect its status as a client would. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "works(1)",
+          true
+        ],
+        [
+          "works(9)",
+          false
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing works(1) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Test whether handle returns 200 for the supplied ID",
+        "prompt": "Function — Define works(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True if calling handle with the supplied task ID produces status 200.\nTest — Call works(9) and print the returned value once, outside the function.",
+        "answer": "def works(task_id):\n    return handle(task_id)['status']==200\n\nprint(works(9))",
+        "lines": [
+          "Define works. Each call supplies values for task_id, in that order.",
+          "Call the handler and inspect its status as a client would.",
+          "Separate the function definition from the example call.",
+          "Run works(9) and display the returned value. The result here is False."
+        ],
+        "why": "Call the handler and inspect its status as a client would. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "works(9)",
+            false
+          ],
+          [
+            "works(1)",
+            true
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing works(9) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+        "brief": [
+          [
+            "Function",
+            "Define works(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+          ],
+          [
+            "Return",
+            "True if calling handle with the supplied task ID produces status 200."
+          ],
+          [
+            "Test",
+            "Call works(9) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+      "brief": [
+        [
+          "Function",
+          "Define works(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+        ],
+        [
+          "Return",
+          "True if calling handle with the supplied task ID produces status 200."
+        ],
+        [
+          "Test",
+          "Call works(1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-04"
+    },
+    {
+      "title": "Test that handle returns 404 with empty data",
+      "prompt": "Function — Define missing(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True only if handle returns both status 404 and data equal to None.\nTest — Call missing(9) and print the returned value once, outside the function.",
+      "answer": "def missing(task_id):\n    r=handle(task_id)\n    return r['status']==404 and r['data'] is None\n\nprint(missing(9))",
+      "lines": [
+        "Define missing. Each call supplies values for task_id, in that order.",
+        "Capture one handler response.",
+        "Both the status and missing payload must agree.",
+        "Separate the function definition from the example call.",
+        "Run missing(9) and display the returned value. The result here is True."
+      ],
+      "why": "Both the status and missing payload must agree. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "missing(9)",
+          true
+        ],
+        [
+          "missing(1)",
+          false
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing missing(9) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Test that handle returns 404 with empty data",
+        "prompt": "Function — Define missing(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True only if handle returns both status 404 and data equal to None.\nTest — Call missing(1) and print the returned value once, outside the function.",
+        "answer": "def missing(task_id):\n    r=handle(task_id)\n    return r['status']==404 and r['data'] is None\n\nprint(missing(1))",
+        "lines": [
+          "Define missing. Each call supplies values for task_id, in that order.",
+          "Capture one handler response.",
+          "Both the status and missing payload must agree.",
+          "Separate the function definition from the example call.",
+          "Run missing(1) and display the returned value. The result here is False."
+        ],
+        "why": "Both the status and missing payload must agree. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "missing(1)",
+            false
+          ],
+          [
+            "missing(9)",
+            true
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing missing(1) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+        "brief": [
+          [
+            "Function",
+            "Define missing(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+          ],
+          [
+            "Return",
+            "True only if handle returns both status 404 and data equal to None."
+          ],
+          [
+            "Test",
+            "Call missing(1) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+      "brief": [
+        [
+          "Function",
+          "Define missing(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+        ],
+        [
+          "Return",
+          "True only if handle returns both status 404 and data equal to None."
+        ],
+        [
+          "Test",
+          "Call missing(9) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-05"
+    },
+    {
+      "title": "Check that a known ID returns the expected title via handle",
+      "prompt": "Function — Define named(task_id, expected). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True if the title inside the data record returned by handle matches the expected text exactly.\nTest — Call named(1, 'Git') and print the returned value once, outside the function.",
+      "answer": "def named(task_id, expected):\n    return handle(task_id)['data']['title']==expected\n\nprint(named(1, 'Git'))",
+      "lines": [
+        "Define named. Each call supplies values for task_id, expected, in that order.",
+        "A successful status alone cannot detect the wrong title.",
+        "Separate the function definition from the example call.",
+        "Run named(1, 'Git') and display the returned value. The result here is True."
+      ],
+      "why": "A successful status alone cannot detect the wrong title. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "named(1, 'Git')",
+          true
+        ],
+        [
+          "named(2, 'Git')",
+          false
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing named(1, 'Git') by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check that a known ID returns the expected title via handle",
+        "prompt": "Function — Define named(task_id, expected). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — True if the title inside the data record returned by handle matches the expected text exactly.\nTest — Call named(2, 'Git') and print the returned value once, outside the function.",
+        "answer": "def named(task_id, expected):\n    return handle(task_id)['data']['title']==expected\n\nprint(named(2, 'Git'))",
+        "lines": [
+          "Define named. Each call supplies values for task_id, expected, in that order.",
+          "A successful status alone cannot detect the wrong title.",
+          "Separate the function definition from the example call.",
+          "Run named(2, 'Git') and display the returned value. The result here is False."
+        ],
+        "why": "A successful status alone cannot detect the wrong title. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "named(2, 'Git')",
+            false
+          ],
+          [
+            "named(1, 'Git')",
+            true
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing named(2, 'Git') by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+        "brief": [
+          [
+            "Function",
+            "Define named(task_id, expected). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+          ],
+          [
+            "Return",
+            "True if the title inside the data record returned by handle matches the expected text exactly."
+          ],
+          [
+            "Test",
+            "Call named(2, 'Git') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+      "brief": [
+        [
+          "Function",
+          "Define named(task_id, expected). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+        ],
+        [
+          "Return",
+          "True if the title inside the data record returned by handle matches the expected text exactly."
+        ],
+        [
+          "Test",
+          "Call named(1, 'Git') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-06"
+    },
+    {
+      "title": "Check that all supplied codes are 2xx",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define all_ok(codes). Use the arguments so it also works with other inputs.\nReturn — True if every code is between 200 and 299 inclusive. One failing code makes the result False.\nTest — Call all_ok([200,201,204]) and print the returned value once, outside the function.",
+      "answer": "def all_ok(codes):\n    return all(200<=c<300 for c in codes)\n\nprint(all_ok([200,201,204]))",
+      "lines": [
+        "Define all_ok. Each call supplies values for codes, in that order.",
+        "all stops at the first failing code.",
+        "Separate the function definition from the example call.",
+        "Run all_ok([200,201,204]) and display the returned value. The result here is True."
+      ],
+      "why": "all stops at the first failing code. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "all_ok([200,201,204])",
+          true
+        ],
+        [
+          "all_ok([200,404])",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def all_ok(codes):\n    return any(200<=c<300 for c in codes)\n\nprint(all_ok([200,201,204]))",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Check the value returned by all_ok before printing it.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check that all supplied codes are 2xx",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define all_ok(codes). Use the arguments so it also works with other inputs.\nReturn — True if every code is between 200 and 299 inclusive. One failing code makes the result False.\nTest — Call all_ok([200,404]) and print the returned value once, outside the function.",
+        "answer": "def all_ok(codes):\n    return all(200<=c<300 for c in codes)\n\nprint(all_ok([200,404]))",
+        "lines": [
+          "Define all_ok. Each call supplies values for codes, in that order.",
+          "all stops at the first failing code.",
+          "Separate the function definition from the example call.",
+          "Run all_ok([200,404]) and display the returned value. The result here is False."
+        ],
+        "why": "all stops at the first failing code. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "all_ok([200,404])",
+            false
+          ],
+          [
+            "all_ok([200,201,204])",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def all_ok(codes):\n    return any(200<=c<300 for c in codes)\n\nprint(all_ok([200,404]))",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Check the value returned by all_ok before printing it.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define all_ok(codes). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if every code is between 200 and 299 inclusive. One failing code makes the result False."
+          ],
+          [
+            "Test",
+            "Call all_ok([200,404]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define all_ok(codes). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if every code is between 200 and 299 inclusive. One failing code makes the result False."
+        ],
+        [
+          "Test",
+          "Call all_ok([200,201,204]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-07"
+    },
+    {
+      "title": "Return IDs that fail the handle status 200 test",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define failed(ids). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — A list of IDs for which handle returns a status other than 200. Keep the original order.\nTest — Call failed([1,3,2]) and print the returned value once, outside the function.",
+      "answer": "def failed(ids):\n    return [i for i in ids if handle(i)['status']!=200]\n\nprint(failed([1,3,2]))",
+      "lines": [
+        "Define failed. Each call supplies values for ids, in that order.",
+        "Preserve the failing inputs for a reproducible bug report.",
+        "Separate the function definition from the example call.",
+        "Run failed([1,3,2]) and display the returned value. The result here is [3]."
+      ],
+      "why": "Preserve the failing inputs for a reproducible bug report. The example returns [3].",
+      "out": "[3]",
+      "cases": [
+        [
+          "failed([1,3,2])",
+          [
+            3
+          ]
+        ],
+        [
+          "failed([9,8])",
+          [
+            9,
+            8
+          ]
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+      "starter": "def failed(ids):\n    return [i for i in ids if handle(i)['status']==200]\n\nprint(failed([1,3,2]))",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Check the value returned by failed before printing it.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Return IDs that fail the handle status 200 test",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define failed(ids). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — A list of IDs for which handle returns a status other than 200. Keep the original order.\nTest — Call failed([9,8]) and print the returned value once, outside the function.",
+        "answer": "def failed(ids):\n    return [i for i in ids if handle(i)['status']!=200]\n\nprint(failed([9,8]))",
+        "lines": [
+          "Define failed. Each call supplies values for ids, in that order.",
+          "Preserve the failing inputs for a reproducible bug report.",
+          "Separate the function definition from the example call.",
+          "Run failed([9,8]) and display the returned value. The result here is [9, 8]."
+        ],
+        "why": "Preserve the failing inputs for a reproducible bug report. The example returns [9, 8].",
+        "out": "[9, 8]",
+        "cases": [
+          [
+            "failed([9,8])",
+            [
+              9,
+              8
+            ]
+          ],
+          [
+            "failed([1,3,2])",
+            [
+              3
+            ]
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+        "starter": "def failed(ids):\n    return [i for i in ids if handle(i)['status']==200]\n\nprint(failed([9,8]))",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Check the value returned by failed before printing it.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define failed(ids). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+          ],
+          [
+            "Return",
+            "A list of IDs for which handle returns a status other than 200. Keep the original order."
+          ],
+          [
+            "Test",
+            "Call failed([9,8]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define failed(ids). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+        ],
+        [
+          "Return",
+          "A list of IDs for which handle returns a status other than 200. Keep the original order."
+        ],
+        [
+          "Test",
+          "Call failed([1,3,2]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-08"
+    },
+    {
+      "title": "Check if a JSON encode and decode preserves the original value",
+      "prompt": "Function — Define roundtrip(value). Use the arguments so it also works with other inputs.\nReturn — True if encoding the input to JSON and decoding it again produces a value equal to the original. Compare the two Python values.\nTest — Call roundtrip({'done':True}) and print the returned value once, outside the function.",
+      "answer": "import json\ndef roundtrip(value):\n    return json.loads(json.dumps(value))==value\n\nprint(roundtrip({'done':True}))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define roundtrip. Each call supplies values for value, in that order.",
+        "A tuple becomes a JSON array and decodes as a list, so some Python types do change.",
+        "Separate the function definition from the example call.",
+        "Run roundtrip({'done':True}) and display the returned value. The result here is True."
+      ],
+      "why": "A tuple becomes a JSON array and decodes as a list, so some Python types do change. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "roundtrip({'done':True})",
+          true
+        ],
+        [
+          "roundtrip((1,2))",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing roundtrip({'done':True}) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Check if a JSON encode and decode preserves the original value",
+        "prompt": "Function — Define roundtrip(value). Use the arguments so it also works with other inputs.\nReturn — True if encoding the input to JSON and decoding it again produces a value equal to the original. Compare the two Python values.\nTest — Call roundtrip((1,2)) and print the returned value once, outside the function.",
+        "answer": "import json\ndef roundtrip(value):\n    return json.loads(json.dumps(value))==value\n\nprint(roundtrip((1,2)))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define roundtrip. Each call supplies values for value, in that order.",
+          "A tuple becomes a JSON array and decodes as a list, so some Python types do change.",
+          "Separate the function definition from the example call.",
+          "Run roundtrip((1,2)) and display the returned value. The result here is False."
+        ],
+        "why": "A tuple becomes a JSON array and decodes as a list, so some Python types do change. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "roundtrip((1,2))",
+            false
+          ],
+          [
+            "roundtrip({'done':True})",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing roundtrip((1,2)) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "brief": [
+          [
+            "Function",
+            "Define roundtrip(value). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if encoding the input to JSON and decoding it again produces a value equal to the original. Compare the two Python values."
+          ],
+          [
+            "Test",
+            "Call roundtrip((1,2)) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define roundtrip(value). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if encoding the input to JSON and decoding it again produces a value equal to the original. Compare the two Python values."
+        ],
+        [
+          "Test",
+          "Call roundtrip({'done':True}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-09"
+    },
+    {
+      "title": "Use handle to return the title for 200 and Missing for 404",
+      "prompt": "Function — Define client(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — The task title inside data when handle returns 200. For status 404 return \"Missing\".\nTest — Call client(2) and print the returned value once, outside the function.",
+      "answer": "def client(task_id):\n    r=handle(task_id)\n    return r['data']['title'] if r['status']==200 else 'Missing'\n\nprint(client(2))",
+      "lines": [
+        "Define client. Each call supplies values for task_id, in that order.",
+        "Ask the handler for a record and keep the response.",
+        "The integration test covers the complete route from ID to display text, including a missing record.",
+        "Separate the function definition from the example call.",
+        "Run client(2) and display the returned value. The result here is CSS."
+      ],
+      "why": "The integration test covers the complete route from ID to display text, including a missing record. The example returns CSS.",
+      "out": "CSS",
+      "cases": [
+        [
+          "client(2)",
+          "CSS"
+        ],
+        [
+          "client(42)",
+          "Missing"
+        ]
+      ],
+      "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+      "rule": "FunctionDef",
+      "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+      "starter": "",
+      "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing client(2) by hand.",
+      "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+      "variation": {
+        "title": "Use handle to return the title for 200 and Missing for 404",
+        "prompt": "Function — Define client(task_id). Use the arguments so it also works with other inputs.\nProvided — The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.\nReturn — The task title inside data when handle returns 200. For status 404 return \"Missing\".\nTest — Call client(42) and print the returned value once, outside the function.",
+        "answer": "def client(task_id):\n    r=handle(task_id)\n    return r['data']['title'] if r['status']==200 else 'Missing'\n\nprint(client(42))",
+        "lines": [
+          "Define client. Each call supplies values for task_id, in that order.",
+          "Ask the handler for a record and keep the response.",
+          "The integration test covers the complete route from ID to display text, including a missing record.",
+          "Separate the function definition from the example call.",
+          "Run client(42) and display the returned value. The result here is Missing."
+        ],
+        "why": "The integration test covers the complete route from ID to display text, including a missing record. The example returns Missing.",
+        "out": "Missing",
+        "cases": [
+          [
+            "client(42)",
+            "Missing"
+          ],
+          [
+            "client(2)",
+            "CSS"
+          ]
+        ],
+        "test": "any(isinstance(n, __import__('ast').Call) and getattr(n.func,'id','')=='handle' for n in __import__('ast').walk(tree))",
+        "rule": "FunctionDef",
+        "setup": "def send(method,path,body=None,timeout=3):\n    data={'/tasks/1':{'id':1,'title':'Git'},'/tasks/2':{'id':2,'title':'CSS'}}\n    if method=='POST' and path=='/tasks':\n        return {'status':201,'data':body,'next':None}\n    if path in ['/tasks','/tasks?page=2']:\n        first=path=='/tasks'\n        return {'status':200,'data':[data['/tasks/1' if first else '/tasks/2']],'next':'/tasks?page=2' if first else None}\n    return {'status':200 if path in data else 404,'data':data.get(path),'next':None}\ndef handle(task_id):return send('GET','/tasks/'+str(task_id))",
+        "starter": "",
+        "mistake": "Compare actual values to the contract. Include a failing example so a test that always passes cannot hide a regression. Try tracing client(42) by hand.",
+        "use": "Turn API expectations into small repeatable tests. A failing case shows exactly which part of the client or handler needs attention.",
+        "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+        "brief": [
+          [
+            "Function",
+            "Define client(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Provided",
+            "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+          ],
+          [
+            "Return",
+            "The task title inside data when handle returns 200. For status 404 return \"Missing\"."
+          ],
+          [
+            "Test",
+            "Call client(42) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "service": "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None.",
+      "brief": [
+        [
+          "Function",
+          "Define client(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Provided",
+          "The quiz supplies handle(task_id). IDs 1 and 2 return status 200 and a data record titled Git or CSS. Other IDs return 404 with data set to None."
+        ],
+        [
+          "Return",
+          "The task title inside data when handle returns 200. For status 404 return \"Missing\"."
+        ],
+        [
+          "Test",
+          "Call client(2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-12-10"
+    }
+  ],
+  "id": "api-12",
+  "version": 1
+}

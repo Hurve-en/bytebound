@@ -1,0 +1,615 @@
+{
+  "name": "Tuples",
+  "items": [
+    {
+      "title": "Make a pair",
+      "prompt": "Given — The coordinates are x = 3 and y = 5.\nTask — Build a two-item tuple. Put x first and y second.\nPrint — the tuple.",
+      "answer": "point = (3, 5)\nprint(point)",
+      "why": "Commas create the tuple. The example prints (3, 5).",
+      "rule": "Tuple",
+      "test": "",
+      "out": "(3, 5)",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Store (3, 5) in point. Commas create the tuple.",
+        "Display point. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Make a pair",
+        "prompt": "Given — The coordinates are x = 8 and y = 5.\nTask — Build a two-item tuple. Put x first and y second.\nPrint — the tuple.",
+        "answer": "point = (8, 5)\nprint(point)",
+        "why": "Commas create the tuple. The example prints (8, 5).",
+        "rule": "Tuple",
+        "test": "",
+        "out": "(8, 5)",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Store (8, 5) in point. Commas create the tuple.",
+          "Display point. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The coordinates are x = 8 and y = 5."
+          ],
+          [
+            "Task",
+            "Build a two-item tuple. Put x first and y second."
+          ],
+          [
+            "Print",
+            "the tuple."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The coordinates are x = 3 and y = 5."
+        ],
+        [
+          "Task",
+          "Build a two-item tuple. Put x first and y second."
+        ],
+        [
+          "Print",
+          "the tuple."
+        ]
+      ],
+      "id": "python-06-01"
+    },
+    {
+      "title": "One item",
+      "prompt": "Given — One number, 7.\nTask — Create a tuple containing just that number. The result must still be a tuple.\nPrint — the one-item tuple.",
+      "answer": "unit = (7,)\nprint(unit)",
+      "why": "The trailing comma distinguishes a tuple from a grouped number. The example prints (7,).",
+      "rule": "Tuple",
+      "test": "",
+      "out": "(7,)",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Store (7,) in unit. The trailing comma distinguishes a tuple from a grouped number.",
+        "Display unit. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "One item",
+        "prompt": "Given — One number, 12.\nTask — Create a tuple containing just that number. The result must still be a tuple.\nPrint — the one-item tuple.",
+        "answer": "unit = (12,)\nprint(unit)",
+        "why": "The trailing comma distinguishes a tuple from a grouped number. The example prints (12,).",
+        "rule": "Tuple",
+        "test": "",
+        "out": "(12,)",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Store (12,) in unit. The trailing comma distinguishes a tuple from a grouped number.",
+          "Display unit. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "One number, 12."
+          ],
+          [
+            "Task",
+            "Create a tuple containing just that number. The result must still be a tuple."
+          ],
+          [
+            "Print",
+            "the one-item tuple."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "One number, 7."
+        ],
+        [
+          "Task",
+          "Create a tuple containing just that number. The result must still be a tuple."
+        ],
+        [
+          "Print",
+          "the one-item tuple."
+        ]
+      ],
+      "id": "python-06-02"
+    },
+    {
+      "title": "Pick a coordinate",
+      "prompt": "Given — The coordinate pair (10, 20).\nTask — Read the second coordinate using its index.\nPrint — only the second value.",
+      "answer": "point = (10, 20)\nprint(point[1])",
+      "why": "Tuple indexes start at zero. The example prints 20.",
+      "rule": "Subscript",
+      "test": "",
+      "out": "20",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Store (10, 20) in point. ",
+        "Display point[1]. Tuple indexes start at zero."
+      ],
+      "variation": {
+        "title": "Pick a coordinate",
+        "prompt": "Given — The coordinate pair (10, 22).\nTask — Read the second coordinate using its index.\nPrint — only the second value.",
+        "answer": "point = (10, 22)\nprint(point[1])",
+        "why": "Tuple indexes start at zero. The example prints 22.",
+        "rule": "Subscript",
+        "test": "",
+        "out": "22",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Store (10, 22) in point. ",
+          "Display point[1]. Tuple indexes start at zero."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The coordinate pair (10, 22)."
+          ],
+          [
+            "Task",
+            "Read the second coordinate using its index."
+          ],
+          [
+            "Print",
+            "only the second value."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The coordinate pair (10, 20)."
+        ],
+        [
+          "Task",
+          "Read the second coordinate using its index."
+        ],
+        [
+          "Print",
+          "only the second value."
+        ]
+      ],
+      "id": "python-06-03"
+    },
+    {
+      "title": "Unpack values",
+      "prompt": "Given — The pair (8, 9).\nTask — Unpack the two values into x and y. Add the two variables.\nPrint — the sum.",
+      "answer": "x, y = (8, 9)\nprint(x + y)",
+      "why": "Unpacking assigns the values in order. The example prints 17.",
+      "rule": "Tuple",
+      "test": "",
+      "out": "17",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Evaluate the right side first, then unpack the items into x, y in order.",
+        "Display x + y. Unpacking assigns the values in order."
+      ],
+      "variation": {
+        "title": "Unpack values",
+        "prompt": "Given — The pair (12, 9).\nTask — Unpack the two values into x and y. Add the two variables.\nPrint — the sum.",
+        "answer": "x, y = (12, 9)\nprint(x + y)",
+        "why": "Unpacking assigns the values in order. The example prints 21.",
+        "rule": "Tuple",
+        "test": "",
+        "out": "21",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Evaluate the right side first, then unpack the items into x, y in order.",
+          "Display x + y. Unpacking assigns the values in order."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The pair (12, 9)."
+          ],
+          [
+            "Task",
+            "Unpack the two values into x and y. Add the two variables."
+          ],
+          [
+            "Print",
+            "the sum."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The pair (8, 9)."
+        ],
+        [
+          "Task",
+          "Unpack the two values into x and y. Add the two variables."
+        ],
+        [
+          "Print",
+          "the sum."
+        ]
+      ],
+      "id": "python-06-04"
+    },
+    {
+      "title": "Swap names",
+      "prompt": "Given — a starts at 1 and b starts at 2.\nTask — Use tuple unpacking to exchange the two values without losing either one.\nPrint — the new a followed by the new b, with one space between them.",
+      "answer": "a, b = 1, 2\na, b = b, a\nprint(a, b)",
+      "why": "Python reads both right-side values before assigning them. The example prints 2 1.",
+      "rule": "Tuple",
+      "test": "",
+      "out": "2 1",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Evaluate the right side first, then unpack the items into a, b in order.",
+        "Evaluate the right side first, then unpack the items into a, b in order.",
+        "Display a, b. Multiple arguments print with a space between them. Each call ends the line."
+      ],
+      "variation": {
+        "title": "Swap names",
+        "prompt": "Given — a starts at 9 and b starts at 2.\nTask — Use tuple unpacking to exchange the two values without losing either one.\nPrint — the new a followed by the new b, with one space between them.",
+        "answer": "a, b = 9, 2\na, b = b, a\nprint(a, b)",
+        "why": "Python reads both right-side values before assigning them. The example prints 2 9.",
+        "rule": "Tuple",
+        "test": "",
+        "out": "2 9",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Evaluate the right side first, then unpack the items into a, b in order.",
+          "Evaluate the right side first, then unpack the items into a, b in order.",
+          "Display a, b. Multiple arguments print with a space between them. Each call ends the line."
+        ],
+        "brief": [
+          [
+            "Given",
+            "a starts at 9 and b starts at 2."
+          ],
+          [
+            "Task",
+            "Use tuple unpacking to exchange the two values without losing either one."
+          ],
+          [
+            "Print",
+            "the new a followed by the new b, with one space between them."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "a starts at 1 and b starts at 2."
+        ],
+        [
+          "Task",
+          "Use tuple unpacking to exchange the two values without losing either one."
+        ],
+        [
+          "Print",
+          "the new a followed by the new b, with one space between them."
+        ]
+      ],
+      "id": "python-06-05"
+    },
+    {
+      "title": "Count repeats",
+      "prompt": "Given — The tuple (5, 2, 5).\nTask — Count how many times the number 5 occurs in this tuple.\nPrint — the count as an integer.",
+      "answer": "items = (5, 2, 5)\nprint(items.count(5))",
+      "why": "count looks for matching values. The example prints 2.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "2",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Store (5, 2, 5) in items. ",
+        "Display items.count(5). count looks for matching values."
+      ],
+      "variation": {
+        "title": "Count repeats",
+        "prompt": "Given — The tuple (5, 5, 5).\nTask — Count how many times the number 5 occurs in this tuple.\nPrint — the count as an integer.",
+        "answer": "items = (5, 5, 5)\nprint(items.count(5))",
+        "why": "count looks for matching values. The example prints 3.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "3",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Store (5, 5, 5) in items. ",
+          "Display items.count(5). count looks for matching values."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The tuple (5, 5, 5)."
+          ],
+          [
+            "Task",
+            "Count how many times the number 5 occurs in this tuple."
+          ],
+          [
+            "Print",
+            "the count as an integer."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The tuple (5, 2, 5)."
+        ],
+        [
+          "Task",
+          "Count how many times the number 5 occurs in this tuple."
+        ],
+        [
+          "Print",
+          "the count as an integer."
+        ]
+      ],
+      "id": "python-06-06"
+    },
+    {
+      "title": "Find an index",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The tuple (\"GET\", \"POST\").\nTask — Find the position of \"POST\" using the tuple’s index method. Start counting at zero.\nPrint — the position only.",
+      "answer": "verbs = (\"GET\", \"POST\")\nprint(verbs.index(\"POST\"))",
+      "why": "index returns the first matching position. The example prints 1.",
+      "rule": "Attribute",
+      "test": "",
+      "out": "1",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Store (\"GET\", \"POST\") in verbs. ",
+        "Display verbs.index(\"POST\"). index returns the first matching position."
+      ],
+      "starter": "verbs = (\"GET\", \"POST\")\nprint(verbs.index(\"GET\"))",
+      "variation": {
+        "title": "Find an index",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The tuple (\"GET\", \"PATCH\").\nTask — Find the position of \"PATCH\" using the tuple’s index method. Start counting at zero.\nPrint — the position only.",
+        "answer": "verbs = (\"GET\", \"PATCH\")\nprint(verbs.index(\"PATCH\"))",
+        "why": "index returns the first matching position. The example prints 1.",
+        "rule": "Attribute",
+        "test": "",
+        "out": "1",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Store (\"GET\", \"PATCH\") in verbs. ",
+          "Display verbs.index(\"PATCH\"). index returns the first matching position."
+        ],
+        "starter": "verbs = (\"GET\", \"PATCH\")\nprint(verbs.index(\"GET\"))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The tuple (\"GET\", \"PATCH\")."
+          ],
+          [
+            "Task",
+            "Find the position of \"PATCH\" using the tuple’s index method. Start counting at zero."
+          ],
+          [
+            "Print",
+            "the position only."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The tuple (\"GET\", \"POST\")."
+        ],
+        [
+          "Task",
+          "Find the position of \"POST\" using the tuple’s index method. Start counting at zero."
+        ],
+        [
+          "Print",
+          "the position only."
+        ]
+      ],
+      "id": "python-06-07"
+    },
+    {
+      "title": "Combine tuples",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The tuples (1, 2) and (3, 4).\nTask — Join the tuples end to end. Keep all four numbers at the same level.\nPrint — one combined tuple.",
+      "answer": "print((1, 2) + (3, 4))",
+      "why": "Addition creates a new tuple. The example prints (1, 2, 3, 4).",
+      "rule": "Tuple",
+      "test": "",
+      "out": "(1, 2, 3, 4)",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Display (1, 2) + (3, 4). Addition creates a new tuple."
+      ],
+      "starter": "print((3, 4) + (1, 2))",
+      "variation": {
+        "title": "Combine tuples",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nGiven — The tuples (1, 2) and (3, 6).\nTask — Join the tuples end to end. Keep all four numbers at the same level.\nPrint — one combined tuple.",
+        "answer": "print((1, 2) + (3, 6))",
+        "why": "Addition creates a new tuple. The example prints (1, 2, 3, 6).",
+        "rule": "Tuple",
+        "test": "",
+        "out": "(1, 2, 3, 6)",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Display (1, 2) + (3, 6). Addition creates a new tuple."
+        ],
+        "starter": "print((3, 6) + (1, 2))",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Given",
+            "The tuples (1, 2) and (3, 6)."
+          ],
+          [
+            "Task",
+            "Join the tuples end to end. Keep all four numbers at the same level."
+          ],
+          [
+            "Print",
+            "one combined tuple."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Given",
+          "The tuples (1, 2) and (3, 4)."
+        ],
+        [
+          "Task",
+          "Join the tuples end to end. Keep all four numbers at the same level."
+        ],
+        [
+          "Print",
+          "one combined tuple."
+        ]
+      ],
+      "id": "python-06-08"
+    },
+    {
+      "title": "Convert a list",
+      "prompt": "Given — The list [4, 8].\nTask — Convert the list to a tuple. Keep the item order unchanged.\nPrint — the new tuple.",
+      "answer": "print(tuple([4, 8]))",
+      "why": "tuple consumes the list in order. The example prints (4, 8).",
+      "rule": "List",
+      "test": "",
+      "out": "(4, 8)",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Display tuple([4, 8]). tuple consumes the list in order."
+      ],
+      "variation": {
+        "title": "Convert a list",
+        "prompt": "Given — The list [4, 16].\nTask — Convert the list to a tuple. Keep the item order unchanged.\nPrint — the new tuple.",
+        "answer": "print(tuple([4, 16]))",
+        "why": "tuple consumes the list in order. The example prints (4, 16).",
+        "rule": "List",
+        "test": "",
+        "out": "(4, 16)",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Display tuple([4, 16]). tuple consumes the list in order."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The list [4, 16]."
+          ],
+          [
+            "Task",
+            "Convert the list to a tuple. Keep the item order unchanged."
+          ],
+          [
+            "Print",
+            "the new tuple."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The list [4, 8]."
+        ],
+        [
+          "Task",
+          "Convert the list to a tuple. Keep the item order unchanged."
+        ],
+        [
+          "Print",
+          "the new tuple."
+        ]
+      ],
+      "id": "python-06-09"
+    },
+    {
+      "title": "Collect the rest",
+      "prompt": "Given — The tuple (1, 2, 3, 4).\nTask — Use starred unpacking. Save the first number in first and collect all remaining numbers in rest.\nPrint — only rest as a list.",
+      "answer": "first, *rest = (1, 2, 3, 4)\nprint(rest)",
+      "why": "A starred target collects remaining elements in a list. The example prints [2, 3, 4].",
+      "rule": "Starred",
+      "test": "",
+      "out": "[2, 3, 4]",
+      "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+      "use": "Return a status and a payload together from a helper.",
+      "lines": [
+        "Evaluate the right side first, then unpack the items into first, *rest in order.",
+        "Display rest. Each call writes one line to the output."
+      ],
+      "variation": {
+        "title": "Collect the rest",
+        "prompt": "Given — The tuple (1, 2, 3, 5).\nTask — Use starred unpacking. Save the first number in first and collect all remaining numbers in rest.\nPrint — only rest as a list.",
+        "answer": "first, *rest = (1, 2, 3, 5)\nprint(rest)",
+        "why": "A starred target collects remaining elements in a list. The example prints [2, 3, 5].",
+        "rule": "Starred",
+        "test": "",
+        "out": "[2, 3, 5]",
+        "mistake": "A comma creates a tuple. Unpacking needs one target per item unless you use a starred target.",
+        "use": "Return a status and a payload together from a helper.",
+        "lines": [
+          "Evaluate the right side first, then unpack the items into first, *rest in order.",
+          "Display rest. Each call writes one line to the output."
+        ],
+        "brief": [
+          [
+            "Given",
+            "The tuple (1, 2, 3, 5)."
+          ],
+          [
+            "Task",
+            "Use starred unpacking. Save the first number in first and collect all remaining numbers in rest."
+          ],
+          [
+            "Print",
+            "only rest as a list."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Given",
+          "The tuple (1, 2, 3, 4)."
+        ],
+        [
+          "Task",
+          "Use starred unpacking. Save the first number in first and collect all remaining numbers in rest."
+        ],
+        [
+          "Print",
+          "only rest as a list."
+        ]
+      ],
+      "id": "python-06-10"
+    }
+  ],
+  "id": "python-06",
+  "version": 1
+}

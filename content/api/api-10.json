@@ -1,0 +1,1007 @@
+{
+  "name": "Endpoint handlers",
+  "items": [
+    {
+      "title": "Return a greeting dictionary with message set to Hello plus a space and the name",
+      "prompt": "Function — Define hello(name). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"message\". Its value is Hello followed by a space and the given name.\nTest — Call hello('Ana') and print the returned value once, outside the function.",
+      "answer": "def hello(name):\n    return {'message':'Hello '+name}\n\nprint(hello('Ana'))",
+      "lines": [
+        "Define hello. Each call supplies values for name, in that order.",
+        "Store the greeting under a predictable key for the UI.",
+        "Separate the function definition from the example call.",
+        "Run hello('Ana') and display the returned value. The result here is {'message': 'Hello Ana'}."
+      ],
+      "why": "Store the greeting under a predictable key for the UI. The example returns {'message': 'Hello Ana'}.",
+      "out": "{'message': 'Hello Ana'}",
+      "cases": [
+        [
+          "hello('Ana')",
+          {
+            "message": "Hello Ana"
+          }
+        ],
+        [
+          "hello('Leo')",
+          {
+            "message": "Hello Leo"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing hello('Ana') by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return a greeting dictionary with message set to Hello plus a space and the name",
+        "prompt": "Function — Define hello(name). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one key \"message\". Its value is Hello followed by a space and the given name.\nTest — Call hello('Leo') and print the returned value once, outside the function.",
+        "answer": "def hello(name):\n    return {'message':'Hello '+name}\n\nprint(hello('Leo'))",
+        "lines": [
+          "Define hello. Each call supplies values for name, in that order.",
+          "Store the greeting under a predictable key for the UI.",
+          "Separate the function definition from the example call.",
+          "Run hello('Leo') and display the returned value. The result here is {'message': 'Hello Leo'}."
+        ],
+        "why": "Store the greeting under a predictable key for the UI. The example returns {'message': 'Hello Leo'}.",
+        "out": "{'message': 'Hello Leo'}",
+        "cases": [
+          [
+            "hello('Leo')",
+            {
+              "message": "Hello Leo"
+            }
+          ],
+          [
+            "hello('Ana')",
+            {
+              "message": "Hello Ana"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing hello('Leo') by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define hello(name). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with one key \"message\". Its value is Hello followed by a space and the given name."
+          ],
+          [
+            "Test",
+            "Call hello('Leo') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define hello(name). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with one key \"message\". Its value is Hello followed by a space and the given name."
+        ],
+        [
+          "Test",
+          "Call hello('Ana') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-01"
+    },
+    {
+      "title": "Return [200, rows] for a collection",
+      "prompt": "Function — Define index(rows). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing status 200 and the supplied rows, even if the list is empty.\nTest — Call index([1,2]) and print the returned value once, outside the function.",
+      "answer": "def index(rows):\n    return [200,rows]\n\nprint(index([1,2]))",
+      "lines": [
+        "Define index. Each call supplies values for rows, in that order.",
+        "An empty collection is still a successful lookup.",
+        "Separate the function definition from the example call.",
+        "Run index([1,2]) and display the returned value. The result here is [200, [1, 2]]."
+      ],
+      "why": "An empty collection is still a successful lookup. The example returns [200, [1, 2]].",
+      "out": "[200, [1, 2]]",
+      "cases": [
+        [
+          "index([1,2])",
+          [
+            200,
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          "index([])",
+          [
+            200,
+            []
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing index([1,2]) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return [200, rows] for a collection",
+        "prompt": "Function — Define index(rows). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing status 200 and the supplied rows, even if the list is empty.\nTest — Call index([]) and print the returned value once, outside the function.",
+        "answer": "def index(rows):\n    return [200,rows]\n\nprint(index([]))",
+        "lines": [
+          "Define index. Each call supplies values for rows, in that order.",
+          "An empty collection is still a successful lookup.",
+          "Separate the function definition from the example call.",
+          "Run index([]) and display the returned value. The result here is [200, []]."
+        ],
+        "why": "An empty collection is still a successful lookup. The example returns [200, []].",
+        "out": "[200, []]",
+        "cases": [
+          [
+            "index([])",
+            [
+              200,
+              []
+            ]
+          ],
+          [
+            "index([1,2])",
+            [
+              200,
+              [
+                1,
+                2
+              ]
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing index([]) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define index(rows). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list containing status 200 and the supplied rows, even if the list is empty."
+          ],
+          [
+            "Test",
+            "Call index([]) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define index(rows). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list containing status 200 and the supplied rows, even if the list is empty."
+        ],
+        [
+          "Test",
+          "Call index([1,2]) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-02"
+    },
+    {
+      "title": "Return [201, body] for a newly created resource",
+      "prompt": "Function — Define create(body). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing status 201 and the submitted dictionary unchanged.\nTest — Call create({'title':'Git'}) and print the returned value once, outside the function.",
+      "answer": "def create(body):\n    return [201,body]\n\nprint(create({'title':'Git'}))",
+      "lines": [
+        "Define create. Each call supplies values for body, in that order.",
+        "201 signals creation and the body identifies what was created.",
+        "Separate the function definition from the example call.",
+        "Run create({'title':'Git'}) and display the returned value. The result here is [201, {'title': 'Git'}]."
+      ],
+      "why": "201 signals creation and the body identifies what was created. The example returns [201, {'title': 'Git'}].",
+      "out": "[201, {'title': 'Git'}]",
+      "cases": [
+        [
+          "create({'title':'Git'})",
+          [
+            201,
+            {
+              "title": "Git"
+            }
+          ]
+        ],
+        [
+          "create({'title':'CSS'})",
+          [
+            201,
+            {
+              "title": "CSS"
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing create({'title':'Git'}) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return [201, body] for a newly created resource",
+        "prompt": "Function — Define create(body). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing status 201 and the submitted dictionary unchanged.\nTest — Call create({'title':'CSS'}) and print the returned value once, outside the function.",
+        "answer": "def create(body):\n    return [201,body]\n\nprint(create({'title':'CSS'}))",
+        "lines": [
+          "Define create. Each call supplies values for body, in that order.",
+          "201 signals creation and the body identifies what was created.",
+          "Separate the function definition from the example call.",
+          "Run create({'title':'CSS'}) and display the returned value. The result here is [201, {'title': 'CSS'}]."
+        ],
+        "why": "201 signals creation and the body identifies what was created. The example returns [201, {'title': 'CSS'}].",
+        "out": "[201, {'title': 'CSS'}]",
+        "cases": [
+          [
+            "create({'title':'CSS'})",
+            [
+              201,
+              {
+                "title": "CSS"
+              }
+            ]
+          ],
+          [
+            "create({'title':'Git'})",
+            [
+              201,
+              {
+                "title": "Git"
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing create({'title':'CSS'}) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define create(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list containing status 201 and the submitted dictionary unchanged."
+          ],
+          [
+            "Test",
+            "Call create({'title':'CSS'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define create(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list containing status 201 and the submitted dictionary unchanged."
+        ],
+        [
+          "Test",
+          "Call create({'title':'Git'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-03"
+    },
+    {
+      "title": "Return [204, None] if deleted and [404, None] otherwise",
+      "prompt": "Function — Define delete(found). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing the status and None. Use 204 for a successful deletion and 404 for a missing task.\nTest — Call delete(True) and print the returned value once, outside the function.",
+      "answer": "def delete(found):\n    return [204 if found else 404,None]\n\nprint(delete(True))",
+      "lines": [
+        "Define delete. Each call supplies values for found, in that order.",
+        "Choose the status from the lookup result and omit the body.",
+        "Separate the function definition from the example call.",
+        "Run delete(True) and display the returned value. The result here is [204, None]."
+      ],
+      "why": "Choose the status from the lookup result and omit the body. The example returns [204, None].",
+      "out": "[204, None]",
+      "cases": [
+        [
+          "delete(True)",
+          [
+            204,
+            null
+          ]
+        ],
+        [
+          "delete(False)",
+          [
+            404,
+            null
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing delete(True) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return [204, None] if deleted and [404, None] otherwise",
+        "prompt": "Function — Define delete(found). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing the status and None. Use 204 for a successful deletion and 404 for a missing task.\nTest — Call delete(False) and print the returned value once, outside the function.",
+        "answer": "def delete(found):\n    return [204 if found else 404,None]\n\nprint(delete(False))",
+        "lines": [
+          "Define delete. Each call supplies values for found, in that order.",
+          "Choose the status from the lookup result and omit the body.",
+          "Separate the function definition from the example call.",
+          "Run delete(False) and display the returned value. The result here is [404, None]."
+        ],
+        "why": "Choose the status from the lookup result and omit the body. The example returns [404, None].",
+        "out": "[404, None]",
+        "cases": [
+          [
+            "delete(False)",
+            [
+              404,
+              null
+            ]
+          ],
+          [
+            "delete(True)",
+            [
+              204,
+              null
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing delete(False) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define delete(found). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list containing the status and None. Use 204 for a successful deletion and 404 for a missing task."
+          ],
+          [
+            "Test",
+            "Call delete(False) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define delete(found). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list containing the status and None. Use 204 for a successful deletion and 404 for a missing task."
+        ],
+        [
+          "Test",
+          "Call delete(True) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-04"
+    },
+    {
+      "title": "Look up a numeric ID in a dictionary or return None",
+      "prompt": "Function — Define find(store, key). Use the arguments so it also works with other inputs.\nReturn — The record stored under the supplied numeric key, or None if the key is absent.\nTest — Call find({1:'Git'}, 1) and print the returned value once, outside the function.",
+      "answer": "def find(store, key):\n    return store.get(key)\n\nprint(find({1:'Git'}, 1))",
+      "lines": [
+        "Define find. Each call supplies values for store, key, in that order.",
+        "get lets a missing key produce an explicit empty result.",
+        "Separate the function definition from the example call.",
+        "Run find({1:'Git'}, 1) and display the returned value. The result here is Git."
+      ],
+      "why": "get lets a missing key produce an explicit empty result. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "find({1:'Git'}, 1)",
+          "Git"
+        ],
+        [
+          "find({}, 4)",
+          null
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing find({1:'Git'}, 1) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Look up a numeric ID in a dictionary or return None",
+        "prompt": "Function — Define find(store, key). Use the arguments so it also works with other inputs.\nReturn — The record stored under the supplied numeric key, or None if the key is absent.\nTest — Call find({}, 4) and print the returned value once, outside the function.",
+        "answer": "def find(store, key):\n    return store.get(key)\n\nprint(find({}, 4))",
+        "lines": [
+          "Define find. Each call supplies values for store, key, in that order.",
+          "get lets a missing key produce an explicit empty result.",
+          "Separate the function definition from the example call.",
+          "Run find({}, 4) and display the returned value. The result here is None."
+        ],
+        "why": "get lets a missing key produce an explicit empty result. The example returns None.",
+        "out": "None",
+        "cases": [
+          [
+            "find({}, 4)",
+            null
+          ],
+          [
+            "find({1:'Git'}, 1)",
+            "Git"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing find({}, 4) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define find(store, key). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The record stored under the supplied numeric key, or None if the key is absent."
+          ],
+          [
+            "Test",
+            "Call find({}, 4) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define find(store, key). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The record stored under the supplied numeric key, or None if the key is absent."
+        ],
+        [
+          "Test",
+          "Call find({1:'Git'}, 1) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-05"
+    },
+    {
+      "title": "Return only id and title from a record",
+      "prompt": "Function — Define public(task). Use the arguments so it also works with other inputs.\nReturn — A new dictionary with just \"id\" and \"title\", in that order. Leave out all other fields.\nTest — Call public({'id':1,'title':'Git','note':'draft'}) and print the returned value once, outside the function.",
+      "answer": "def public(task):\n    return {'id':task['id'],'title':task['title']}\n\nprint(public({'id':1,'title':'Git','note':'draft'}))",
+      "lines": [
+        "Define public. Each call supplies values for task, in that order.",
+        "Selecting named fields keeps internal notes out of the response.",
+        "Separate the function definition from the example call.",
+        "Run public({'id':1,'title':'Git','note':'draft'}) and display the returned value. The result here is {'id': 1, 'title': 'Git'}."
+      ],
+      "why": "Selecting named fields keeps internal notes out of the response. The example returns {'id': 1, 'title': 'Git'}.",
+      "out": "{'id': 1, 'title': 'Git'}",
+      "cases": [
+        [
+          "public({'id':1,'title':'Git','note':'draft'})",
+          {
+            "id": 1,
+            "title": "Git"
+          }
+        ],
+        [
+          "public({'id':2,'title':'CSS'})",
+          {
+            "id": 2,
+            "title": "CSS"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing public({'id':1,'title':'Git','note':'draft'}) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return only id and title from a record",
+        "prompt": "Function — Define public(task). Use the arguments so it also works with other inputs.\nReturn — A new dictionary with just \"id\" and \"title\", in that order. Leave out all other fields.\nTest — Call public({'id':2,'title':'CSS'}) and print the returned value once, outside the function.",
+        "answer": "def public(task):\n    return {'id':task['id'],'title':task['title']}\n\nprint(public({'id':2,'title':'CSS'}))",
+        "lines": [
+          "Define public. Each call supplies values for task, in that order.",
+          "Selecting named fields keeps internal notes out of the response.",
+          "Separate the function definition from the example call.",
+          "Run public({'id':2,'title':'CSS'}) and display the returned value. The result here is {'id': 2, 'title': 'CSS'}."
+        ],
+        "why": "Selecting named fields keeps internal notes out of the response. The example returns {'id': 2, 'title': 'CSS'}.",
+        "out": "{'id': 2, 'title': 'CSS'}",
+        "cases": [
+          [
+            "public({'id':2,'title':'CSS'})",
+            {
+              "id": 2,
+              "title": "CSS"
+            }
+          ],
+          [
+            "public({'id':1,'title':'Git','note':'draft'})",
+            {
+              "id": 1,
+              "title": "Git"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing public({'id':2,'title':'CSS'}) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define public(task). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A new dictionary with just \"id\" and \"title\", in that order. Leave out all other fields."
+          ],
+          [
+            "Test",
+            "Call public({'id':2,'title':'CSS'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define public(task). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A new dictionary with just \"id\" and \"title\", in that order. Leave out all other fields."
+        ],
+        [
+          "Test",
+          "Call public({'id':1,'title':'Git','note':'draft'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-06"
+    },
+    {
+      "title": "Return [404, None] for None or [200, task] otherwise",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define show(task). Use the arguments so it also works with other inputs.\nReturn — A two-item list with 404 and None for a missing task. Otherwise return 200 and the original task as a list.\nTest — Call show(None) and print the returned value once, outside the function.",
+      "answer": "def show(task):\n    return [404,None] if task is None else [200,task]\n\nprint(show(None))",
+      "lines": [
+        "Define show. Each call supplies values for task, in that order.",
+        "Check for None specifically so an empty record is distinct from a missing record.",
+        "Separate the function definition from the example call.",
+        "Run show(None) and display the returned value. The result here is [404, None]."
+      ],
+      "why": "Check for None specifically so an empty record is distinct from a missing record. The example returns [404, None].",
+      "out": "[404, None]",
+      "cases": [
+        [
+          "show(None)",
+          [
+            404,
+            null
+          ]
+        ],
+        [
+          "show({'id':1})",
+          [
+            200,
+            {
+              "id": 1
+            }
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def show(task):\n    return [200,task]\n\nprint(show(None))",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Check the value returned by show before printing it.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return [404, None] for None or [200, task] otherwise",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define show(task). Use the arguments so it also works with other inputs.\nReturn — A two-item list with 404 and None for a missing task. Otherwise return 200 and the original task as a list.\nTest — Call show({'id':1}) and print the returned value once, outside the function.",
+        "answer": "def show(task):\n    return [404,None] if task is None else [200,task]\n\nprint(show({'id':1}))",
+        "lines": [
+          "Define show. Each call supplies values for task, in that order.",
+          "Check for None specifically so an empty record is distinct from a missing record.",
+          "Separate the function definition from the example call.",
+          "Run show({'id':1}) and display the returned value. The result here is [200, {'id': 1}]."
+        ],
+        "why": "Check for None specifically so an empty record is distinct from a missing record. The example returns [200, {'id': 1}].",
+        "out": "[200, {'id': 1}]",
+        "cases": [
+          [
+            "show({'id':1})",
+            [
+              200,
+              {
+                "id": 1
+              }
+            ]
+          ],
+          [
+            "show(None)",
+            [
+              404,
+              null
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def show(task):\n    return [200,task]\n\nprint(show({'id':1}))",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Check the value returned by show before printing it.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define show(task). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list with 404 and None for a missing task. Otherwise return 200 and the original task as a list."
+          ],
+          [
+            "Test",
+            "Call show({'id':1}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define show(task). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list with 404 and None for a missing task. Otherwise return 200 and the original task as a list."
+        ],
+        [
+          "Test",
+          "Call show(None) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-07"
+    },
+    {
+      "title": "Return 405 for methods other than GET and 200 for GET",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define route(method). Use the arguments so it also works with other inputs.\nReturn — The integer 200 for GET or 405 for any other method.\nTest — Call route('POST') and print the returned value once, outside the function.",
+      "answer": "def route(method):\n    return 200 if method=='GET' else 405\n\nprint(route('POST'))",
+      "lines": [
+        "Define route. Each call supplies values for method, in that order.",
+        "405 signals that this path does not accept the requested method.",
+        "Separate the function definition from the example call.",
+        "Run route('POST') and display the returned value. The result here is 405."
+      ],
+      "why": "405 signals that this path does not accept the requested method. The example returns 405.",
+      "out": "405",
+      "cases": [
+        [
+          "route('POST')",
+          405
+        ],
+        [
+          "route('GET')",
+          200
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def route(method):\n    return 200 if method=='POST' else 405\n\nprint(route('POST'))",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Check the value returned by route before printing it.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return 405 for methods other than GET and 200 for GET",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define route(method). Use the arguments so it also works with other inputs.\nReturn — The integer 200 for GET or 405 for any other method.\nTest — Call route('GET') and print the returned value once, outside the function.",
+        "answer": "def route(method):\n    return 200 if method=='GET' else 405\n\nprint(route('GET'))",
+        "lines": [
+          "Define route. Each call supplies values for method, in that order.",
+          "405 signals that this path does not accept the requested method.",
+          "Separate the function definition from the example call.",
+          "Run route('GET') and display the returned value. The result here is 200."
+        ],
+        "why": "405 signals that this path does not accept the requested method. The example returns 200.",
+        "out": "200",
+        "cases": [
+          [
+            "route('GET')",
+            200
+          ],
+          [
+            "route('POST')",
+            405
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def route(method):\n    return 200 if method=='POST' else 405\n\nprint(route('GET'))",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Check the value returned by route before printing it.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define route(method). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The integer 200 for GET or 405 for any other method."
+          ],
+          [
+            "Test",
+            "Call route('GET') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define route(method). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The integer 200 for GET or 405 for any other method."
+        ],
+        [
+          "Test",
+          "Call route('POST') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-08"
+    },
+    {
+      "title": "Return a Location header for /tasks/ID",
+      "prompt": "Function — Define location(task_id). Use the arguments so it also works with other inputs.\nReturn — A dictionary with the key \"Location\" pointing to /tasks/ID using the new task’s ID.\nTest — Call location(7) and print the returned value once, outside the function.",
+      "answer": "def location(task_id):\n    return {'Location':f'/tasks/{task_id}'}\n\nprint(location(7))",
+      "lines": [
+        "Define location. Each call supplies values for task_id, in that order.",
+        "A creation response can point the client to the new resource.",
+        "Separate the function definition from the example call.",
+        "Run location(7) and display the returned value. The result here is {'Location': '/tasks/7'}."
+      ],
+      "why": "A creation response can point the client to the new resource. The example returns {'Location': '/tasks/7'}.",
+      "out": "{'Location': '/tasks/7'}",
+      "cases": [
+        [
+          "location(7)",
+          {
+            "Location": "/tasks/7"
+          }
+        ],
+        [
+          "location(3)",
+          {
+            "Location": "/tasks/3"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing location(7) by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return a Location header for /tasks/ID",
+        "prompt": "Function — Define location(task_id). Use the arguments so it also works with other inputs.\nReturn — A dictionary with the key \"Location\" pointing to /tasks/ID using the new task’s ID.\nTest — Call location(3) and print the returned value once, outside the function.",
+        "answer": "def location(task_id):\n    return {'Location':f'/tasks/{task_id}'}\n\nprint(location(3))",
+        "lines": [
+          "Define location. Each call supplies values for task_id, in that order.",
+          "A creation response can point the client to the new resource.",
+          "Separate the function definition from the example call.",
+          "Run location(3) and display the returned value. The result here is {'Location': '/tasks/3'}."
+        ],
+        "why": "A creation response can point the client to the new resource. The example returns {'Location': '/tasks/3'}.",
+        "out": "{'Location': '/tasks/3'}",
+        "cases": [
+          [
+            "location(3)",
+            {
+              "Location": "/tasks/3"
+            }
+          ],
+          [
+            "location(7)",
+            {
+              "Location": "/tasks/7"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing location(3) by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define location(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with the key \"Location\" pointing to /tasks/ID using the new task’s ID."
+          ],
+          [
+            "Test",
+            "Call location(3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define location(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with the key \"Location\" pointing to /tasks/ID using the new task’s ID."
+        ],
+        [
+          "Test",
+          "Call location(7) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-09"
+    },
+    {
+      "title": "Return [201, object with id and title] for a trimmed title or [400, None] for blank",
+      "prompt": "Function — Define save(task_id, title). Use the arguments so it also works with other inputs.\nReturn — A two-item list with 201 and a dictionary containing id and the trimmed title. For an empty or all-space title use 400 and None.\nTest — Call save(7, ' Git ') and print the returned value once, outside the function.",
+      "answer": "def save(task_id, title):\n    text=title.strip()\n    return [201,{'id':task_id,'title':text}] if text else [400,None]\n\nprint(save(7, ' Git '))",
+      "lines": [
+        "Define save. Each call supplies values for task_id, title, in that order.",
+        "Remove whitespace before checking the input.",
+        "Reject a blank title before constructing a new record.",
+        "Separate the function definition from the example call.",
+        "Run save(7, ' Git ') and display the returned value. The result here is [201, {'id': 7, 'title': 'Git'}]."
+      ],
+      "why": "Reject a blank title before constructing a new record. The example returns [201, {'id': 7, 'title': 'Git'}].",
+      "out": "[201, {'id': 7, 'title': 'Git'}]",
+      "cases": [
+        [
+          "save(7, ' Git ')",
+          [
+            201,
+            {
+              "id": 7,
+              "title": "Git"
+            }
+          ]
+        ],
+        [
+          "save(2, '   ')",
+          [
+            400,
+            null
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing save(7, ' Git ') by hand.",
+      "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+      "variation": {
+        "title": "Return [201, object with id and title] for a trimmed title or [400, None] for blank",
+        "prompt": "Function — Define save(task_id, title). Use the arguments so it also works with other inputs.\nReturn — A two-item list with 201 and a dictionary containing id and the trimmed title. For an empty or all-space title use 400 and None.\nTest — Call save(2, '   ') and print the returned value once, outside the function.",
+        "answer": "def save(task_id, title):\n    text=title.strip()\n    return [201,{'id':task_id,'title':text}] if text else [400,None]\n\nprint(save(2, '   '))",
+        "lines": [
+          "Define save. Each call supplies values for task_id, title, in that order.",
+          "Remove whitespace before checking the input.",
+          "Reject a blank title before constructing a new record.",
+          "Separate the function definition from the example call.",
+          "Run save(2, '   ') and display the returned value. The result here is [400, None]."
+        ],
+        "why": "Reject a blank title before constructing a new record. The example returns [400, None].",
+        "out": "[400, None]",
+        "cases": [
+          [
+            "save(2, '   ')",
+            [
+              400,
+              null
+            ]
+          ],
+          [
+            "save(7, ' Git ')",
+            [
+              201,
+              {
+                "id": 7,
+                "title": "Git"
+              }
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep the status and body separate. Return the result to the caller before printing it in your example. Try tracing save(2, '   ') by hand.",
+        "use": "A route handler turns a request into a status and a payload. These plain Python functions model what a framework sends to the browser.",
+        "brief": [
+          [
+            "Function",
+            "Define save(task_id, title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list with 201 and a dictionary containing id and the trimmed title. For an empty or all-space title use 400 and None."
+          ],
+          [
+            "Test",
+            "Call save(2, '   ') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define save(task_id, title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list with 201 and a dictionary containing id and the trimmed title. For an empty or all-space title use 400 and None."
+        ],
+        [
+          "Test",
+          "Call save(7, ' Git ') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-10-10"
+    }
+  ],
+  "id": "api-10",
+  "version": 1
+}

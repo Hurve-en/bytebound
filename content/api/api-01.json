@@ -1,0 +1,909 @@
+{
+  "name": "Requests & responses",
+  "items": [
+    {
+      "title": "Read the HTTP method",
+      "prompt": "Function — Define method(req). Use the arguments so it also works with other inputs.\nReturn — The value of the request’s \"method\" field as text.\nTest — Call method({'method':'GET'}) and print the returned value once, outside the function.",
+      "answer": "def method(req):\n    return req['method']\n\nprint(method({'method':'GET'}))",
+      "lines": [
+        "Define method. Each call supplies values for req, in that order.",
+        "The method tells the service which operation the client wants.",
+        "Separate the function definition from the example call.",
+        "Run method({'method':'GET'}) and display the returned value. The result here is GET."
+      ],
+      "why": "The method tells the service which operation the client wants. The example returns GET.",
+      "out": "GET",
+      "cases": [
+        [
+          "method({'method':'GET'})",
+          "GET"
+        ],
+        [
+          "method({'method':'POST'})",
+          "POST"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing method({'method':'GET'}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Read the HTTP method",
+        "prompt": "Function — Define method(req). Use the arguments so it also works with other inputs.\nReturn — The value of the request’s \"method\" field as text.\nTest — Call method({'method':'POST'}) and print the returned value once, outside the function.",
+        "answer": "def method(req):\n    return req['method']\n\nprint(method({'method':'POST'}))",
+        "lines": [
+          "Define method. Each call supplies values for req, in that order.",
+          "The method tells the service which operation the client wants.",
+          "Separate the function definition from the example call.",
+          "Run method({'method':'POST'}) and display the returned value. The result here is POST."
+        ],
+        "why": "The method tells the service which operation the client wants. The example returns POST.",
+        "out": "POST",
+        "cases": [
+          [
+            "method({'method':'POST'})",
+            "POST"
+          ],
+          [
+            "method({'method':'GET'})",
+            "GET"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing method({'method':'POST'}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define method(req). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of the request’s \"method\" field as text."
+          ],
+          [
+            "Test",
+            "Call method({'method':'POST'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define method(req). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of the request’s \"method\" field as text."
+        ],
+        [
+          "Test",
+          "Call method({'method':'GET'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-01"
+    },
+    {
+      "title": "Read the request path",
+      "prompt": "Function — Define path(req). Use the arguments so it also works with other inputs.\nReturn — The resource address in the \"path\" field. Keep its leading slash.\nTest — Call path({'path':'/tasks'}) and print the returned value once, outside the function.",
+      "answer": "def path(req):\n    return req['path']\n\nprint(path({'path':'/tasks'}))",
+      "lines": [
+        "Define path. Each call supplies values for req, in that order.",
+        "The path identifies the requested resource within the service.",
+        "Separate the function definition from the example call.",
+        "Run path({'path':'/tasks'}) and display the returned value. The result here is /tasks."
+      ],
+      "why": "The path identifies the requested resource within the service. The example returns /tasks.",
+      "out": "/tasks",
+      "cases": [
+        [
+          "path({'path':'/tasks'})",
+          "/tasks"
+        ],
+        [
+          "path({'path':'/tasks/1'})",
+          "/tasks/1"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing path({'path':'/tasks'}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Read the request path",
+        "prompt": "Function — Define path(req). Use the arguments so it also works with other inputs.\nReturn — The resource address in the \"path\" field. Keep its leading slash.\nTest — Call path({'path':'/tasks/1'}) and print the returned value once, outside the function.",
+        "answer": "def path(req):\n    return req['path']\n\nprint(path({'path':'/tasks/1'}))",
+        "lines": [
+          "Define path. Each call supplies values for req, in that order.",
+          "The path identifies the requested resource within the service.",
+          "Separate the function definition from the example call.",
+          "Run path({'path':'/tasks/1'}) and display the returned value. The result here is /tasks/1."
+        ],
+        "why": "The path identifies the requested resource within the service. The example returns /tasks/1.",
+        "out": "/tasks/1",
+        "cases": [
+          [
+            "path({'path':'/tasks/1'})",
+            "/tasks/1"
+          ],
+          [
+            "path({'path':'/tasks'})",
+            "/tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing path({'path':'/tasks/1'}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define path(req). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The resource address in the \"path\" field. Keep its leading slash."
+          ],
+          [
+            "Test",
+            "Call path({'path':'/tasks/1'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define path(req). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The resource address in the \"path\" field. Keep its leading slash."
+        ],
+        [
+          "Test",
+          "Call path({'path':'/tasks'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-02"
+    },
+    {
+      "title": "Extract the numeric status",
+      "prompt": "Function — Define status(reply). Use the arguments so it also works with other inputs.\nReturn — The integer stored under \"status\" in the response.\nTest — Call status({'status':200}) and print the returned value once, outside the function.",
+      "answer": "def status(reply):\n    return reply['status']\n\nprint(status({'status':200}))",
+      "lines": [
+        "Define status. Each call supplies values for reply, in that order.",
+        "A response status is an integer describing the result.",
+        "Separate the function definition from the example call.",
+        "Run status({'status':200}) and display the returned value. The result here is 200."
+      ],
+      "why": "A response status is an integer describing the result. The example returns 200.",
+      "out": "200",
+      "cases": [
+        [
+          "status({'status':200})",
+          200
+        ],
+        [
+          "status({'status':404})",
+          404
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing status({'status':200}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Extract the numeric status",
+        "prompt": "Function — Define status(reply). Use the arguments so it also works with other inputs.\nReturn — The integer stored under \"status\" in the response.\nTest — Call status({'status':404}) and print the returned value once, outside the function.",
+        "answer": "def status(reply):\n    return reply['status']\n\nprint(status({'status':404}))",
+        "lines": [
+          "Define status. Each call supplies values for reply, in that order.",
+          "A response status is an integer describing the result.",
+          "Separate the function definition from the example call.",
+          "Run status({'status':404}) and display the returned value. The result here is 404."
+        ],
+        "why": "A response status is an integer describing the result. The example returns 404.",
+        "out": "404",
+        "cases": [
+          [
+            "status({'status':404})",
+            404
+          ],
+          [
+            "status({'status':200})",
+            200
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing status({'status':404}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define status(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The integer stored under \"status\" in the response."
+          ],
+          [
+            "Test",
+            "Call status({'status':404}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define status(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The integer stored under \"status\" in the response."
+        ],
+        [
+          "Test",
+          "Call status({'status':200}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-03"
+    },
+    {
+      "title": "Read the Accept header",
+      "prompt": "Function — Define accept(req). Use the arguments so it also works with other inputs.\nReturn — The value of \"Accept\" inside the request’s \"headers\" dictionary.\nTest — Call accept({'headers':{'Accept':'text/plain'}}) and print the returned value once, outside the function.",
+      "answer": "def accept(req):\n    return req['headers']['Accept']\n\nprint(accept({'headers':{'Accept':'text/plain'}}))",
+      "lines": [
+        "Define accept. Each call supplies values for req, in that order.",
+        "First select the header dictionary, then read the preferred response format.",
+        "Separate the function definition from the example call.",
+        "Run accept({'headers':{'Accept':'text/plain'}}) and display the returned value. The result here is text/plain."
+      ],
+      "why": "First select the header dictionary, then read the preferred response format. The example returns text/plain.",
+      "out": "text/plain",
+      "cases": [
+        [
+          "accept({'headers':{'Accept':'text/plain'}})",
+          "text/plain"
+        ],
+        [
+          "accept({'headers':{'Accept':'application/json'}})",
+          "application/json"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing accept({'headers':{'Accept':'text/plain'}}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Read the Accept header",
+        "prompt": "Function — Define accept(req). Use the arguments so it also works with other inputs.\nReturn — The value of \"Accept\" inside the request’s \"headers\" dictionary.\nTest — Call accept({'headers':{'Accept':'application/json'}}) and print the returned value once, outside the function.",
+        "answer": "def accept(req):\n    return req['headers']['Accept']\n\nprint(accept({'headers':{'Accept':'application/json'}}))",
+        "lines": [
+          "Define accept. Each call supplies values for req, in that order.",
+          "First select the header dictionary, then read the preferred response format.",
+          "Separate the function definition from the example call.",
+          "Run accept({'headers':{'Accept':'application/json'}}) and display the returned value. The result here is application/json."
+        ],
+        "why": "First select the header dictionary, then read the preferred response format. The example returns application/json.",
+        "out": "application/json",
+        "cases": [
+          [
+            "accept({'headers':{'Accept':'application/json'}})",
+            "application/json"
+          ],
+          [
+            "accept({'headers':{'Accept':'text/plain'}})",
+            "text/plain"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing accept({'headers':{'Accept':'application/json'}}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define accept(req). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of \"Accept\" inside the request’s \"headers\" dictionary."
+          ],
+          [
+            "Test",
+            "Call accept({'headers':{'Accept':'application/json'}}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define accept(req). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of \"Accept\" inside the request’s \"headers\" dictionary."
+        ],
+        [
+          "Test",
+          "Call accept({'headers':{'Accept':'text/plain'}}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-04"
+    },
+    {
+      "title": "Get the title from the request body",
+      "prompt": "Function — Define title(req). Use the arguments so it also works with other inputs.\nReturn — The \"title\" inside the nested \"body\" dictionary.\nTest — Call title({'body':{'title':'Git'}}) and print the returned value once, outside the function.",
+      "answer": "def title(req):\n    return req['body']['title']\n\nprint(title({'body':{'title':'Git'}}))",
+      "lines": [
+        "Define title. Each call supplies values for req, in that order.",
+        "The submitted title belongs to the body, inside the request.",
+        "Separate the function definition from the example call.",
+        "Run title({'body':{'title':'Git'}}) and display the returned value. The result here is Git."
+      ],
+      "why": "The submitted title belongs to the body, inside the request. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "title({'body':{'title':'Git'}})",
+          "Git"
+        ],
+        [
+          "title({'body':{'title':'Web'}})",
+          "Web"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing title({'body':{'title':'Git'}}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Get the title from the request body",
+        "prompt": "Function — Define title(req). Use the arguments so it also works with other inputs.\nReturn — The \"title\" inside the nested \"body\" dictionary.\nTest — Call title({'body':{'title':'Web'}}) and print the returned value once, outside the function.",
+        "answer": "def title(req):\n    return req['body']['title']\n\nprint(title({'body':{'title':'Web'}}))",
+        "lines": [
+          "Define title. Each call supplies values for req, in that order.",
+          "The submitted title belongs to the body, inside the request.",
+          "Separate the function definition from the example call.",
+          "Run title({'body':{'title':'Web'}}) and display the returned value. The result here is Web."
+        ],
+        "why": "The submitted title belongs to the body, inside the request. The example returns Web.",
+        "out": "Web",
+        "cases": [
+          [
+            "title({'body':{'title':'Web'}})",
+            "Web"
+          ],
+          [
+            "title({'body':{'title':'Git'}})",
+            "Git"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing title({'body':{'title':'Web'}}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define title(req). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"title\" inside the nested \"body\" dictionary."
+          ],
+          [
+            "Test",
+            "Call title({'body':{'title':'Web'}}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define title(req). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"title\" inside the nested \"body\" dictionary."
+        ],
+        [
+          "Test",
+          "Call title({'body':{'title':'Git'}}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-05"
+    },
+    {
+      "title": "Count returned tasks",
+      "prompt": "Function — Define count(reply). Use the arguments so it also works with other inputs.\nReturn — The number of tasks in the \"data\" list. An empty list counts as zero.\nTest — Call count({'data':[1,2]}) and print the returned value once, outside the function.",
+      "answer": "def count(reply):\n    return len(reply['data'])\n\nprint(count({'data':[1,2]}))",
+      "lines": [
+        "Define count. Each call supplies values for reply, in that order.",
+        "Count elements inside data rather than the outer dictionary.",
+        "Separate the function definition from the example call.",
+        "Run count({'data':[1,2]}) and display the returned value. The result here is 2."
+      ],
+      "why": "Count elements inside data rather than the outer dictionary. The example returns 2.",
+      "out": "2",
+      "cases": [
+        [
+          "count({'data':[1,2]})",
+          2
+        ],
+        [
+          "count({'data':[]})",
+          0
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing count({'data':[1,2]}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Count returned tasks",
+        "prompt": "Function — Define count(reply). Use the arguments so it also works with other inputs.\nReturn — The number of tasks in the \"data\" list. An empty list counts as zero.\nTest — Call count({'data':[]}) and print the returned value once, outside the function.",
+        "answer": "def count(reply):\n    return len(reply['data'])\n\nprint(count({'data':[]}))",
+        "lines": [
+          "Define count. Each call supplies values for reply, in that order.",
+          "Count elements inside data rather than the outer dictionary.",
+          "Separate the function definition from the example call.",
+          "Run count({'data':[]}) and display the returned value. The result here is 0."
+        ],
+        "why": "Count elements inside data rather than the outer dictionary. The example returns 0.",
+        "out": "0",
+        "cases": [
+          [
+            "count({'data':[]})",
+            0
+          ],
+          [
+            "count({'data':[1,2]})",
+            2
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing count({'data':[]}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define count(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The number of tasks in the \"data\" list. An empty list counts as zero."
+          ],
+          [
+            "Test",
+            "Call count({'data':[]}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define count(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The number of tasks in the \"data\" list. An empty list counts as zero."
+        ],
+        [
+          "Test",
+          "Call count({'data':[1,2]}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-06"
+    },
+    {
+      "title": "Return the first task ID",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define first(reply). Use the arguments so it also works with other inputs.\nReturn — The \"id\" of the first record in the nonempty \"data\" list.\nTest — Call first({'data':[{'id':7}]}) and print the returned value once, outside the function.",
+      "answer": "def first(reply):\n    return reply['data'][0]['id']\n\nprint(first({'data':[{'id':7}]}))",
+      "lines": [
+        "Define first. Each call supplies values for reply, in that order.",
+        "Index zero selects the first row, then id selects its identifier.",
+        "Separate the function definition from the example call.",
+        "Run first({'data':[{'id':7}]}) and display the returned value. The result here is 7."
+      ],
+      "why": "Index zero selects the first row, then id selects its identifier. The example returns 7.",
+      "out": "7",
+      "cases": [
+        [
+          "first({'data':[{'id':7}]})",
+          7
+        ],
+        [
+          "first({'data':[{'id':3}]})",
+          3
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def first(reply):\n    return reply['data']['id']\n\nprint(first({'data':[{'id':7}]}))",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Check the value returned by first before printing it.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Return the first task ID",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define first(reply). Use the arguments so it also works with other inputs.\nReturn — The \"id\" of the first record in the nonempty \"data\" list.\nTest — Call first({'data':[{'id':3}]}) and print the returned value once, outside the function.",
+        "answer": "def first(reply):\n    return reply['data'][0]['id']\n\nprint(first({'data':[{'id':3}]}))",
+        "lines": [
+          "Define first. Each call supplies values for reply, in that order.",
+          "Index zero selects the first row, then id selects its identifier.",
+          "Separate the function definition from the example call.",
+          "Run first({'data':[{'id':3}]}) and display the returned value. The result here is 3."
+        ],
+        "why": "Index zero selects the first row, then id selects its identifier. The example returns 3.",
+        "out": "3",
+        "cases": [
+          [
+            "first({'data':[{'id':3}]})",
+            3
+          ],
+          [
+            "first({'data':[{'id':7}]})",
+            7
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def first(reply):\n    return reply['data']['id']\n\nprint(first({'data':[{'id':3}]}))",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Check the value returned by first before printing it.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define first(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"id\" of the first record in the nonempty \"data\" list."
+          ],
+          [
+            "Test",
+            "Call first({'data':[{'id':3}]}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define first(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"id\" of the first record in the nonempty \"data\" list."
+        ],
+        [
+          "Test",
+          "Call first({'data':[{'id':7}]}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-07"
+    },
+    {
+      "title": "Return data or an empty list if absent",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define rows(reply). Use the arguments so it also works with other inputs.\nReturn — The \"data\" field when present. Use an empty list when that key is missing.\nTest — Call rows({}) and print the returned value once, outside the function.",
+      "answer": "def rows(reply):\n    return reply.get('data', [])\n\nprint(rows({}))",
+      "lines": [
+        "Define rows. Each call supplies values for reply, in that order.",
+        "A default for a missing key lets the caller iterate over an empty list.",
+        "Separate the function definition from the example call.",
+        "Run rows({}) and display the returned value. The result here is []."
+      ],
+      "why": "A default for a missing key lets the caller iterate over an empty list. The example returns [].",
+      "out": "[]",
+      "cases": [
+        [
+          "rows({})",
+          []
+        ],
+        [
+          "rows({'data':[1]})",
+          [
+            1
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def rows(reply):\n    return reply['data']\n\nprint(rows({}))",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Check the value returned by rows before printing it.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Return data or an empty list if absent",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define rows(reply). Use the arguments so it also works with other inputs.\nReturn — The \"data\" field when present. Use an empty list when that key is missing.\nTest — Call rows({'data':[1]}) and print the returned value once, outside the function.",
+        "answer": "def rows(reply):\n    return reply.get('data', [])\n\nprint(rows({'data':[1]}))",
+        "lines": [
+          "Define rows. Each call supplies values for reply, in that order.",
+          "A default for a missing key lets the caller iterate over an empty list.",
+          "Separate the function definition from the example call.",
+          "Run rows({'data':[1]}) and display the returned value. The result here is [1]."
+        ],
+        "why": "A default for a missing key lets the caller iterate over an empty list. The example returns [1].",
+        "out": "[1]",
+        "cases": [
+          [
+            "rows({'data':[1]})",
+            [
+              1
+            ]
+          ],
+          [
+            "rows({})",
+            []
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def rows(reply):\n    return reply['data']\n\nprint(rows({'data':[1]}))",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Check the value returned by rows before printing it.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define rows(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"data\" field when present. Use an empty list when that key is missing."
+          ],
+          [
+            "Test",
+            "Call rows({'data':[1]}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define rows(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"data\" field when present. Use an empty list when that key is missing."
+        ],
+        [
+          "Test",
+          "Call rows({}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-08"
+    },
+    {
+      "title": "Join the method and path with a space",
+      "prompt": "Function — Define describe(req). Use the arguments so it also works with other inputs.\nReturn — A single string with the method, one space and the path, in that order.\nTest — Call describe({'method':'GET','path':'/tasks'}) and print the returned value once, outside the function.",
+      "answer": "def describe(req):\n    return req['method'] + ' ' + req['path']\n\nprint(describe({'method':'GET','path':'/tasks'}))",
+      "lines": [
+        "Define describe. Each call supplies values for req, in that order.",
+        "Combine two strings into a readable request summary.",
+        "Separate the function definition from the example call.",
+        "Run describe({'method':'GET','path':'/tasks'}) and display the returned value. The result here is GET /tasks."
+      ],
+      "why": "Combine two strings into a readable request summary. The example returns GET /tasks.",
+      "out": "GET /tasks",
+      "cases": [
+        [
+          "describe({'method':'GET','path':'/tasks'})",
+          "GET /tasks"
+        ],
+        [
+          "describe({'method':'POST','path':'/notes'})",
+          "POST /notes"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing describe({'method':'GET','path':'/tasks'}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Join the method and path with a space",
+        "prompt": "Function — Define describe(req). Use the arguments so it also works with other inputs.\nReturn — A single string with the method, one space and the path, in that order.\nTest — Call describe({'method':'POST','path':'/notes'}) and print the returned value once, outside the function.",
+        "answer": "def describe(req):\n    return req['method'] + ' ' + req['path']\n\nprint(describe({'method':'POST','path':'/notes'}))",
+        "lines": [
+          "Define describe. Each call supplies values for req, in that order.",
+          "Combine two strings into a readable request summary.",
+          "Separate the function definition from the example call.",
+          "Run describe({'method':'POST','path':'/notes'}) and display the returned value. The result here is POST /notes."
+        ],
+        "why": "Combine two strings into a readable request summary. The example returns POST /notes.",
+        "out": "POST /notes",
+        "cases": [
+          [
+            "describe({'method':'POST','path':'/notes'})",
+            "POST /notes"
+          ],
+          [
+            "describe({'method':'GET','path':'/tasks'})",
+            "GET /tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing describe({'method':'POST','path':'/notes'}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define describe(req). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A single string with the method, one space and the path, in that order."
+          ],
+          [
+            "Test",
+            "Call describe({'method':'POST','path':'/notes'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define describe(req). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A single string with the method, one space and the path, in that order."
+        ],
+        [
+          "Test",
+          "Call describe({'method':'GET','path':'/tasks'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-09"
+    },
+    {
+      "title": "Return the status and task title as a list",
+      "prompt": "Function — Define summary(reply). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing the numeric status and the title from the nested data record.\nTest — Call summary({'status':200,'data':{'title':'Git'}}) and print the returned value once, outside the function.",
+      "answer": "def summary(reply):\n    return [reply['status'], reply['data']['title']]\n\nprint(summary({'status':200,'data':{'title':'Git'}}))",
+      "lines": [
+        "Define summary. Each call supplies values for reply, in that order.",
+        "Keep the status as a number and extract the title from the nested payload.",
+        "Separate the function definition from the example call.",
+        "Run summary({'status':200,'data':{'title':'Git'}}) and display the returned value. The result here is [200, 'Git']."
+      ],
+      "why": "Keep the status as a number and extract the title from the nested payload. The example returns [200, 'Git'].",
+      "out": "[200, 'Git']",
+      "cases": [
+        [
+          "summary({'status':200,'data':{'title':'Git'}})",
+          [
+            200,
+            "Git"
+          ]
+        ],
+        [
+          "summary({'status':201,'data':{'title':'CSS'}})",
+          [
+            201,
+            "CSS"
+          ]
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing summary({'status':200,'data':{'title':'Git'}}) by hand.",
+      "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+      "variation": {
+        "title": "Return the status and task title as a list",
+        "prompt": "Function — Define summary(reply). Use the arguments so it also works with other inputs.\nReturn — A two-item list containing the numeric status and the title from the nested data record.\nTest — Call summary({'status':201,'data':{'title':'CSS'}}) and print the returned value once, outside the function.",
+        "answer": "def summary(reply):\n    return [reply['status'], reply['data']['title']]\n\nprint(summary({'status':201,'data':{'title':'CSS'}}))",
+        "lines": [
+          "Define summary. Each call supplies values for reply, in that order.",
+          "Keep the status as a number and extract the title from the nested payload.",
+          "Separate the function definition from the example call.",
+          "Run summary({'status':201,'data':{'title':'CSS'}}) and display the returned value. The result here is [201, 'CSS']."
+        ],
+        "why": "Keep the status as a number and extract the title from the nested payload. The example returns [201, 'CSS'].",
+        "out": "[201, 'CSS']",
+        "cases": [
+          [
+            "summary({'status':201,'data':{'title':'CSS'}})",
+            [
+              201,
+              "CSS"
+            ]
+          ],
+          [
+            "summary({'status':200,'data':{'title':'Git'}})",
+            [
+              200,
+              "Git"
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Read fields from the correct message. The request carries the method and the reply carries the status. Try tracing summary({'status':201,'data':{'title':'CSS'}}) by hand.",
+        "use": "A browser sends a request to a server. Inspect these fields to diagnose a task that failed to load.",
+        "brief": [
+          [
+            "Function",
+            "Define summary(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A two-item list containing the numeric status and the title from the nested data record."
+          ],
+          [
+            "Test",
+            "Call summary({'status':201,'data':{'title':'CSS'}}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define summary(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A two-item list containing the numeric status and the title from the nested data record."
+        ],
+        [
+          "Test",
+          "Call summary({'status':200,'data':{'title':'Git'}}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-01-10"
+    }
+  ],
+  "id": "api-01",
+  "version": 1
+}

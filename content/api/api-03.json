@@ -1,0 +1,909 @@
+{
+  "name": "Paths & query parameters",
+  "items": [
+    {
+      "title": "Build /tasks/ followed by the ID",
+      "prompt": "Function — Define path(task_id). Use the arguments so it also works with other inputs.\nReturn — A string starting with /tasks/ followed by the numeric task ID. Do not add a trailing slash.\nTest — Call path(7) and print the returned value once, outside the function.",
+      "answer": "def path(task_id):\n    return f'/tasks/{task_id}'\n\nprint(path(7))",
+      "lines": [
+        "Define path. Each call supplies values for task_id, in that order.",
+        "Interpolation inserts the numeric ID into the resource path.",
+        "Separate the function definition from the example call.",
+        "Run path(7) and display the returned value. The result here is /tasks/7."
+      ],
+      "why": "Interpolation inserts the numeric ID into the resource path. The example returns /tasks/7.",
+      "out": "/tasks/7",
+      "cases": [
+        [
+          "path(7)",
+          "/tasks/7"
+        ],
+        [
+          "path(12)",
+          "/tasks/12"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing path(7) by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Build /tasks/ followed by the ID",
+        "prompt": "Function — Define path(task_id). Use the arguments so it also works with other inputs.\nReturn — A string starting with /tasks/ followed by the numeric task ID. Do not add a trailing slash.\nTest — Call path(12) and print the returned value once, outside the function.",
+        "answer": "def path(task_id):\n    return f'/tasks/{task_id}'\n\nprint(path(12))",
+        "lines": [
+          "Define path. Each call supplies values for task_id, in that order.",
+          "Interpolation inserts the numeric ID into the resource path.",
+          "Separate the function definition from the example call.",
+          "Run path(12) and display the returned value. The result here is /tasks/12."
+        ],
+        "why": "Interpolation inserts the numeric ID into the resource path. The example returns /tasks/12.",
+        "out": "/tasks/12",
+        "cases": [
+          [
+            "path(12)",
+            "/tasks/12"
+          ],
+          [
+            "path(7)",
+            "/tasks/7"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing path(12) by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define path(task_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A string starting with /tasks/ followed by the numeric task ID. Do not add a trailing slash."
+          ],
+          [
+            "Test",
+            "Call path(12) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define path(task_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A string starting with /tasks/ followed by the numeric task ID. Do not add a trailing slash."
+        ],
+        [
+          "Test",
+          "Call path(7) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-01"
+    },
+    {
+      "title": "Build the nested /users/ID/tasks path",
+      "prompt": "Function — Define tasks(user_id). Use the arguments so it also works with other inputs.\nReturn — The path /users/ID/tasks with ID replaced by the supplied number.\nTest — Call tasks(2) and print the returned value once, outside the function.",
+      "answer": "def tasks(user_id):\n    return f'/users/{user_id}/tasks'\n\nprint(tasks(2))",
+      "lines": [
+        "Define tasks. Each call supplies values for user_id, in that order.",
+        "The parent ID scopes the collection to one user.",
+        "Separate the function definition from the example call.",
+        "Run tasks(2) and display the returned value. The result here is /users/2/tasks."
+      ],
+      "why": "The parent ID scopes the collection to one user. The example returns /users/2/tasks.",
+      "out": "/users/2/tasks",
+      "cases": [
+        [
+          "tasks(2)",
+          "/users/2/tasks"
+        ],
+        [
+          "tasks(8)",
+          "/users/8/tasks"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing tasks(2) by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Build the nested /users/ID/tasks path",
+        "prompt": "Function — Define tasks(user_id). Use the arguments so it also works with other inputs.\nReturn — The path /users/ID/tasks with ID replaced by the supplied number.\nTest — Call tasks(8) and print the returned value once, outside the function.",
+        "answer": "def tasks(user_id):\n    return f'/users/{user_id}/tasks'\n\nprint(tasks(8))",
+        "lines": [
+          "Define tasks. Each call supplies values for user_id, in that order.",
+          "The parent ID scopes the collection to one user.",
+          "Separate the function definition from the example call.",
+          "Run tasks(8) and display the returned value. The result here is /users/8/tasks."
+        ],
+        "why": "The parent ID scopes the collection to one user. The example returns /users/8/tasks.",
+        "out": "/users/8/tasks",
+        "cases": [
+          [
+            "tasks(8)",
+            "/users/8/tasks"
+          ],
+          [
+            "tasks(2)",
+            "/users/2/tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing tasks(8) by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define tasks(user_id). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The path /users/ID/tasks with ID replaced by the supplied number."
+          ],
+          [
+            "Test",
+            "Call tasks(8) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define tasks(user_id). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The path /users/ID/tasks with ID replaced by the supplied number."
+        ],
+        [
+          "Test",
+          "Call tasks(2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-02"
+    },
+    {
+      "title": "Encode a query parameter named q",
+      "prompt": "Function — Define query(text). Use the arguments so it also works with other inputs.\nReturn — A URL-encoded query string with one key named q. Encode spaces as + and escape special characters. Omit the leading ?.\nTest — Call query('git basics') and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef query(text):\n    return url.urlencode({'q':text})\n\nprint(query('git basics'))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define query. Each call supplies values for text, in that order.",
+        "urlencode escapes symbols and uses a plus for spaces in form style queries.",
+        "Separate the function definition from the example call.",
+        "Run query('git basics') and display the returned value. The result here is q=git+basics."
+      ],
+      "why": "urlencode escapes symbols and uses a plus for spaces in form style queries. The example returns q=git+basics.",
+      "out": "q=git+basics",
+      "cases": [
+        [
+          "query('git basics')",
+          "q=git+basics"
+        ],
+        [
+          "query('A&B')",
+          "q=A%26B"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing query('git basics') by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Encode a query parameter named q",
+        "prompt": "Function — Define query(text). Use the arguments so it also works with other inputs.\nReturn — A URL-encoded query string with one key named q. Encode spaces as + and escape special characters. Omit the leading ?.\nTest — Call query('A&B') and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef query(text):\n    return url.urlencode({'q':text})\n\nprint(query('A&B'))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define query. Each call supplies values for text, in that order.",
+          "urlencode escapes symbols and uses a plus for spaces in form style queries.",
+          "Separate the function definition from the example call.",
+          "Run query('A&B') and display the returned value. The result here is q=A%26B."
+        ],
+        "why": "urlencode escapes symbols and uses a plus for spaces in form style queries. The example returns q=A%26B.",
+        "out": "q=A%26B",
+        "cases": [
+          [
+            "query('A&B')",
+            "q=A%26B"
+          ],
+          [
+            "query('git basics')",
+            "q=git+basics"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing query('A&B') by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define query(text). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A URL-encoded query string with one key named q. Encode spaces as + and escape special characters. Omit the leading ?."
+          ],
+          [
+            "Test",
+            "Call query('A&B') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define query(text). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A URL-encoded query string with one key named q. Encode spaces as + and escape special characters. Omit the leading ?."
+        ],
+        [
+          "Test",
+          "Call query('git basics') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-03"
+    },
+    {
+      "title": "Build /tasks with a page query parameter",
+      "prompt": "Function — Define page(n). Use the arguments so it also works with other inputs.\nReturn — The path /tasks followed by a query containing the page number under the key page.\nTest — Call page(2) and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef page(n):\n    return '/tasks?' + url.urlencode({'page':n})\n\nprint(page(2))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define page. Each call supplies values for n, in that order.",
+        "A question mark separates the path from the query.",
+        "Separate the function definition from the example call.",
+        "Run page(2) and display the returned value. The result here is /tasks?page=2."
+      ],
+      "why": "A question mark separates the path from the query. The example returns /tasks?page=2.",
+      "out": "/tasks?page=2",
+      "cases": [
+        [
+          "page(2)",
+          "/tasks?page=2"
+        ],
+        [
+          "page(5)",
+          "/tasks?page=5"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing page(2) by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Build /tasks with a page query parameter",
+        "prompt": "Function — Define page(n). Use the arguments so it also works with other inputs.\nReturn — The path /tasks followed by a query containing the page number under the key page.\nTest — Call page(5) and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef page(n):\n    return '/tasks?' + url.urlencode({'page':n})\n\nprint(page(5))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define page. Each call supplies values for n, in that order.",
+          "A question mark separates the path from the query.",
+          "Separate the function definition from the example call.",
+          "Run page(5) and display the returned value. The result here is /tasks?page=5."
+        ],
+        "why": "A question mark separates the path from the query. The example returns /tasks?page=5.",
+        "out": "/tasks?page=5",
+        "cases": [
+          [
+            "page(5)",
+            "/tasks?page=5"
+          ],
+          [
+            "page(2)",
+            "/tasks?page=2"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing page(5) by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define page(n). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The path /tasks followed by a query containing the page number under the key page."
+          ],
+          [
+            "Test",
+            "Call page(5) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define page(n). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The path /tasks followed by a query containing the page number under the key page."
+        ],
+        [
+          "Test",
+          "Call page(2) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-04"
+    },
+    {
+      "title": "Encode page then limit as a query",
+      "prompt": "Function — Define paging(page, limit). Use the arguments so it also works with other inputs.\nReturn — A query string with page first and limit second. Separate the pairs with & and omit the leading ?.\nTest — Call paging(1, 10) and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef paging(page, limit):\n    return url.urlencode({'page':page,'limit':limit})\n\nprint(paging(1, 10))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define paging. Each call supplies values for page, limit, in that order.",
+        "The encoder joins named parameters with an ampersand.",
+        "Separate the function definition from the example call.",
+        "Run paging(1, 10) and display the returned value. The result here is page=1&limit=10."
+      ],
+      "why": "The encoder joins named parameters with an ampersand. The example returns page=1&limit=10.",
+      "out": "page=1&limit=10",
+      "cases": [
+        [
+          "paging(1, 10)",
+          "page=1&limit=10"
+        ],
+        [
+          "paging(3, 20)",
+          "page=3&limit=20"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing paging(1, 10) by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Encode page then limit as a query",
+        "prompt": "Function — Define paging(page, limit). Use the arguments so it also works with other inputs.\nReturn — A query string with page first and limit second. Separate the pairs with & and omit the leading ?.\nTest — Call paging(3, 20) and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef paging(page, limit):\n    return url.urlencode({'page':page,'limit':limit})\n\nprint(paging(3, 20))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define paging. Each call supplies values for page, limit, in that order.",
+          "The encoder joins named parameters with an ampersand.",
+          "Separate the function definition from the example call.",
+          "Run paging(3, 20) and display the returned value. The result here is page=3&limit=20."
+        ],
+        "why": "The encoder joins named parameters with an ampersand. The example returns page=3&limit=20.",
+        "out": "page=3&limit=20",
+        "cases": [
+          [
+            "paging(3, 20)",
+            "page=3&limit=20"
+          ],
+          [
+            "paging(1, 10)",
+            "page=1&limit=10"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing paging(3, 20) by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define paging(page, limit). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A query string with page first and limit second. Separate the pairs with & and omit the leading ?."
+          ],
+          [
+            "Test",
+            "Call paging(3, 20) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define paging(page, limit). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A query string with page first and limit second. Separate the pairs with & and omit the leading ?."
+        ],
+        [
+          "Test",
+          "Call paging(1, 10) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-05"
+    },
+    {
+      "title": "Escape a single path segment including slashes",
+      "prompt": "Function — Define segment(text). Use the arguments so it also works with other inputs.\nReturn — One URL path segment. Encode spaces as %20 and slashes as %2F so the value stays in a single segment.\nTest — Call segment('a/b') and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef segment(text):\n    return url.quote(text,safe='')\n\nprint(segment('a/b'))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define segment. Each call supplies values for text, in that order.",
+        "An empty safe list forces embedded slashes to be encoded as data.",
+        "Separate the function definition from the example call.",
+        "Run segment('a/b') and display the returned value. The result here is a%2Fb."
+      ],
+      "why": "An empty safe list forces embedded slashes to be encoded as data. The example returns a%2Fb.",
+      "out": "a%2Fb",
+      "cases": [
+        [
+          "segment('a/b')",
+          "a%2Fb"
+        ],
+        [
+          "segment('my file')",
+          "my%20file"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing segment('a/b') by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Escape a single path segment including slashes",
+        "prompt": "Function — Define segment(text). Use the arguments so it also works with other inputs.\nReturn — One URL path segment. Encode spaces as %20 and slashes as %2F so the value stays in a single segment.\nTest — Call segment('my file') and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef segment(text):\n    return url.quote(text,safe='')\n\nprint(segment('my file'))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define segment. Each call supplies values for text, in that order.",
+          "An empty safe list forces embedded slashes to be encoded as data.",
+          "Separate the function definition from the example call.",
+          "Run segment('my file') and display the returned value. The result here is my%20file."
+        ],
+        "why": "An empty safe list forces embedded slashes to be encoded as data. The example returns my%20file.",
+        "out": "my%20file",
+        "cases": [
+          [
+            "segment('my file')",
+            "my%20file"
+          ],
+          [
+            "segment('a/b')",
+            "a%2Fb"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing segment('my file') by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define segment(text). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "One URL path segment. Encode spaces as %20 and slashes as %2F so the value stays in a single segment."
+          ],
+          [
+            "Test",
+            "Call segment('my file') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define segment(text). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "One URL path segment. Encode spaces as %20 and slashes as %2F so the value stays in a single segment."
+        ],
+        [
+          "Test",
+          "Call segment('a/b') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-06"
+    },
+    {
+      "title": "Extract only the path from a URL",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define path(link). Use the arguments so it also works with other inputs.\nReturn — Only the path portion of the URL. Keep the leading slash and discard the scheme, host, query and fragment.\nTest — Call path('https://example.org/tasks?q=x') and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef path(link):\n    return url.urlsplit(link).path\n\nprint(path('https://example.org/tasks?q=x'))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define path. Each call supplies values for link, in that order.",
+        "urlsplit separates the path from the host and query.",
+        "Separate the function definition from the example call.",
+        "Run path('https://example.org/tasks?q=x') and display the returned value. The result here is /tasks."
+      ],
+      "why": "urlsplit separates the path from the host and query. The example returns /tasks.",
+      "out": "/tasks",
+      "cases": [
+        [
+          "path('https://example.org/tasks?q=x')",
+          "/tasks"
+        ],
+        [
+          "path('/users/3?page=2')",
+          "/users/3"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "import urllib.parse as url\ndef path(link):\n    return url.urlsplit(link).query\n\nprint(path('https://example.org/tasks?q=x'))",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Check the value returned by path before printing it.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Extract only the path from a URL",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define path(link). Use the arguments so it also works with other inputs.\nReturn — Only the path portion of the URL. Keep the leading slash and discard the scheme, host, query and fragment.\nTest — Call path('/users/3?page=2') and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef path(link):\n    return url.urlsplit(link).path\n\nprint(path('/users/3?page=2'))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define path. Each call supplies values for link, in that order.",
+          "urlsplit separates the path from the host and query.",
+          "Separate the function definition from the example call.",
+          "Run path('/users/3?page=2') and display the returned value. The result here is /users/3."
+        ],
+        "why": "urlsplit separates the path from the host and query. The example returns /users/3.",
+        "out": "/users/3",
+        "cases": [
+          [
+            "path('/users/3?page=2')",
+            "/users/3"
+          ],
+          [
+            "path('https://example.org/tasks?q=x')",
+            "/tasks"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "import urllib.parse as url\ndef path(link):\n    return url.urlsplit(link).query\n\nprint(path('/users/3?page=2'))",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Check the value returned by path before printing it.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define path(link). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "Only the path portion of the URL. Keep the leading slash and discard the scheme, host, query and fragment."
+          ],
+          [
+            "Test",
+            "Call path('/users/3?page=2') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define path(link). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "Only the path portion of the URL. Keep the leading slash and discard the scheme, host, query and fragment."
+        ],
+        [
+          "Test",
+          "Call path('https://example.org/tasks?q=x') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-07"
+    },
+    {
+      "title": "Decode the first q value in a query string",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define term(query). Use the arguments so it also works with other inputs.\nReturn — The first decoded value of the q parameter. Convert + to a space and decode percent escapes.\nTest — Call term('q=red+car') and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef term(query):\n    return url.parse_qs(query)['q'][0]\n\nprint(term('q=red+car'))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define term. Each call supplies values for query, in that order.",
+        "Each parsed key maps to a list because a query can repeat a key.",
+        "Separate the function definition from the example call.",
+        "Run term('q=red+car') and display the returned value. The result here is red car."
+      ],
+      "why": "Each parsed key maps to a list because a query can repeat a key. The example returns red car.",
+      "out": "red car",
+      "cases": [
+        [
+          "term('q=red+car')",
+          "red car"
+        ],
+        [
+          "term('q=CSS%26JS')",
+          "CSS&JS"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "import urllib.parse as url\ndef term(query):\n    return url.parse_qs(query)['q']\n\nprint(term('q=red+car'))",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Check the value returned by term before printing it.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Decode the first q value in a query string",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define term(query). Use the arguments so it also works with other inputs.\nReturn — The first decoded value of the q parameter. Convert + to a space and decode percent escapes.\nTest — Call term('q=CSS%26JS') and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef term(query):\n    return url.parse_qs(query)['q'][0]\n\nprint(term('q=CSS%26JS'))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define term. Each call supplies values for query, in that order.",
+          "Each parsed key maps to a list because a query can repeat a key.",
+          "Separate the function definition from the example call.",
+          "Run term('q=CSS%26JS') and display the returned value. The result here is CSS&JS."
+        ],
+        "why": "Each parsed key maps to a list because a query can repeat a key. The example returns CSS&JS.",
+        "out": "CSS&JS",
+        "cases": [
+          [
+            "term('q=CSS%26JS')",
+            "CSS&JS"
+          ],
+          [
+            "term('q=red+car')",
+            "red car"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "import urllib.parse as url\ndef term(query):\n    return url.parse_qs(query)['q']\n\nprint(term('q=CSS%26JS'))",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Check the value returned by term before printing it.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define term(query). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The first decoded value of the q parameter. Convert + to a space and decode percent escapes."
+          ],
+          [
+            "Test",
+            "Call term('q=CSS%26JS') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define term(query). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The first decoded value of the q parameter. Convert + to a space and decode percent escapes."
+        ],
+        [
+          "Test",
+          "Call term('q=red+car') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-08"
+    },
+    {
+      "title": "Encode multiple tag parameters",
+      "prompt": "Function — Define tags(values). Use the arguments so it also works with other inputs.\nReturn — A query string containing one tag parameter per item. Preserve the order and separate the pairs with &.\nTest — Call tags(['git','css']) and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef tags(values):\n    return url.urlencode({'tag':values},doseq=True)\n\nprint(tags(['git','css']))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define tags. Each call supplies values for values, in that order.",
+        "doseq emits a separate tag pair for each list entry.",
+        "Separate the function definition from the example call.",
+        "Run tags(['git','css']) and display the returned value. The result here is tag=git&tag=css."
+      ],
+      "why": "doseq emits a separate tag pair for each list entry. The example returns tag=git&tag=css.",
+      "out": "tag=git&tag=css",
+      "cases": [
+        [
+          "tags(['git','css'])",
+          "tag=git&tag=css"
+        ],
+        [
+          "tags(['api'])",
+          "tag=api"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing tags(['git','css']) by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Encode multiple tag parameters",
+        "prompt": "Function — Define tags(values). Use the arguments so it also works with other inputs.\nReturn — A query string containing one tag parameter per item. Preserve the order and separate the pairs with &.\nTest — Call tags(['api']) and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef tags(values):\n    return url.urlencode({'tag':values},doseq=True)\n\nprint(tags(['api']))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define tags. Each call supplies values for values, in that order.",
+          "doseq emits a separate tag pair for each list entry.",
+          "Separate the function definition from the example call.",
+          "Run tags(['api']) and display the returned value. The result here is tag=api."
+        ],
+        "why": "doseq emits a separate tag pair for each list entry. The example returns tag=api.",
+        "out": "tag=api",
+        "cases": [
+          [
+            "tags(['api'])",
+            "tag=api"
+          ],
+          [
+            "tags(['git','css'])",
+            "tag=git&tag=css"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing tags(['api']) by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define tags(values). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A query string containing one tag parameter per item. Preserve the order and separate the pairs with &."
+          ],
+          [
+            "Test",
+            "Call tags(['api']) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define tags(values). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A query string containing one tag parameter per item. Preserve the order and separate the pairs with &."
+        ],
+        [
+          "Test",
+          "Call tags(['git','css']) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-09"
+    },
+    {
+      "title": "Build /users/ID/tasks with a q parameter",
+      "prompt": "Function — Define search(uid, text). Use the arguments so it also works with other inputs.\nReturn — The path /users/ID/tasks followed by a query parameter named q. Substitute uid for ID and URL-encode text.\nTest — Call search(3, 'red car') and print the returned value once, outside the function.",
+      "answer": "import urllib.parse as url\ndef search(uid, text):\n    return f'/users/{uid}/tasks?' + url.urlencode({'q':text})\n\nprint(search(3, 'red car'))",
+      "lines": [
+        "Use the short name url for Python’s URL tools.",
+        "Define search. Each call supplies values for uid, text, in that order.",
+        "Put the user ID in the path and encode the search phrase in the query.",
+        "Separate the function definition from the example call.",
+        "Run search(3, 'red car') and display the returned value. The result here is /users/3/tasks?q=red+car."
+      ],
+      "why": "Put the user ID in the path and encode the search phrase in the query. The example returns /users/3/tasks?q=red+car.",
+      "out": "/users/3/tasks?q=red+car",
+      "cases": [
+        [
+          "search(3, 'red car')",
+          "/users/3/tasks?q=red+car"
+        ],
+        [
+          "search(8, 'x&y')",
+          "/users/8/tasks?q=x%26y"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing search(3, 'red car') by hand.",
+      "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+      "variation": {
+        "title": "Build /users/ID/tasks with a q parameter",
+        "prompt": "Function — Define search(uid, text). Use the arguments so it also works with other inputs.\nReturn — The path /users/ID/tasks followed by a query parameter named q. Substitute uid for ID and URL-encode text.\nTest — Call search(8, 'x&y') and print the returned value once, outside the function.",
+        "answer": "import urllib.parse as url\ndef search(uid, text):\n    return f'/users/{uid}/tasks?' + url.urlencode({'q':text})\n\nprint(search(8, 'x&y'))",
+        "lines": [
+          "Use the short name url for Python’s URL tools.",
+          "Define search. Each call supplies values for uid, text, in that order.",
+          "Put the user ID in the path and encode the search phrase in the query.",
+          "Separate the function definition from the example call.",
+          "Run search(8, 'x&y') and display the returned value. The result here is /users/8/tasks?q=x%26y."
+        ],
+        "why": "Put the user ID in the path and encode the search phrase in the query. The example returns /users/8/tasks?q=x%26y.",
+        "out": "/users/8/tasks?q=x%26y",
+        "cases": [
+          [
+            "search(8, 'x&y')",
+            "/users/8/tasks?q=x%26y"
+          ],
+          [
+            "search(3, 'red car')",
+            "/users/3/tasks?q=red+car"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Keep path segments separate from query parameters. Encode values once, before joining them into a URL. Try tracing search(8, 'x&y') by hand.",
+        "use": "Construct a link for a filtered search screen without breaking user input containing spaces or symbols.",
+        "brief": [
+          [
+            "Function",
+            "Define search(uid, text). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The path /users/ID/tasks followed by a query parameter named q. Substitute uid for ID and URL-encode text."
+          ],
+          [
+            "Test",
+            "Call search(8, 'x&y') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define search(uid, text). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The path /users/ID/tasks followed by a query parameter named q. Substitute uid for ID and URL-encode text."
+        ],
+        [
+          "Test",
+          "Call search(3, 'red car') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-03-10"
+    }
+  ],
+  "id": "api-03",
+  "version": 1
+}

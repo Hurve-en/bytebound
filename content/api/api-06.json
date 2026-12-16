@@ -1,0 +1,899 @@
+{
+  "name": "Status codes & errors",
+  "items": [
+    {
+      "title": "Check for status 200",
+      "prompt": "Function — Define ok(status). Use the arguments so it also works with other inputs.\nReturn — True for status 200 only. Other successful codes must also return False here.\nTest — Call ok(200) and print the returned value once, outside the function.",
+      "answer": "def ok(status):\n    return status == 200\n\nprint(ok(200))",
+      "lines": [
+        "Define ok. Each call supplies values for status, in that order.",
+        "200 means the request succeeded.",
+        "Separate the function definition from the example call.",
+        "Run ok(200) and display the returned value. The result here is True."
+      ],
+      "why": "200 means the request succeeded. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "ok(200)",
+          true
+        ],
+        [
+          "ok(404)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing ok(200) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Check for status 200",
+        "prompt": "Function — Define ok(status). Use the arguments so it also works with other inputs.\nReturn — True for status 200 only. Other successful codes must also return False here.\nTest — Call ok(404) and print the returned value once, outside the function.",
+        "answer": "def ok(status):\n    return status == 200\n\nprint(ok(404))",
+        "lines": [
+          "Define ok. Each call supplies values for status, in that order.",
+          "200 means the request succeeded.",
+          "Separate the function definition from the example call.",
+          "Run ok(404) and display the returned value. The result here is False."
+        ],
+        "why": "200 means the request succeeded. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "ok(404)",
+            false
+          ],
+          [
+            "ok(200)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing ok(404) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define ok(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True for status 200 only. Other successful codes must also return False here."
+          ],
+          [
+            "Test",
+            "Call ok(404) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define ok(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True for status 200 only. Other successful codes must also return False here."
+        ],
+        [
+          "Test",
+          "Call ok(200) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-01"
+    },
+    {
+      "title": "Check for creation status 201",
+      "prompt": "Function — Define created(status). Use the arguments so it also works with other inputs.\nReturn — True only when the server reports that a new resource was created with status 201.\nTest — Call created(201) and print the returned value once, outside the function.",
+      "answer": "def created(status):\n    return status == 201\n\nprint(created(201))",
+      "lines": [
+        "Define created. Each call supplies values for status, in that order.",
+        "201 indicates that the operation created a resource.",
+        "Separate the function definition from the example call.",
+        "Run created(201) and display the returned value. The result here is True."
+      ],
+      "why": "201 indicates that the operation created a resource. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "created(201)",
+          true
+        ],
+        [
+          "created(200)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing created(201) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Check for creation status 201",
+        "prompt": "Function — Define created(status). Use the arguments so it also works with other inputs.\nReturn — True only when the server reports that a new resource was created with status 201.\nTest — Call created(200) and print the returned value once, outside the function.",
+        "answer": "def created(status):\n    return status == 201\n\nprint(created(200))",
+        "lines": [
+          "Define created. Each call supplies values for status, in that order.",
+          "201 indicates that the operation created a resource.",
+          "Separate the function definition from the example call.",
+          "Run created(200) and display the returned value. The result here is False."
+        ],
+        "why": "201 indicates that the operation created a resource. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "created(200)",
+            false
+          ],
+          [
+            "created(201)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing created(200) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define created(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only when the server reports that a new resource was created with status 201."
+          ],
+          [
+            "Test",
+            "Call created(200) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define created(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only when the server reports that a new resource was created with status 201."
+        ],
+        [
+          "Test",
+          "Call created(201) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-02"
+    },
+    {
+      "title": "Check for any 2xx response",
+      "prompt": "Function — Define success(status). Use the arguments so it also works with other inputs.\nReturn — True for any status from 200 through 299 inclusive. Return False outside that range.\nTest — Call success(204) and print the returned value once, outside the function.",
+      "answer": "def success(status):\n    return 200 <= status < 300\n\nprint(success(204))",
+      "lines": [
+        "Define success. Each call supplies values for status, in that order.",
+        "All integers from 200 through 299 belong to the success class.",
+        "Separate the function definition from the example call.",
+        "Run success(204) and display the returned value. The result here is True."
+      ],
+      "why": "All integers from 200 through 299 belong to the success class. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "success(204)",
+          true
+        ],
+        [
+          "success(300)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing success(204) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Check for any 2xx response",
+        "prompt": "Function — Define success(status). Use the arguments so it also works with other inputs.\nReturn — True for any status from 200 through 299 inclusive. Return False outside that range.\nTest — Call success(300) and print the returned value once, outside the function.",
+        "answer": "def success(status):\n    return 200 <= status < 300\n\nprint(success(300))",
+        "lines": [
+          "Define success. Each call supplies values for status, in that order.",
+          "All integers from 200 through 299 belong to the success class.",
+          "Separate the function definition from the example call.",
+          "Run success(300) and display the returned value. The result here is False."
+        ],
+        "why": "All integers from 200 through 299 belong to the success class. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "success(300)",
+            false
+          ],
+          [
+            "success(204)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing success(300) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define success(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True for any status from 200 through 299 inclusive. Return False outside that range."
+          ],
+          [
+            "Test",
+            "Call success(300) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define success(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True for any status from 200 through 299 inclusive. Return False outside that range."
+        ],
+        [
+          "Test",
+          "Call success(204) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-03"
+    },
+    {
+      "title": "Return None on 204 and the body otherwise",
+      "prompt": "Function — Define read(status, body). Use the arguments so it also works with other inputs.\nReturn — None if the response has status 204. Otherwise return the supplied body unchanged.\nTest — Call read(204, '') and print the returned value once, outside the function.",
+      "answer": "def read(status, body):\n    return None if status==204 else body\n\nprint(read(204, ''))",
+      "lines": [
+        "Define read. Each call supplies values for status, body, in that order.",
+        "204 has no content so the client skips reading a payload.",
+        "Separate the function definition from the example call.",
+        "Run read(204, '') and display the returned value. The result here is None."
+      ],
+      "why": "204 has no content so the client skips reading a payload. The example returns None.",
+      "out": "None",
+      "cases": [
+        [
+          "read(204, '')",
+          null
+        ],
+        [
+          "read(200, 'Git')",
+          "Git"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing read(204, '') by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Return None on 204 and the body otherwise",
+        "prompt": "Function — Define read(status, body). Use the arguments so it also works with other inputs.\nReturn — None if the response has status 204. Otherwise return the supplied body unchanged.\nTest — Call read(200, 'Git') and print the returned value once, outside the function.",
+        "answer": "def read(status, body):\n    return None if status==204 else body\n\nprint(read(200, 'Git'))",
+        "lines": [
+          "Define read. Each call supplies values for status, body, in that order.",
+          "204 has no content so the client skips reading a payload.",
+          "Separate the function definition from the example call.",
+          "Run read(200, 'Git') and display the returned value. The result here is Git."
+        ],
+        "why": "204 has no content so the client skips reading a payload. The example returns Git.",
+        "out": "Git",
+        "cases": [
+          [
+            "read(200, 'Git')",
+            "Git"
+          ],
+          [
+            "read(204, '')",
+            null
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing read(200, 'Git') by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define read(status, body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "None if the response has status 204. Otherwise return the supplied body unchanged."
+          ],
+          [
+            "Test",
+            "Call read(200, 'Git') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define read(status, body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "None if the response has status 204. Otherwise return the supplied body unchanged."
+        ],
+        [
+          "Test",
+          "Call read(204, '') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-04"
+    },
+    {
+      "title": "Classify a 4xx or 5xx code as client or server",
+      "prompt": "Function — Define category(status). Use the arguments so it also works with other inputs.\nReturn — The text \"client\" for codes from 400 to 499 or \"server\" for codes from 500 to 599. Inputs are limited to those ranges.\nTest — Call category(404) and print the returned value once, outside the function.",
+      "answer": "def category(status):\n    return 'client' if status < 500 else 'server'\n\nprint(category(404))",
+      "lines": [
+        "Define category. Each call supplies values for status, in that order.",
+        "The hundreds digit distinguishes the two error classes.",
+        "Separate the function definition from the example call.",
+        "Run category(404) and display the returned value. The result here is client."
+      ],
+      "why": "The hundreds digit distinguishes the two error classes. The example returns client.",
+      "out": "client",
+      "cases": [
+        [
+          "category(404)",
+          "client"
+        ],
+        [
+          "category(502)",
+          "server"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing category(404) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Classify a 4xx or 5xx code as client or server",
+        "prompt": "Function — Define category(status). Use the arguments so it also works with other inputs.\nReturn — The text \"client\" for codes from 400 to 499 or \"server\" for codes from 500 to 599. Inputs are limited to those ranges.\nTest — Call category(502) and print the returned value once, outside the function.",
+        "answer": "def category(status):\n    return 'client' if status < 500 else 'server'\n\nprint(category(502))",
+        "lines": [
+          "Define category. Each call supplies values for status, in that order.",
+          "The hundreds digit distinguishes the two error classes.",
+          "Separate the function definition from the example call.",
+          "Run category(502) and display the returned value. The result here is server."
+        ],
+        "why": "The hundreds digit distinguishes the two error classes. The example returns server.",
+        "out": "server",
+        "cases": [
+          [
+            "category(502)",
+            "server"
+          ],
+          [
+            "category(404)",
+            "client"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing category(502) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define category(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The text \"client\" for codes from 400 to 499 or \"server\" for codes from 500 to 599. Inputs are limited to those ranges."
+          ],
+          [
+            "Test",
+            "Call category(502) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define category(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The text \"client\" for codes from 400 to 499 or \"server\" for codes from 500 to 599. Inputs are limited to those ranges."
+        ],
+        [
+          "Test",
+          "Call category(404) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-05"
+    },
+    {
+      "title": "Read error or return Unknown when missing",
+      "prompt": "Function — Define message(data). Use the arguments so it also works with other inputs.\nReturn — The value of the \"error\" field, or \"Unknown\" with a capital U if it is missing.\nTest — Call message({'error':'Invalid'}) and print the returned value once, outside the function.",
+      "answer": "def message(data):\n    return data.get('error','Unknown')\n\nprint(message({'error':'Invalid'}))",
+      "lines": [
+        "Define message. Each call supplies values for data, in that order.",
+        "A fallback message handles a missing error field.",
+        "Separate the function definition from the example call.",
+        "Run message({'error':'Invalid'}) and display the returned value. The result here is Invalid."
+      ],
+      "why": "A fallback message handles a missing error field. The example returns Invalid.",
+      "out": "Invalid",
+      "cases": [
+        [
+          "message({'error':'Invalid'})",
+          "Invalid"
+        ],
+        [
+          "message({})",
+          "Unknown"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing message({'error':'Invalid'}) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Read error or return Unknown when missing",
+        "prompt": "Function — Define message(data). Use the arguments so it also works with other inputs.\nReturn — The value of the \"error\" field, or \"Unknown\" with a capital U if it is missing.\nTest — Call message({}) and print the returned value once, outside the function.",
+        "answer": "def message(data):\n    return data.get('error','Unknown')\n\nprint(message({}))",
+        "lines": [
+          "Define message. Each call supplies values for data, in that order.",
+          "A fallback message handles a missing error field.",
+          "Separate the function definition from the example call.",
+          "Run message({}) and display the returned value. The result here is Unknown."
+        ],
+        "why": "A fallback message handles a missing error field. The example returns Unknown.",
+        "out": "Unknown",
+        "cases": [
+          [
+            "message({})",
+            "Unknown"
+          ],
+          [
+            "message({'error':'Invalid'})",
+            "Invalid"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing message({}) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define message(data). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The value of the \"error\" field, or \"Unknown\" with a capital U if it is missing."
+          ],
+          [
+            "Test",
+            "Call message({}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define message(data). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The value of the \"error\" field, or \"Unknown\" with a capital U if it is missing."
+        ],
+        [
+          "Test",
+          "Call message({'error':'Invalid'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-06"
+    },
+    {
+      "title": "Return missing for 404 and found for 200",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define lookup(status). Use the arguments so it also works with other inputs.\nReturn — The string \"missing\" for 404 and \"found\" for 200. These are the only two inputs.\nTest — Call lookup(404) and print the returned value once, outside the function.",
+      "answer": "def lookup(status):\n    return 'missing' if status==404 else 'found'\n\nprint(lookup(404))",
+      "lines": [
+        "Define lookup. Each call supplies values for status, in that order.",
+        "A missing resource can lead to a useful empty view.",
+        "Separate the function definition from the example call.",
+        "Run lookup(404) and display the returned value. The result here is missing."
+      ],
+      "why": "A missing resource can lead to a useful empty view. The example returns missing.",
+      "out": "missing",
+      "cases": [
+        [
+          "lookup(404)",
+          "missing"
+        ],
+        [
+          "lookup(200)",
+          "found"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def lookup(status):\n    return 'missing' if status==400 else 'found'\n\nprint(lookup(404))",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Check the value returned by lookup before printing it.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Return missing for 404 and found for 200",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define lookup(status). Use the arguments so it also works with other inputs.\nReturn — The string \"missing\" for 404 and \"found\" for 200. These are the only two inputs.\nTest — Call lookup(200) and print the returned value once, outside the function.",
+        "answer": "def lookup(status):\n    return 'missing' if status==404 else 'found'\n\nprint(lookup(200))",
+        "lines": [
+          "Define lookup. Each call supplies values for status, in that order.",
+          "A missing resource can lead to a useful empty view.",
+          "Separate the function definition from the example call.",
+          "Run lookup(200) and display the returned value. The result here is found."
+        ],
+        "why": "A missing resource can lead to a useful empty view. The example returns found.",
+        "out": "found",
+        "cases": [
+          [
+            "lookup(200)",
+            "found"
+          ],
+          [
+            "lookup(404)",
+            "missing"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def lookup(status):\n    return 'missing' if status==400 else 'found'\n\nprint(lookup(200))",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Check the value returned by lookup before printing it.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define lookup(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The string \"missing\" for 404 and \"found\" for 200. These are the only two inputs."
+          ],
+          [
+            "Test",
+            "Call lookup(200) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define lookup(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The string \"missing\" for 404 and \"found\" for 200. These are the only two inputs."
+        ],
+        [
+          "Test",
+          "Call lookup(404) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-07"
+    },
+    {
+      "title": "Detect status 429 for a rate limit",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define limited(status). Use the arguments so it also works with other inputs.\nReturn — True only when the status is 429, the rate-limit response.\nTest — Call limited(429) and print the returned value once, outside the function.",
+      "answer": "def limited(status):\n    return status==429\n\nprint(limited(429))",
+      "lines": [
+        "Define limited. Each call supplies values for status, in that order.",
+        "429 tells the client it has sent too many requests.",
+        "Separate the function definition from the example call.",
+        "Run limited(429) and display the returned value. The result here is True."
+      ],
+      "why": "429 tells the client it has sent too many requests. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "limited(429)",
+          true
+        ],
+        [
+          "limited(400)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def limited(status):\n    return status==409\n\nprint(limited(429))",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Check the value returned by limited before printing it.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Detect status 429 for a rate limit",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define limited(status). Use the arguments so it also works with other inputs.\nReturn — True only when the status is 429, the rate-limit response.\nTest — Call limited(400) and print the returned value once, outside the function.",
+        "answer": "def limited(status):\n    return status==429\n\nprint(limited(400))",
+        "lines": [
+          "Define limited. Each call supplies values for status, in that order.",
+          "429 tells the client it has sent too many requests.",
+          "Separate the function definition from the example call.",
+          "Run limited(400) and display the returned value. The result here is False."
+        ],
+        "why": "429 tells the client it has sent too many requests. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "limited(400)",
+            false
+          ],
+          [
+            "limited(429)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def limited(status):\n    return status==409\n\nprint(limited(400))",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Check the value returned by limited before printing it.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define limited(status). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only when the status is 429, the rate-limit response."
+          ],
+          [
+            "Test",
+            "Call limited(400) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define limited(status). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only when the status is 429, the rate-limit response."
+        ],
+        [
+          "Test",
+          "Call limited(429) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-08"
+    },
+    {
+      "title": "Decode JSON for 200 and return None for 204",
+      "prompt": "Function — Define parse(status, body). Use the arguments so it also works with other inputs.\nReturn — A decoded Python object when the status is 200. For 204 return None without trying to decode an empty body.\nTest — Call parse(200, '{\"id\":1}') and print the returned value once, outside the function.",
+      "answer": "import json\ndef parse(status, body):\n    return json.loads(body) if status==200 else None\n\nprint(parse(200, '{\"id\":1}'))",
+      "lines": [
+        "Load the standard JSON encoder and decoder.",
+        "Define parse. Each call supplies values for status, body, in that order.",
+        "A conditional expression only evaluates the chosen branch, avoiding a decode error on empty text.",
+        "Separate the function definition from the example call.",
+        "Run parse(200, '{\"id\":1}') and display the returned value. The result here is {'id': 1}."
+      ],
+      "why": "A conditional expression only evaluates the chosen branch, avoiding a decode error on empty text. The example returns {'id': 1}.",
+      "out": "{'id': 1}",
+      "cases": [
+        [
+          "parse(200, '{\"id\":1}')",
+          {
+            "id": 1
+          }
+        ],
+        [
+          "parse(204, '')",
+          null
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing parse(200, '{\"id\":1}') by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Decode JSON for 200 and return None for 204",
+        "prompt": "Function — Define parse(status, body). Use the arguments so it also works with other inputs.\nReturn — A decoded Python object when the status is 200. For 204 return None without trying to decode an empty body.\nTest — Call parse(204, '') and print the returned value once, outside the function.",
+        "answer": "import json\ndef parse(status, body):\n    return json.loads(body) if status==200 else None\n\nprint(parse(204, ''))",
+        "lines": [
+          "Load the standard JSON encoder and decoder.",
+          "Define parse. Each call supplies values for status, body, in that order.",
+          "A conditional expression only evaluates the chosen branch, avoiding a decode error on empty text.",
+          "Separate the function definition from the example call.",
+          "Run parse(204, '') and display the returned value. The result here is None."
+        ],
+        "why": "A conditional expression only evaluates the chosen branch, avoiding a decode error on empty text. The example returns None.",
+        "out": "None",
+        "cases": [
+          [
+            "parse(204, '')",
+            null
+          ],
+          [
+            "parse(200, '{\"id\":1}')",
+            {
+              "id": 1
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing parse(204, '') by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define parse(status, body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A decoded Python object when the status is 200. For 204 return None without trying to decode an empty body."
+          ],
+          [
+            "Test",
+            "Call parse(204, '') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define parse(status, body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A decoded Python object when the status is 200. For 204 return None without trying to decode an empty body."
+        ],
+        [
+          "Test",
+          "Call parse(200, '{\"id\":1}') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-09"
+    },
+    {
+      "title": "Return data for 2xx and error otherwise",
+      "prompt": "Function — Define result(reply). Use the arguments so it also works with other inputs.\nReturn — The \"data\" field for codes from 200 through 299. For all other codes return the \"error\" field.\nTest — Call result({'status':200,'data':'ok'}) and print the returned value once, outside the function.",
+      "answer": "def result(reply):\n    return reply['data'] if 200<=reply['status']<300 else reply['error']\n\nprint(result({'status':200,'data':'ok'}))",
+      "lines": [
+        "Define result. Each call supplies values for reply, in that order.",
+        "Use the status class to select the matching field in this reply contract.",
+        "Separate the function definition from the example call.",
+        "Run result({'status':200,'data':'ok'}) and display the returned value. The result here is ok."
+      ],
+      "why": "Use the status class to select the matching field in this reply contract. The example returns ok.",
+      "out": "ok",
+      "cases": [
+        [
+          "result({'status':200,'data':'ok'})",
+          "ok"
+        ],
+        [
+          "result({'status':500,'error':'busy'})",
+          "busy"
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing result({'status':200,'data':'ok'}) by hand.",
+      "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+      "variation": {
+        "title": "Return data for 2xx and error otherwise",
+        "prompt": "Function — Define result(reply). Use the arguments so it also works with other inputs.\nReturn — The \"data\" field for codes from 200 through 299. For all other codes return the \"error\" field.\nTest — Call result({'status':500,'error':'busy'}) and print the returned value once, outside the function.",
+        "answer": "def result(reply):\n    return reply['data'] if 200<=reply['status']<300 else reply['error']\n\nprint(result({'status':500,'error':'busy'}))",
+        "lines": [
+          "Define result. Each call supplies values for reply, in that order.",
+          "Use the status class to select the matching field in this reply contract.",
+          "Separate the function definition from the example call.",
+          "Run result({'status':500,'error':'busy'}) and display the returned value. The result here is busy."
+        ],
+        "why": "Use the status class to select the matching field in this reply contract. The example returns busy.",
+        "out": "busy",
+        "cases": [
+          [
+            "result({'status':500,'error':'busy'})",
+            "busy"
+          ],
+          [
+            "result({'status':200,'data':'ok'})",
+            "ok"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Compare numeric codes as integers. A successful response can have an empty body. Try tracing result({'status':500,'error':'busy'}) by hand.",
+        "use": "Choose what the task screen should show when a server responds with success, missing data or an error.",
+        "brief": [
+          [
+            "Function",
+            "Define result(reply). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The \"data\" field for codes from 200 through 299. For all other codes return the \"error\" field."
+          ],
+          [
+            "Test",
+            "Call result({'status':500,'error':'busy'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define result(reply). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The \"data\" field for codes from 200 through 299. For all other codes return the \"error\" field."
+        ],
+        [
+          "Test",
+          "Call result({'status':200,'data':'ok'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-06-10"
+    }
+  ],
+  "id": "api-06",
+  "version": 1
+}

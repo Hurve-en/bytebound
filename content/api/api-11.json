@@ -1,0 +1,907 @@
+{
+  "name": "Validation & contracts",
+  "items": [
+    {
+      "title": "Test for a title key",
+      "prompt": "Function — Define present(body). Use the arguments so it also works with other inputs.\nReturn — True when the dictionary has a \"title\" key, regardless of its value.\nTest — Call present({'title':'Read'}) and print the returned value once, outside the function.",
+      "answer": "def present(body):\n    return 'title' in body\n\nprint(present({'title':'Read'}))",
+      "lines": [
+        "Define present. Each call supplies values for body, in that order.",
+        "Dictionary membership checks keys regardless of their values.",
+        "Separate the function definition from the example call.",
+        "Run present({'title':'Read'}) and display the returned value. The result here is True."
+      ],
+      "why": "Dictionary membership checks keys regardless of their values. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "present({'title':'Read'})",
+          true
+        ],
+        [
+          "present({})",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing present({'title':'Read'}) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Test for a title key",
+        "prompt": "Function — Define present(body). Use the arguments so it also works with other inputs.\nReturn — True when the dictionary has a \"title\" key, regardless of its value.\nTest — Call present({}) and print the returned value once, outside the function.",
+        "answer": "def present(body):\n    return 'title' in body\n\nprint(present({}))",
+        "lines": [
+          "Define present. Each call supplies values for body, in that order.",
+          "Dictionary membership checks keys regardless of their values.",
+          "Separate the function definition from the example call.",
+          "Run present({}) and display the returned value. The result here is False."
+        ],
+        "why": "Dictionary membership checks keys regardless of their values. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "present({})",
+            false
+          ],
+          [
+            "present({'title':'Read'})",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing present({}) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define present(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True when the dictionary has a \"title\" key, regardless of its value."
+          ],
+          [
+            "Test",
+            "Call present({}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define present(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True when the dictionary has a \"title\" key, regardless of its value."
+        ],
+        [
+          "Test",
+          "Call present({'title':'Read'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-01"
+    },
+    {
+      "title": "Check whether a value is a string",
+      "prompt": "Function — Define text(value). Use the arguments so it also works with other inputs.\nReturn — True for a string and False for every other type. Do not convert the input.\nTest — Call text('Git') and print the returned value once, outside the function.",
+      "answer": "def text(value):\n    return isinstance(value,str)\n\nprint(text('Git'))",
+      "lines": [
+        "Define text. Each call supplies values for value, in that order.",
+        "A string type check protects later calls to text methods.",
+        "Separate the function definition from the example call.",
+        "Run text('Git') and display the returned value. The result here is True."
+      ],
+      "why": "A string type check protects later calls to text methods. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "text('Git')",
+          true
+        ],
+        [
+          "text(3)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing text('Git') by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Check whether a value is a string",
+        "prompt": "Function — Define text(value). Use the arguments so it also works with other inputs.\nReturn — True for a string and False for every other type. Do not convert the input.\nTest — Call text(3) and print the returned value once, outside the function.",
+        "answer": "def text(value):\n    return isinstance(value,str)\n\nprint(text(3))",
+        "lines": [
+          "Define text. Each call supplies values for value, in that order.",
+          "A string type check protects later calls to text methods.",
+          "Separate the function definition from the example call.",
+          "Run text(3) and display the returned value. The result here is False."
+        ],
+        "why": "A string type check protects later calls to text methods. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "text(3)",
+            false
+          ],
+          [
+            "text('Git')",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing text(3) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define text(value). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True for a string and False for every other type. Do not convert the input."
+          ],
+          [
+            "Test",
+            "Call text(3) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define text(value). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True for a string and False for every other type. Do not convert the input."
+        ],
+        [
+          "Test",
+          "Call text('Git') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-02"
+    },
+    {
+      "title": "Check if a string is nonblank after trimming",
+      "prompt": "Function — Define filled(title). Use the arguments so it also works with other inputs.\nReturn — True if the string contains at least one character that is not whitespace.\nTest — Call filled('  ') and print the returned value once, outside the function.",
+      "answer": "def filled(title):\n    return bool(title.strip())\n\nprint(filled('  '))",
+      "lines": [
+        "Define filled. Each call supplies values for title, in that order.",
+        "An empty string converts to False.",
+        "Separate the function definition from the example call.",
+        "Run filled('  ') and display the returned value. The result here is False."
+      ],
+      "why": "An empty string converts to False. The example returns False.",
+      "out": "False",
+      "cases": [
+        [
+          "filled('  ')",
+          false
+        ],
+        [
+          "filled(' Ana ')",
+          true
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing filled('  ') by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Check if a string is nonblank after trimming",
+        "prompt": "Function — Define filled(title). Use the arguments so it also works with other inputs.\nReturn — True if the string contains at least one character that is not whitespace.\nTest — Call filled(' Ana ') and print the returned value once, outside the function.",
+        "answer": "def filled(title):\n    return bool(title.strip())\n\nprint(filled(' Ana '))",
+        "lines": [
+          "Define filled. Each call supplies values for title, in that order.",
+          "An empty string converts to False.",
+          "Separate the function definition from the example call.",
+          "Run filled(' Ana ') and display the returned value. The result here is True."
+        ],
+        "why": "An empty string converts to False. The example returns True.",
+        "out": "True",
+        "cases": [
+          [
+            "filled(' Ana ')",
+            true
+          ],
+          [
+            "filled('  ')",
+            false
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing filled(' Ana ') by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define filled(title). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the string contains at least one character that is not whitespace."
+          ],
+          [
+            "Test",
+            "Call filled(' Ana ') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define filled(title). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the string contains at least one character that is not whitespace."
+        ],
+        [
+          "Test",
+          "Call filled('  ') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-03"
+    },
+    {
+      "title": "Check if a page size is between 1 and 100 inclusive",
+      "prompt": "Function — Define size(n). Use the arguments so it also works with other inputs.\nReturn — True if the page size is from 1 through 100 inclusive.\nTest — Call size(100) and print the returned value once, outside the function.",
+      "answer": "def size(n):\n    return 1<=n<=100\n\nprint(size(100))",
+      "lines": [
+        "Define size. Each call supplies values for n, in that order.",
+        "A chained comparison checks both lower and upper bounds.",
+        "Separate the function definition from the example call.",
+        "Run size(100) and display the returned value. The result here is True."
+      ],
+      "why": "A chained comparison checks both lower and upper bounds. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "size(100)",
+          true
+        ],
+        [
+          "size(0)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing size(100) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Check if a page size is between 1 and 100 inclusive",
+        "prompt": "Function — Define size(n). Use the arguments so it also works with other inputs.\nReturn — True if the page size is from 1 through 100 inclusive.\nTest — Call size(0) and print the returned value once, outside the function.",
+        "answer": "def size(n):\n    return 1<=n<=100\n\nprint(size(0))",
+        "lines": [
+          "Define size. Each call supplies values for n, in that order.",
+          "A chained comparison checks both lower and upper bounds.",
+          "Separate the function definition from the example call.",
+          "Run size(0) and display the returned value. The result here is False."
+        ],
+        "why": "A chained comparison checks both lower and upper bounds. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "size(0)",
+            false
+          ],
+          [
+            "size(100)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing size(0) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define size(n). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if the page size is from 1 through 100 inclusive."
+          ],
+          [
+            "Test",
+            "Call size(0) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define size(n). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if the page size is from 1 through 100 inclusive."
+        ],
+        [
+          "Test",
+          "Call size(100) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-04"
+    },
+    {
+      "title": "Check for a genuine Boolean flag",
+      "prompt": "Function — Define flag(value). Use the arguments so it also works with other inputs.\nReturn — True only for an actual Boolean. Reject integers even when they are 0 or 1.\nTest — Call flag(True) and print the returned value once, outside the function.",
+      "answer": "def flag(value):\n    return type(value) is bool\n\nprint(flag(True))",
+      "lines": [
+        "Define flag. Each call supplies values for value, in that order.",
+        "The number one compares equal to True but has a different type.",
+        "Separate the function definition from the example call.",
+        "Run flag(True) and display the returned value. The result here is True."
+      ],
+      "why": "The number one compares equal to True but has a different type. The example returns True.",
+      "out": "True",
+      "cases": [
+        [
+          "flag(True)",
+          true
+        ],
+        [
+          "flag(1)",
+          false
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing flag(True) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Check for a genuine Boolean flag",
+        "prompt": "Function — Define flag(value). Use the arguments so it also works with other inputs.\nReturn — True only for an actual Boolean. Reject integers even when they are 0 or 1.\nTest — Call flag(1) and print the returned value once, outside the function.",
+        "answer": "def flag(value):\n    return type(value) is bool\n\nprint(flag(1))",
+        "lines": [
+          "Define flag. Each call supplies values for value, in that order.",
+          "The number one compares equal to True but has a different type.",
+          "Separate the function definition from the example call.",
+          "Run flag(1) and display the returned value. The result here is False."
+        ],
+        "why": "The number one compares equal to True but has a different type. The example returns False.",
+        "out": "False",
+        "cases": [
+          [
+            "flag(1)",
+            false
+          ],
+          [
+            "flag(True)",
+            true
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing flag(1) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define flag(value). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True only for an actual Boolean. Reject integers even when they are 0 or 1."
+          ],
+          [
+            "Test",
+            "Call flag(1) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define flag(value). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True only for an actual Boolean. Reject integers even when they are 0 or 1."
+        ],
+        [
+          "Test",
+          "Call flag(True) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-05"
+    },
+    {
+      "title": "Return a trimmed title or an empty string for a missing key",
+      "prompt": "Function — Define normalize(body). Use the arguments so it also works with other inputs.\nReturn — The title with whitespace trimmed from both ends. If the key is missing, return an empty string.\nTest — Call normalize({'title':' Git '}) and print the returned value once, outside the function.",
+      "answer": "def normalize(body):\n    return body.get('title','').strip()\n\nprint(normalize({'title':' Git '}))",
+      "lines": [
+        "Define normalize. Each call supplies values for body, in that order.",
+        "A string fallback lets both cases use the same strip operation.",
+        "Separate the function definition from the example call.",
+        "Run normalize({'title':' Git '}) and display the returned value. The result here is Git."
+      ],
+      "why": "A string fallback lets both cases use the same strip operation. The example returns Git.",
+      "out": "Git",
+      "cases": [
+        [
+          "normalize({'title':' Git '})",
+          "Git"
+        ],
+        [
+          "normalize({})",
+          ""
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing normalize({'title':' Git '}) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Return a trimmed title or an empty string for a missing key",
+        "prompt": "Function — Define normalize(body). Use the arguments so it also works with other inputs.\nReturn — The title with whitespace trimmed from both ends. If the key is missing, return an empty string.\nTest — Call normalize({}) and print the returned value once, outside the function.",
+        "answer": "def normalize(body):\n    return body.get('title','').strip()\n\nprint(normalize({}))",
+        "lines": [
+          "Define normalize. Each call supplies values for body, in that order.",
+          "A string fallback lets both cases use the same strip operation.",
+          "Separate the function definition from the example call.",
+          "Run normalize({}) and display the returned value. The result here is ."
+        ],
+        "why": "A string fallback lets both cases use the same strip operation. The example returns .",
+        "out": "",
+        "cases": [
+          [
+            "normalize({})",
+            ""
+          ],
+          [
+            "normalize({'title':' Git '})",
+            "Git"
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing normalize({}) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define normalize(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "The title with whitespace trimmed from both ends. If the key is missing, return an empty string."
+          ],
+          [
+            "Test",
+            "Call normalize({}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define normalize(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "The title with whitespace trimmed from both ends. If the key is missing, return an empty string."
+        ],
+        [
+          "Test",
+          "Call normalize({'title':' Git '}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-06"
+    },
+    {
+      "title": "Check if id and title are both present",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define valid(body). Use the arguments so it also works with other inputs.\nReturn — True if both \"id\" and \"title\" keys exist. Additional keys are allowed.\nTest — Call valid({'id':1}) and print the returned value once, outside the function.",
+      "answer": "def valid(body):\n    return {'id','title'} <= set(body)\n\nprint(valid({'id':1}))",
+      "lines": [
+        "Define valid. Each call supplies values for body, in that order.",
+        "The required keys must be a subset of all keys supplied.",
+        "Separate the function definition from the example call.",
+        "Run valid({'id':1}) and display the returned value. The result here is False."
+      ],
+      "why": "The required keys must be a subset of all keys supplied. The example returns False.",
+      "out": "False",
+      "cases": [
+        [
+          "valid({'id':1})",
+          false
+        ],
+        [
+          "valid({'id':1,'title':'CSS'})",
+          true
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def valid(body):\n    return 'id' in body or 'title' in body\n\nprint(valid({'id':1}))",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Check the value returned by valid before printing it.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Check if id and title are both present",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define valid(body). Use the arguments so it also works with other inputs.\nReturn — True if both \"id\" and \"title\" keys exist. Additional keys are allowed.\nTest — Call valid({'id':1,'title':'CSS'}) and print the returned value once, outside the function.",
+        "answer": "def valid(body):\n    return {'id','title'} <= set(body)\n\nprint(valid({'id':1,'title':'CSS'}))",
+        "lines": [
+          "Define valid. Each call supplies values for body, in that order.",
+          "The required keys must be a subset of all keys supplied.",
+          "Separate the function definition from the example call.",
+          "Run valid({'id':1,'title':'CSS'}) and display the returned value. The result here is True."
+        ],
+        "why": "The required keys must be a subset of all keys supplied. The example returns True.",
+        "out": "True",
+        "cases": [
+          [
+            "valid({'id':1,'title':'CSS'})",
+            true
+          ],
+          [
+            "valid({'id':1})",
+            false
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def valid(body):\n    return 'id' in body or 'title' in body\n\nprint(valid({'id':1,'title':'CSS'}))",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Check the value returned by valid before printing it.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define valid(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "True if both \"id\" and \"title\" keys exist. Additional keys are allowed."
+          ],
+          [
+            "Test",
+            "Call valid({'id':1,'title':'CSS'}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define valid(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "True if both \"id\" and \"title\" keys exist. Additional keys are allowed."
+        ],
+        [
+          "Test",
+          "Call valid({'id':1}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-07"
+    },
+    {
+      "title": "Return a dictionary with error set to the message",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define problem(message). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one \"error\" field containing the given message.\nTest — Call problem('Required') and print the returned value once, outside the function.",
+      "answer": "def problem(message):\n    return {'error':message}\n\nprint(problem('Required'))",
+      "lines": [
+        "Define problem. Each call supplies values for message, in that order.",
+        "Clients can display different errors by always reading the same key.",
+        "Separate the function definition from the example call.",
+        "Run problem('Required') and display the returned value. The result here is {'error': 'Required'}."
+      ],
+      "why": "Clients can display different errors by always reading the same key. The example returns {'error': 'Required'}.",
+      "out": "{'error': 'Required'}",
+      "cases": [
+        [
+          "problem('Required')",
+          {
+            "error": "Required"
+          }
+        ],
+        [
+          "problem('Invalid')",
+          {
+            "error": "Invalid"
+          }
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "def problem(message):\n    return {'message':message}\n\nprint(problem('Required'))",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Check the value returned by problem before printing it.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Return a dictionary with error set to the message",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Define problem(message). Use the arguments so it also works with other inputs.\nReturn — A dictionary with one \"error\" field containing the given message.\nTest — Call problem('Invalid') and print the returned value once, outside the function.",
+        "answer": "def problem(message):\n    return {'error':message}\n\nprint(problem('Invalid'))",
+        "lines": [
+          "Define problem. Each call supplies values for message, in that order.",
+          "Clients can display different errors by always reading the same key.",
+          "Separate the function definition from the example call.",
+          "Run problem('Invalid') and display the returned value. The result here is {'error': 'Invalid'}."
+        ],
+        "why": "Clients can display different errors by always reading the same key. The example returns {'error': 'Invalid'}.",
+        "out": "{'error': 'Invalid'}",
+        "cases": [
+          [
+            "problem('Invalid')",
+            {
+              "error": "Invalid"
+            }
+          ],
+          [
+            "problem('Required')",
+            {
+              "error": "Required"
+            }
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "def problem(message):\n    return {'message':message}\n\nprint(problem('Invalid'))",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Check the value returned by problem before printing it.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Debug",
+            "Fix the code already in the editor. Keep the sample inputs unchanged."
+          ],
+          [
+            "Function",
+            "Define problem(message). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "A dictionary with one \"error\" field containing the given message."
+          ],
+          [
+            "Test",
+            "Call problem('Invalid') and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Debug",
+          "Fix the code already in the editor. Keep the sample inputs unchanged."
+        ],
+        [
+          "Function",
+          "Define problem(message). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "A dictionary with one \"error\" field containing the given message."
+        ],
+        [
+          "Test",
+          "Call problem('Required') and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-08"
+    },
+    {
+      "title": "Return sorted keys outside the allowed set title and done",
+      "prompt": "Function — Define extra(body). Use the arguments so it also works with other inputs.\nReturn — An alphabetically sorted list of keys other than \"title\" and \"done\". Return an empty list when all fields are allowed.\nTest — Call extra({'title':'x','note':'y'}) and print the returned value once, outside the function.",
+      "answer": "def extra(body):\n    return sorted(set(body)-{'title','done'})\n\nprint(extra({'title':'x','note':'y'}))",
+      "lines": [
+        "Define extra. Each call supplies values for body, in that order.",
+        "Subtract allowed fields and sort the remainder for stable reporting.",
+        "Separate the function definition from the example call.",
+        "Run extra({'title':'x','note':'y'}) and display the returned value. The result here is ['note']."
+      ],
+      "why": "Subtract allowed fields and sort the remainder for stable reporting. The example returns ['note'].",
+      "out": "['note']",
+      "cases": [
+        [
+          "extra({'title':'x','note':'y'})",
+          [
+            "note"
+          ]
+        ],
+        [
+          "extra({'done':True})",
+          []
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing extra({'title':'x','note':'y'}) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Return sorted keys outside the allowed set title and done",
+        "prompt": "Function — Define extra(body). Use the arguments so it also works with other inputs.\nReturn — An alphabetically sorted list of keys other than \"title\" and \"done\". Return an empty list when all fields are allowed.\nTest — Call extra({'done':True}) and print the returned value once, outside the function.",
+        "answer": "def extra(body):\n    return sorted(set(body)-{'title','done'})\n\nprint(extra({'done':True}))",
+        "lines": [
+          "Define extra. Each call supplies values for body, in that order.",
+          "Subtract allowed fields and sort the remainder for stable reporting.",
+          "Separate the function definition from the example call.",
+          "Run extra({'done':True}) and display the returned value. The result here is []."
+        ],
+        "why": "Subtract allowed fields and sort the remainder for stable reporting. The example returns [].",
+        "out": "[]",
+        "cases": [
+          [
+            "extra({'done':True})",
+            []
+          ],
+          [
+            "extra({'title':'x','note':'y'})",
+            [
+              "note"
+            ]
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing extra({'done':True}) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define extra(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "An alphabetically sorted list of keys other than \"title\" and \"done\". Return an empty list when all fields are allowed."
+          ],
+          [
+            "Test",
+            "Call extra({'done':True}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define extra(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "An alphabetically sorted list of keys other than \"title\" and \"done\". Return an empty list when all fields are allowed."
+        ],
+        [
+          "Test",
+          "Call extra({'title':'x','note':'y'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-09"
+    },
+    {
+      "title": "Return 200 for a nonblank string title and 422 otherwise",
+      "prompt": "Function — Define validate(body). Use the arguments so it also works with other inputs.\nReturn — Status 200 if title is a string containing non-whitespace text. Return 422 for an absent, blank or non-string title.\nTest — Call validate({'title':'CSS'}) and print the returned value once, outside the function.",
+      "answer": "def validate(body):\n    t=body.get('title')\n    return 200 if isinstance(t,str) and t.strip() else 422\n\nprint(validate({'title':'CSS'}))",
+      "lines": [
+        "Define validate. Each call supplies values for body, in that order.",
+        "Missing titles become None.",
+        "Short circuit evaluation prevents calling strip on a non-string value.",
+        "Separate the function definition from the example call.",
+        "Run validate({'title':'CSS'}) and display the returned value. The result here is 200."
+      ],
+      "why": "Short circuit evaluation prevents calling strip on a non-string value. The example returns 200.",
+      "out": "200",
+      "cases": [
+        [
+          "validate({'title':'CSS'})",
+          200
+        ],
+        [
+          "validate({'title':42})",
+          422
+        ]
+      ],
+      "test": "",
+      "rule": "FunctionDef",
+      "setup": "",
+      "starter": "",
+      "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing validate({'title':'CSS'}) by hand.",
+      "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+      "variation": {
+        "title": "Return 200 for a nonblank string title and 422 otherwise",
+        "prompt": "Function — Define validate(body). Use the arguments so it also works with other inputs.\nReturn — Status 200 if title is a string containing non-whitespace text. Return 422 for an absent, blank or non-string title.\nTest — Call validate({'title':42}) and print the returned value once, outside the function.",
+        "answer": "def validate(body):\n    t=body.get('title')\n    return 200 if isinstance(t,str) and t.strip() else 422\n\nprint(validate({'title':42}))",
+        "lines": [
+          "Define validate. Each call supplies values for body, in that order.",
+          "Missing titles become None.",
+          "Short circuit evaluation prevents calling strip on a non-string value.",
+          "Separate the function definition from the example call.",
+          "Run validate({'title':42}) and display the returned value. The result here is 422."
+        ],
+        "why": "Short circuit evaluation prevents calling strip on a non-string value. The example returns 422.",
+        "out": "422",
+        "cases": [
+          [
+            "validate({'title':42})",
+            422
+          ],
+          [
+            "validate({'title':'CSS'})",
+            200
+          ]
+        ],
+        "test": "",
+        "rule": "FunctionDef",
+        "setup": "",
+        "starter": "",
+        "mistake": "Missing keys, empty strings and incorrect types are different cases. Check the type before calling a string method. Try tracing validate({'title':42}) by hand.",
+        "use": "Validate form data at the server boundary so clients can correct an error before a record is saved.",
+        "brief": [
+          [
+            "Function",
+            "Define validate(body). Use the arguments so it also works with other inputs."
+          ],
+          [
+            "Return",
+            "Status 200 if title is a string containing non-whitespace text. Return 422 for an absent, blank or non-string title."
+          ],
+          [
+            "Test",
+            "Call validate({'title':42}) and print the returned value once, outside the function."
+          ]
+        ]
+      },
+      "brief": [
+        [
+          "Function",
+          "Define validate(body). Use the arguments so it also works with other inputs."
+        ],
+        [
+          "Return",
+          "Status 200 if title is a string containing non-whitespace text. Return 422 for an absent, blank or non-string title."
+        ],
+        [
+          "Test",
+          "Call validate({'title':'CSS'}) and print the returned value once, outside the function."
+        ]
+      ],
+      "id": "api-11-10"
+    }
+  ],
+  "id": "api-11",
+  "version": 1
+}

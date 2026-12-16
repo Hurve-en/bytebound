@@ -34,6 +34,12 @@ export function showQuestion(q: Lesson, mode: string, hasDraft: boolean) {
           label,
           "Start from scratch. Follow the requirements below without using a starter.",
         ];
+      if (label === "Function" && text.startsWith("Define "))
+        return [
+          label,
+          text +
+            " Keep the function name. Choose your own local variable names.",
+        ];
       return [label, text];
     }),
   };

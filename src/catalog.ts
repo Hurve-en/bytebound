@@ -9,6 +9,15 @@ const lesson = z
     prompt: z.string(),
     out: z.string(),
     why: z.string(),
+    valueType: z.enum(["str", "int", "float", "bool", "NoneType"]).optional(),
+    instanceClass: z.literal("Task").optional(),
+    rule: z.string(),
+    cases: z.array(z.tuple([z.string(), z.json()])).optional(),
+    numericResult: z.boolean().optional(),
+    lambdaCases: z
+      .array(z.object({ args: z.array(z.json()), expected: z.json() }))
+      .min(2)
+      .optional(),
   })
   .passthrough();
 const topic = z.object({

@@ -59,6 +59,11 @@ export class ProgressStore {
       localStorage.getItem("python-practice-v1");
     return raw ? JSON.parse(raw) : null;
   }
+  private async assertCurrent() {
+    const saved = await this.saves.get("current");
+    if ((saved?.revision ?? 0) !== this.revision)
+      throw Error("Another tab has newer progress");
+  }
   // Take an immutable snapshot immediately. Reject stale saves from a second tab.
   save(data: Save, notify: (text: string) => void, attempt?: Attempt) {
     const event =
@@ -83,9 +88,7 @@ export class ProgressStore {
           this.saves,
           this.attempts,
           async () => {
-            const saved = await this.saves.get("current");
-            if ((saved?.revision ?? 0) !== this.revision)
-              throw Error("Another tab has newer progress");
+            await this.assertCurrent();
             const revision = this.revision + 1;
             await this.saves.put(
               { revision, updated: Date.now(), value },
@@ -110,16 +113,44 @@ export class ProgressStore {
       });
     return this.queue;
   }
-  async archive(data: Save) {
-    const value = structuredClone(data);
-    await this.queue;
-    if (this.fallback)
-      localStorage.setItem("bytebound-previous", JSON.stringify(value));
-    else
-      await this.saves.put(
-        { revision: this.revision, value, updated: Date.now() },
-        "previous",
-      );
+  // Commit the recovery copy and replacement together, before switching the UI.
+  replace(before: Save, next: Save) {
+    const previous = structuredClone(before);
+    const value = structuredClone(next);
+    const operation = this.queue.then(async () => {
+      if (this.fallback) {
+        const key = "bytebound-previous";
+        const old = localStorage.getItem(key);
+        localStorage.setItem(key, JSON.stringify(previous));
+        try {
+          localStorage.setItem(this.key, JSON.stringify(value));
+        } catch (error) {
+          if (old === null) localStorage.removeItem(key);
+          else localStorage.setItem(key, old);
+          throw error;
+        }
+      } else {
+        this.revision = await this.db.transaction(
+          "rw",
+          this.saves,
+          async () => {
+            await this.assertCurrent();
+            const revision = this.revision + 1;
+            const updated = Date.now();
+            await this.saves.put(
+              { revision: this.revision, value: previous, updated },
+              "previous",
+            );
+            await this.saves.put({ revision, value, updated }, "current");
+            return revision;
+          },
+        );
+      }
+      this.failed = false;
+    });
+    // Give the caller the rejection, while allowing later saves to run.
+    this.queue = operation.catch(() => {});
+    return operation;
   }
   async previous() {
     if (this.fallback)

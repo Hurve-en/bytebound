@@ -20,7 +20,7 @@ export function createCodec({ ids, range, base }) {
   const bool = (v) => typeof v === "boolean",
     validNum = (v) =>
       Number.isSafeInteger(v) && v >= 0 && v <= 8640000000000000;
-  function validate(obj) {
+  function validate(obj, { local = false } = {}) {
     const assert = (x) => {
       if (!x) throw Error("Invalid progress backup");
     };
@@ -99,6 +99,35 @@ export function createCodec({ ids, range, base }) {
         ) &&
         v.stage <= 2,
     );
+    // A stricter import boundary must not strand an existing local player.
+    if (!local && obj.game != null) {
+      const game = obj.game;
+      for (const field of ["days", "recalls", "pending", "perfect", "bosses"])
+        assert(map(game[field]));
+      const validDay = (day) =>
+        typeof day === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+        Number.isFinite(Date.parse(day)) &&
+        new Date(day).toISOString().slice(0, 10) === day;
+      for (const [day, entry] of Object.entries(game.days)) {
+        assert(validDay(day) && map(entry) && Array.isArray(entry.paid));
+        assert(new Set(entry.paid).size === entry.paid.length);
+      }
+      for (const recall of Object.values(game.recalls))
+        assert(map(recall) && validDay(recall.date));
+      const validIndex = (key, limit) =>
+        /^(0|[1-9]\d*)$/.test(key) && Number(key) < limit;
+      for (const key of Object.keys(game.perfect))
+        assert(validIndex(key, ids.length / 10));
+      for (const key of Object.keys(game.bosses))
+        assert(validIndex(key, out.pos.length));
+      for (const key of Object.keys(game.pending))
+        assert(
+          key.startsWith("boss")
+            ? validIndex(key.slice(4), out.pos.length)
+            : validIndex(key.replace(/^predict/, ""), ids.length),
+        );
+    }
     out.game = readGame(obj.game, out);
     return out;
   }
@@ -189,7 +218,7 @@ export function createCodec({ ids, range, base }) {
     ],
     behavior: [
       "Additional test",
-      "Check the required variable names and types. Try a different input to rule out hardcoded output.",
+      "Check the required type and behavior with another input. Local variable names are your choice.",
     ],
     runtime: [
       "Execution error",

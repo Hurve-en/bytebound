@@ -58,11 +58,11 @@
     },
     {
       "title": "Create an object",
-      "prompt": "Build — Create a Task instance named task with a default done value of False.\nPrint — the done flag on the instance named task.",
+      "prompt": "Build — Define a class called Task with a default done flag of False. Create an instance using any variable name.\nPrint — Print the done attribute of your instance.",
       "answer": "class Task:\n    done = False\n\ntask = Task()\nprint(task.done)",
       "why": "Parentheses create an instance. The example prints False.",
       "rule": "ClassDef",
-      "test": "isinstance(task,Task)",
+      "test": "",
       "out": "False",
       "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
       "use": "Represent each task as an object with its own data and operations.",
@@ -75,11 +75,11 @@
       ],
       "variation": {
         "title": "Create an object",
-        "prompt": "Build — Create a Task instance named task with a default done value of True.\nPrint — the done flag on the instance named task.",
+        "prompt": "Build — Define a class called Task with a default done flag of True. Create an instance using any variable name.\nPrint — Print the done attribute of your instance.",
         "answer": "class Task:\n    done = True\n\ntask = Task()\nprint(task.done)",
         "why": "Parentheses create an instance. The example prints True.",
         "rule": "ClassDef",
-        "test": "isinstance(task,Task)",
+        "test": "",
         "out": "True",
         "mistake": "Pass self first in an instance method. Use self.field to keep a value on the object.",
         "use": "Represent each task as an object with its own data and operations.",
@@ -93,25 +93,27 @@
         "brief": [
           [
             "Build",
-            "Create a Task instance named task with a default done value of True."
+            "Define a class called Task with a default done flag of True. Create an instance using any variable name."
           ],
           [
             "Print",
-            "the done flag on the instance named task."
+            "Print the done attribute of your instance."
           ]
-        ]
+        ],
+        "instanceClass": "Task"
       },
       "brief": [
         [
           "Build",
-          "Create a Task instance named task with a default done value of False."
+          "Define a class called Task with a default done flag of False. Create an instance using any variable name."
         ],
         [
           "Print",
-          "the done flag on the instance named task."
+          "Print the done attribute of your instance."
         ]
       ],
-      "id": "python-12-02"
+      "id": "python-12-02",
+      "instanceClass": "Task"
     },
     {
       "title": "Save a title",
@@ -647,5 +649,5 @@
     }
   ],
   "id": "python-12",
-  "version": 1
+  "version": 2
 }

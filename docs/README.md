@@ -46,6 +46,8 @@ Choose a topic and type a solution in the browser. Python runs on your device. A
 
 Track mastery and mistakes in your profile. Complete daily quests, climb the rank road and unlock outfits. Adjust music, typing effects, motion and dark mode in Settings.
 
+**Choosing names** · Use your own variable names. For example, the first lesson accepts `learner = "Hurveen"` followed by `print(learner)`. When an exercise specifies a function, class or attribute that other code calls, keep that public name.
+
 ## Quick start
 
 Use **Node.js 24** and npm. From a fresh checkout, run
@@ -97,6 +99,8 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 | Guide | Start here when you need to… |
 | --- | --- |
 | [Product requirements](PRD.md) | Understand the learning goals and acceptance checks |
+| [Phase 0 verification](PHASE_0.md) | Review browser results and repeat live account checks |
+| [Planned features](PLANNED_FEATURES.md) | Review proposed onboarding, challenge tiers, rewards, the pixel home and timed practice |
 | [Design system](DESIGN_SYSTEM.md) | Build a screen with the shared tokens and artwork |
 | [Rules](RULES.md) | Check scoring, streaks, reviews and data contracts |
 | [Project memory](MEMORY.md) | Understand decisions, tradeoffs and current limits |
@@ -116,7 +120,16 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 
 ## Verify
 
-`npm run verify` runs Vitest, strict type checks, the Vite production build and Playwright. Local tests use Google Chrome. CI installs Playwright Chromium. Close any unrelated preview on port 4173 first. The grading suite checks reference answers, starters and wrong submissions. Database tests use temporary local PostgreSQL through PGlite.
+With dependencies and Google Chrome installed, run the following from the repository root. Repeat the browser installation when Playwright changes.
+
+```sh
+npx playwright install firefox webkit
+npm run verify
+```
+
+`npm run verify` runs Vitest, strict type checks, the Vite production build and Playwright. The suite starts its own preview on port 4197. Local runs use Google Chrome, Firefox and WebKit. CI installs Chromium, Firefox and WebKit. See the [Phase 0 record](PHASE_0.md) for separate live checks.
+
+The grading suite checks reference answers, starters, renamed variables, hardcoded results and return types. The [audit tests](../tests/unit/audit.test.ts) check alternate outcomes and backup boundaries. See [past mistakes and their regression tests](MEMORY.md#mistakes-and-regression-guards) before changing the checker or saves. Database tests use temporary local PostgreSQL through PGlite.
 
 ## Optional hosting and accounts
 

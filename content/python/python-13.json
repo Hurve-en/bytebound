@@ -3,11 +3,11 @@
   "items": [
     {
       "title": "Double",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — Twice the supplied number.\nTest — Call fn(6) and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — Twice the supplied number.\nTest — Call your lambda with 6 and print its return value once.",
       "answer": "fn = lambda n: n * 2\nprint(fn(6))",
       "why": "A lambda returns its expression automatically. fn(8) gives 16. The example prints 12.",
       "rule": "Lambda",
-      "test": "fn(8) == 16",
+      "test": "",
       "out": "12",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -17,11 +17,11 @@
       ],
       "variation": {
         "title": "Double",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — Twice the supplied number.\nTest — Call fn(11) and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — Twice the supplied number.\nTest — Call your lambda with 11 and print its return value once.",
         "answer": "fn = lambda n: n * 2\nprint(fn(11))",
         "why": "A lambda returns its expression automatically. fn(8) gives 16. The example prints 22.",
         "rule": "Lambda",
-        "test": "fn(8) == 16",
+        "test": "",
         "out": "22",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -32,7 +32,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -40,14 +40,28 @@
           ],
           [
             "Test",
-            "Call fn(11) and print the returned value once."
+            "Call your lambda with 11 and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              11
+            ],
+            "expected": 22
+          },
+          {
+            "args": [
+              8
+            ],
+            "expected": 16
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -55,18 +69,32 @@
         ],
         [
           "Test",
-          "Call fn(6) and print the returned value once."
+          "Call your lambda with 6 and print its return value once."
         ]
       ],
-      "id": "python-13-01"
+      "id": "python-13-01",
+      "lambdaCases": [
+        {
+          "args": [
+            6
+          ],
+          "expected": 12
+        },
+        {
+          "args": [
+            8
+          ],
+          "expected": 16
+        }
+      ]
     },
     {
       "title": "Square",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The number multiplied by itself.\nTest — Call fn(5) and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The number multiplied by itself.\nTest — Call your lambda with 5 and print its return value once.",
       "answer": "fn = lambda n: n ** 2\nprint(fn(5))",
       "why": "A lambda returns its expression automatically. fn(3) gives 9. The example prints 25.",
       "rule": "Lambda",
-      "test": "fn(3) == 9",
+      "test": "",
       "out": "25",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -76,11 +104,11 @@
       ],
       "variation": {
         "title": "Square",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The number multiplied by itself.\nTest — Call fn(7) and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The number multiplied by itself.\nTest — Call your lambda with 7 and print its return value once.",
         "answer": "fn = lambda n: n ** 2\nprint(fn(7))",
         "why": "A lambda returns its expression automatically. fn(3) gives 9. The example prints 49.",
         "rule": "Lambda",
-        "test": "fn(3) == 9",
+        "test": "",
         "out": "49",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -91,7 +119,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -99,14 +127,28 @@
           ],
           [
             "Test",
-            "Call fn(7) and print the returned value once."
+            "Call your lambda with 7 and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              7
+            ],
+            "expected": 49
+          },
+          {
+            "args": [
+              3
+            ],
+            "expected": 9
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -114,18 +156,32 @@
         ],
         [
           "Test",
-          "Call fn(5) and print the returned value once."
+          "Call your lambda with 5 and print its return value once."
         ]
       ],
-      "id": "python-13-02"
+      "id": "python-13-02",
+      "lambdaCases": [
+        {
+          "args": [
+            5
+          ],
+          "expected": 25
+        },
+        {
+          "args": [
+            3
+          ],
+          "expected": 9
+        }
+      ]
     },
     {
       "title": "Add",
-      "prompt": "Function — Create a lambda named fn with two arguments.\nReturn — The sum of the two arguments.\nTest — Call fn(3, 4) and print the returned value once.",
+      "prompt": "Function — Create a lambda with two arguments. Store it under any variable name.\nReturn — The sum of the two arguments.\nTest — Call your lambda with 3, 4 and print its return value once.",
       "answer": "fn = lambda a, b: a + b\nprint(fn(3, 4))",
       "why": "A lambda returns its expression automatically. fn(4, 8) gives 12. The example prints 7.",
       "rule": "Lambda",
-      "test": "fn(4, 8) == 12",
+      "test": "",
       "out": "7",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -135,11 +191,11 @@
       ],
       "variation": {
         "title": "Add",
-        "prompt": "Function — Create a lambda named fn with two arguments.\nReturn — The sum of the two arguments.\nTest — Call fn(8, 5) and print the returned value once.",
+        "prompt": "Function — Create a lambda with two arguments. Store it under any variable name.\nReturn — The sum of the two arguments.\nTest — Call your lambda with 8, 5 and print its return value once.",
         "answer": "fn = lambda a, b: a + b\nprint(fn(8, 5))",
         "why": "A lambda returns its expression automatically. fn(4, 8) gives 12. The example prints 13.",
         "rule": "Lambda",
-        "test": "fn(4, 8) == 12",
+        "test": "",
         "out": "13",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -150,7 +206,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with two arguments."
+            "Create a lambda with two arguments. Store it under any variable name."
           ],
           [
             "Return",
@@ -158,14 +214,30 @@
           ],
           [
             "Test",
-            "Call fn(8, 5) and print the returned value once."
+            "Call your lambda with 8, 5 and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              8,
+              5
+            ],
+            "expected": 13
+          },
+          {
+            "args": [
+              4,
+              8
+            ],
+            "expected": 12
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with two arguments."
+          "Create a lambda with two arguments. Store it under any variable name."
         ],
         [
           "Return",
@@ -173,18 +245,34 @@
         ],
         [
           "Test",
-          "Call fn(3, 4) and print the returned value once."
+          "Call your lambda with 3, 4 and print its return value once."
         ]
       ],
-      "id": "python-13-03"
+      "id": "python-13-03",
+      "lambdaCases": [
+        {
+          "args": [
+            3,
+            4
+          ],
+          "expected": 7
+        },
+        {
+          "args": [
+            4,
+            8
+          ],
+          "expected": 12
+        }
+      ]
     },
     {
       "title": "Last letter",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The final character of the supplied nonempty string.\nTest — Call fn(\"Git\") and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The final character of the supplied nonempty string.\nTest — Call your lambda with \"Git\" and print its return value once.",
       "answer": "fn = lambda s: s[-1]\nprint(fn(\"Git\"))",
       "why": "A lambda returns its expression automatically. fn(\"code\") gives 'e'. The example prints t.",
       "rule": "Lambda",
-      "test": "fn(\"code\") == 'e'",
+      "test": "",
       "out": "t",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -194,11 +282,11 @@
       ],
       "variation": {
         "title": "Last letter",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The final character of the supplied nonempty string.\nTest — Call fn(\"Code\") and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The final character of the supplied nonempty string.\nTest — Call your lambda with \"Code\" and print its return value once.",
         "answer": "fn = lambda s: s[-1]\nprint(fn(\"Code\"))",
         "why": "A lambda returns its expression automatically. fn(\"code\") gives 'e'. The example prints e.",
         "rule": "Lambda",
-        "test": "fn(\"code\") == 'e'",
+        "test": "",
         "out": "e",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -209,7 +297,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -217,14 +305,34 @@
           ],
           [
             "Test",
-            "Call fn(\"Code\") and print the returned value once."
+            "Call your lambda with \"Code\" and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              "Code"
+            ],
+            "expected": "e"
+          },
+          {
+            "args": [
+              "code"
+            ],
+            "expected": "e"
+          },
+          {
+            "args": [
+              "Git"
+            ],
+            "expected": "t"
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -232,18 +340,38 @@
         ],
         [
           "Test",
-          "Call fn(\"Git\") and print the returned value once."
+          "Call your lambda with \"Git\" and print its return value once."
         ]
       ],
-      "id": "python-13-04"
+      "id": "python-13-04",
+      "lambdaCases": [
+        {
+          "args": [
+            "Git"
+          ],
+          "expected": "t"
+        },
+        {
+          "args": [
+            "code"
+          ],
+          "expected": "e"
+        },
+        {
+          "args": [
+            "Git"
+          ],
+          "expected": "t"
+        }
+      ]
     },
     {
       "title": "Normalize",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The text in lowercase with spaces removed from both ends.\nTest — Call fn(\" CSS \") and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The text in lowercase with spaces removed from both ends.\nTest — Call your lambda with \" CSS \" and print its return value once.",
       "answer": "fn = lambda s: s.strip().lower()\nprint(fn(\" CSS \"))",
       "why": "A lambda returns its expression automatically. fn( \" API \" ) gives 'api'. The example prints css.",
       "rule": "Lambda",
-      "test": "fn( \" API \" ) == 'api'",
+      "test": "",
       "out": "css",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -253,11 +381,11 @@
       ],
       "variation": {
         "title": "Normalize",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — The text in lowercase with spaces removed from both ends.\nTest — Call fn(\" JSON \") and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — The text in lowercase with spaces removed from both ends.\nTest — Call your lambda with \" JSON \" and print its return value once.",
         "answer": "fn = lambda s: s.strip().lower()\nprint(fn(\" JSON \"))",
         "why": "A lambda returns its expression automatically. fn( \" API \" ) gives 'api'. The example prints json.",
         "rule": "Lambda",
-        "test": "fn( \" API \" ) == 'api'",
+        "test": "",
         "out": "json",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -268,7 +396,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -276,14 +404,28 @@
           ],
           [
             "Test",
-            "Call fn(\" JSON \") and print the returned value once."
+            "Call your lambda with \" JSON \" and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              " JSON "
+            ],
+            "expected": "json"
+          },
+          {
+            "args": [
+              " API "
+            ],
+            "expected": "api"
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -291,18 +433,32 @@
         ],
         [
           "Test",
-          "Call fn(\" CSS \") and print the returned value once."
+          "Call your lambda with \" CSS \" and print its return value once."
         ]
       ],
-      "id": "python-13-05"
+      "id": "python-13-05",
+      "lambdaCases": [
+        {
+          "args": [
+            " CSS "
+          ],
+          "expected": "css"
+        },
+        {
+          "args": [
+            " API "
+          ],
+          "expected": "api"
+        }
+      ]
     },
     {
       "title": "Is positive",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — True if the number is greater than zero, otherwise False.\nTest — Call fn(-2) and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — True if the number is greater than zero, otherwise False.\nTest — Call your lambda with -2 and print its return value once.",
       "answer": "fn = lambda n: n > 0\nprint(fn(-2))",
       "why": "A lambda returns its expression automatically. fn(8) gives True. The example prints False.",
       "rule": "Lambda",
-      "test": "fn(8) == True",
+      "test": "",
       "out": "False",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -312,11 +468,11 @@
       ],
       "variation": {
         "title": "Is positive",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — True if the number is greater than zero, otherwise False.\nTest — Call fn(3) and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — True if the number is greater than zero, otherwise False.\nTest — Call your lambda with 3 and print its return value once.",
         "answer": "fn = lambda n: n > 0\nprint(fn(3))",
         "why": "A lambda returns its expression automatically. fn(8) gives True. The example prints True.",
         "rule": "Lambda",
-        "test": "fn(8) == True",
+        "test": "",
         "out": "True",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -327,7 +483,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -335,14 +491,34 @@
           ],
           [
             "Test",
-            "Call fn(3) and print the returned value once."
+            "Call your lambda with 3 and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              3
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              8
+            ],
+            "expected": true
+          },
+          {
+            "args": [
+              0
+            ],
+            "expected": false
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -350,18 +526,38 @@
         ],
         [
           "Test",
-          "Call fn(-2) and print the returned value once."
+          "Call your lambda with -2 and print its return value once."
         ]
       ],
-      "id": "python-13-06"
+      "id": "python-13-06",
+      "lambdaCases": [
+        {
+          "args": [
+            -2
+          ],
+          "expected": false
+        },
+        {
+          "args": [
+            8
+          ],
+          "expected": true
+        },
+        {
+          "args": [
+            0
+          ],
+          "expected": false
+        }
+      ]
     },
     {
       "title": "Choose larger",
-      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda named fn with two arguments.\nReturn — The greater of the two numbers. Equal inputs should return their shared value.\nTest — Call fn(3, 9) and print the returned value once.",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda with two arguments. Store it under any variable name.\nReturn — The greater of the two numbers. Equal inputs should return their shared value.\nTest — Call your lambda with 3, 9 and print its return value once.",
       "answer": "fn = lambda a, b: a if a > b else b\nprint(fn(3, 9))",
       "why": "A lambda returns its expression automatically. fn(6, 2) gives 6. The example prints 9.",
       "rule": "Lambda",
-      "test": "fn(6, 2) == 6",
+      "test": "",
       "out": "9",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -372,11 +568,11 @@
       "starter": "fn = lambda a, b: a if a < b else b\nprint(fn(3, 9))",
       "variation": {
         "title": "Choose larger",
-        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda named fn with two arguments.\nReturn — The greater of the two numbers. Equal inputs should return their shared value.\nTest — Call fn(5, 7) and print the returned value once.",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda with two arguments. Store it under any variable name.\nReturn — The greater of the two numbers. Equal inputs should return their shared value.\nTest — Call your lambda with 5, 7 and print its return value once.",
         "answer": "fn = lambda a, b: a if a > b else b\nprint(fn(5, 7))",
         "why": "A lambda returns its expression automatically. fn(6, 2) gives 6. The example prints 7.",
         "rule": "Lambda",
-        "test": "fn(6, 2) == 6",
+        "test": "",
         "out": "7",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -392,7 +588,7 @@
           ],
           [
             "Function",
-            "Create a lambda named fn with two arguments."
+            "Create a lambda with two arguments. Store it under any variable name."
           ],
           [
             "Return",
@@ -400,8 +596,24 @@
           ],
           [
             "Test",
-            "Call fn(5, 7) and print the returned value once."
+            "Call your lambda with 5, 7 and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              5,
+              7
+            ],
+            "expected": 7
+          },
+          {
+            "args": [
+              6,
+              2
+            ],
+            "expected": 6
+          }
         ]
       },
       "brief": [
@@ -411,7 +623,7 @@
         ],
         [
           "Function",
-          "Create a lambda named fn with two arguments."
+          "Create a lambda with two arguments. Store it under any variable name."
         ],
         [
           "Return",
@@ -419,18 +631,34 @@
         ],
         [
           "Test",
-          "Call fn(3, 9) and print the returned value once."
+          "Call your lambda with 3, 9 and print its return value once."
         ]
       ],
-      "id": "python-13-07"
+      "id": "python-13-07",
+      "lambdaCases": [
+        {
+          "args": [
+            3,
+            9
+          ],
+          "expected": 9
+        },
+        {
+          "args": [
+            6,
+            2
+          ],
+          "expected": 6
+        }
+      ]
     },
     {
       "title": "Read a field",
-      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda named fn with one argument.\nReturn — The value stored under \"title\" in the supplied dictionary.\nTest — Call fn({\"title\":\"Git\"}) and print the returned value once.",
+      "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda with one argument. Store it under any variable name.\nReturn — The value stored under \"title\" in the supplied dictionary.\nTest — Call your lambda with {\"title\":\"Git\"} and print its return value once.",
       "answer": "fn = lambda task: task[\"title\"]\nprint(fn({\"title\":\"Git\"}))",
       "why": "A lambda returns its expression automatically. fn({\"title\":\"API\"}) gives 'API'. The example prints Git.",
       "rule": "Lambda",
-      "test": "fn({\"title\":\"API\"}) == 'API'",
+      "test": "",
       "out": "Git",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -441,11 +669,11 @@
       "starter": "fn = lambda task: task[\"name\"]\nprint(fn({\"title\":\"Git\"}))",
       "variation": {
         "title": "Read a field",
-        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda named fn with one argument.\nReturn — The value stored under \"title\" in the supplied dictionary.\nTest — Call fn({\"title\":\"CSS\"}) and print the returned value once.",
+        "prompt": "Debug — Fix the code already in the editor. Keep the sample inputs unchanged.\nFunction — Create a lambda with one argument. Store it under any variable name.\nReturn — The value stored under \"title\" in the supplied dictionary.\nTest — Call your lambda with {\"title\":\"CSS\"} and print its return value once.",
         "answer": "fn = lambda task: task[\"title\"]\nprint(fn({\"title\":\"CSS\"}))",
         "why": "A lambda returns its expression automatically. fn({\"title\":\"API\"}) gives 'API'. The example prints CSS.",
         "rule": "Lambda",
-        "test": "fn({\"title\":\"API\"}) == 'API'",
+        "test": "",
         "out": "CSS",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -461,7 +689,7 @@
           ],
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -469,8 +697,26 @@
           ],
           [
             "Test",
-            "Call fn({\"title\":\"CSS\"}) and print the returned value once."
+            "Call your lambda with {\"title\":\"CSS\"} and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              {
+                "title": "CSS"
+              }
+            ],
+            "expected": "CSS"
+          },
+          {
+            "args": [
+              {
+                "title": "API"
+              }
+            ],
+            "expected": "API"
+          }
         ]
       },
       "brief": [
@@ -480,7 +726,7 @@
         ],
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -488,18 +734,36 @@
         ],
         [
           "Test",
-          "Call fn({\"title\":\"Git\"}) and print the returned value once."
+          "Call your lambda with {\"title\":\"Git\"} and print its return value once."
         ]
       ],
-      "id": "python-13-08"
+      "id": "python-13-08",
+      "lambdaCases": [
+        {
+          "args": [
+            {
+              "title": "Git"
+            }
+          ],
+          "expected": "Git"
+        },
+        {
+          "args": [
+            {
+              "title": "API"
+            }
+          ],
+          "expected": "API"
+        }
+      ]
     },
     {
       "title": "Sort by length",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — A new list of words ordered shortest to longest. Keep words of equal length in their original order.\nTest — Call fn([\"code\", \"a\"]) and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — A new list of words ordered shortest to longest. Keep words of equal length in their original order.\nTest — Call your lambda with [\"code\", \"a\"] and print its return value once.",
       "answer": "fn = lambda words: sorted(words, key=len)\nprint(fn([\"code\", \"a\"]))",
       "why": "A lambda returns its expression automatically. fn([\"long\",\"hi\"]) gives ['hi', 'long']. The example prints ['a', 'code'].",
       "rule": "Lambda",
-      "test": "fn([\"long\",\"hi\"]) == ['hi', 'long']",
+      "test": "",
       "out": "['a', 'code']",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -509,11 +773,11 @@
       ],
       "variation": {
         "title": "Sort by length",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — A new list of words ordered shortest to longest. Keep words of equal length in their original order.\nTest — Call fn([\"hello\", \"a\"]) and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — A new list of words ordered shortest to longest. Keep words of equal length in their original order.\nTest — Call your lambda with [\"hello\", \"a\"] and print its return value once.",
         "answer": "fn = lambda words: sorted(words, key=len)\nprint(fn([\"hello\", \"a\"]))",
         "why": "A lambda returns its expression automatically. fn([\"long\",\"hi\"]) gives ['hi', 'long']. The example prints ['a', 'hello'].",
         "rule": "Lambda",
-        "test": "fn([\"long\",\"hi\"]) == ['hi', 'long']",
+        "test": "",
         "out": "['a', 'hello']",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -524,7 +788,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -532,14 +796,40 @@
           ],
           [
             "Test",
-            "Call fn([\"hello\", \"a\"]) and print the returned value once."
+            "Call your lambda with [\"hello\", \"a\"] and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              [
+                "hello",
+                "a"
+              ]
+            ],
+            "expected": [
+              "a",
+              "hello"
+            ]
+          },
+          {
+            "args": [
+              [
+                "long",
+                "hi"
+              ]
+            ],
+            "expected": [
+              "hi",
+              "long"
+            ]
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -547,18 +837,44 @@
         ],
         [
           "Test",
-          "Call fn([\"code\", \"a\"]) and print the returned value once."
+          "Call your lambda with [\"code\", \"a\"] and print its return value once."
         ]
       ],
-      "id": "python-13-09"
+      "id": "python-13-09",
+      "lambdaCases": [
+        {
+          "args": [
+            [
+              "code",
+              "a"
+            ]
+          ],
+          "expected": [
+            "a",
+            "code"
+          ]
+        },
+        {
+          "args": [
+            [
+              "long",
+              "hi"
+            ]
+          ],
+          "expected": [
+            "hi",
+            "long"
+          ]
+        }
+      ]
     },
     {
       "title": "Filter scores",
-      "prompt": "Function — Create a lambda named fn with one argument.\nReturn — A list of scores at least 70, in their original order.\nTest — Call fn([69, 70, 90]) and print the returned value once.",
+      "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — A list of scores at least 70, in their original order.\nTest — Call your lambda with [69, 70, 90] and print its return value once.",
       "answer": "fn = lambda scores: [x for x in scores if x >= 70]\nprint(fn([69, 70, 90]))",
       "why": "A lambda returns its expression automatically. fn([1, 71]) gives [71]. The example prints [70, 90].",
       "rule": "Lambda",
-      "test": "fn([1, 71]) == [71]",
+      "test": "",
       "out": "[70, 90]",
       "mistake": "The expression after the colon is returned automatically. A print call would return None.",
       "use": "Supply a short transformation when sorting or filtering records.",
@@ -568,11 +884,11 @@
       ],
       "variation": {
         "title": "Filter scores",
-        "prompt": "Function — Create a lambda named fn with one argument.\nReturn — A list of scores at least 70, in their original order.\nTest — Call fn([69, 70, 85]) and print the returned value once.",
+        "prompt": "Function — Create a lambda with one argument. Store it under any variable name.\nReturn — A list of scores at least 70, in their original order.\nTest — Call your lambda with [69, 70, 85] and print its return value once.",
         "answer": "fn = lambda scores: [x for x in scores if x >= 70]\nprint(fn([69, 70, 85]))",
         "why": "A lambda returns its expression automatically. fn([1, 71]) gives [71]. The example prints [70, 85].",
         "rule": "Lambda",
-        "test": "fn([1, 71]) == [71]",
+        "test": "",
         "out": "[70, 85]",
         "mistake": "The expression after the colon is returned automatically. A print call would return None.",
         "use": "Supply a short transformation when sorting or filtering records.",
@@ -583,7 +899,7 @@
         "brief": [
           [
             "Function",
-            "Create a lambda named fn with one argument."
+            "Create a lambda with one argument. Store it under any variable name."
           ],
           [
             "Return",
@@ -591,14 +907,40 @@
           ],
           [
             "Test",
-            "Call fn([69, 70, 85]) and print the returned value once."
+            "Call your lambda with [69, 70, 85] and print its return value once."
           ]
+        ],
+        "lambdaCases": [
+          {
+            "args": [
+              [
+                69,
+                70,
+                85
+              ]
+            ],
+            "expected": [
+              70,
+              85
+            ]
+          },
+          {
+            "args": [
+              [
+                1,
+                71
+              ]
+            ],
+            "expected": [
+              71
+            ]
+          }
         ]
       },
       "brief": [
         [
           "Function",
-          "Create a lambda named fn with one argument."
+          "Create a lambda with one argument. Store it under any variable name."
         ],
         [
           "Return",
@@ -606,12 +948,38 @@
         ],
         [
           "Test",
-          "Call fn([69, 70, 90]) and print the returned value once."
+          "Call your lambda with [69, 70, 90] and print its return value once."
         ]
       ],
-      "id": "python-13-10"
+      "id": "python-13-10",
+      "lambdaCases": [
+        {
+          "args": [
+            [
+              69,
+              70,
+              90
+            ]
+          ],
+          "expected": [
+            70,
+            90
+          ]
+        },
+        {
+          "args": [
+            [
+              1,
+              71
+            ]
+          ],
+          "expected": [
+            71
+          ]
+        }
+      ]
     }
   ],
   "id": "python-13",
-  "version": 1
+  "version": 3
 }

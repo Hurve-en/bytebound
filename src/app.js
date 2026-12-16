@@ -51,7 +51,7 @@ const {
 const state = initial();
 const snapshot = await store.load();
 if (snapshot) {
-  Object.assign(state, validate(snapshot));
+  Object.assign(state, validate(snapshot, { local: true }));
 }
 let index = state.pos[state.track],
   timer,
@@ -954,9 +954,20 @@ function backup() {
 
 async function replaceSave(data) {
   if (busy || !modal.open) throw Error("Return to Settings after grading");
-  await store.archive(backup());
+  busy = true;
+  modal.inert = true;
+  try {
+    await store.replace(backup(), data);
+  } finally {
+    busy = false;
+    modal.inert = false;
+  }
   modal.close();
-  restore();
+  // Discard temporary mode state without writing old sprint stats over the import.
+  clearInterval(roundClock);
+  roundClock = null;
+  practice = "learn";
+  review = queue = null;
   Object.assign(state, data);
   syncMusic();
   session = 0;
@@ -1123,6 +1134,14 @@ let releaseTab = false;
 editor.onblur = () => {
   releaseTab = false;
 };
+function fitsSelection(length) {
+  return (
+    editor.value.length -
+      (editor.selectionEnd - editor.selectionStart) +
+      length <=
+    editor.maxLength
+  );
+}
 editor.onkeydown = (e) => {
   if (e.isComposing || busy) return;
   if (e.key === "Escape") {
@@ -1132,8 +1151,8 @@ editor.onkeydown = (e) => {
   const release = releaseTab;
   releaseTab = false;
   if (e.key === "Tab" && !e.shiftKey && !release) {
-    if (editor.value.length >= 19996) return;
     e.preventDefault();
+    if (!fitsSelection(4)) return;
     tap("space");
     editor.setRangeText(
       "    ",
@@ -1154,7 +1173,7 @@ editor.onkeydown = (e) => {
       "\n" +
       line.match(/^ */)[0] +
       (line.trimEnd().endsWith(":") ? "    " : "");
-    if (insert.length + editor.value.length > 20000) return;
+    if (!fitsSelection(insert.length)) return;
     tap("enter");
     editor.setRangeText(
       insert,

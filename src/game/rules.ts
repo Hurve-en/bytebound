@@ -29,10 +29,15 @@ export function streakInfo(
   return { streak: count, longest, rest };
 }
 export function goals(
-  d: { count?: number; recall?: number; fix?: number } = {},
+  d: { count?: number; replays?: number; recall?: number; fix?: number } = {},
 ) {
   return [
-    { name: "Solve 10 exercises", n: d.count || 0, goal: 10, xp: 50 },
+    {
+      name: "Solve 10 exercises",
+      n: (d.count || 0) - (d.replays || 0),
+      goal: 10,
+      xp: 50,
+    },
     { name: "Solve 3 from memory", n: d.recall || 0, goal: 3, xp: 75 },
     { name: "Correct 2 mistakes", n: d.fix || 0, goal: 2, xp: 30 },
   ];

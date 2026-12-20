@@ -1,6 +1,6 @@
 # Bytebound product requirements
 
-**Audience** · Learners building fluency in Python and API engineering through short, repeatable exercises.
+**Audience** · Learners building fluency in Python, API Engineering, JavaScript and SQL through short, repeatable exercises.
 
 **Product goal** · A learner can open a browser, understand a task, type a solution, learn from the result and return later without losing work. A local guest can complete the core experience without an account.
 
@@ -8,9 +8,11 @@
 
 | Need | Experience | Acceptance check |
 | --- | --- | --- |
+| Pick a starting point | Type a goal in Byte, browse Courses or revisit My Plan. | All three remain accessible across the app outside timed or busy states. Confirm an editable plan before saving. Placement preserves rewards. |
+| Keep learning with Byte | Ask about the next exercise, a weak topic or an example before or after saving. | The composer remains available. Questions leave progress unchanged. A draft needs confirmation. Offline support, speech skip and reduced motion work without an account. |
 | Understand a problem | Choose a track and topic. Read the inputs, task and expected output. | A new learner can begin with the answer hidden and reveal it deliberately. |
-| Get feedback | Submit code, compare output, correct mistakes and retry. | A failed check preserves the draft and explains a next step. A pass awards once and advances in Learn mode. |
-| Practice from memory | Use Recall, Debug, Predict, Sprint, Boss, Review or Random. | Temporary practice preserves the regular draft and location on return. |
+| Get feedback | Submit code, compare output, correct mistakes and retry. | A failed check preserves the draft and explains a next step. In Python and API Engineering, award XP once per exercise across variations and practice modes. Keep replays useful for mastery and daily activity. Respect the auto-advance setting in Learn. JavaScript and SQL record completion without XP. |
+| Practice from memory | In Python and API Engineering, use Recall, Debug, Predict, Sprint, Boss, Review or Random. | Temporary practice preserves the regular draft and location on return. |
 | Know what to study | Open the profile to inspect activity, mastery, missed questions, quests and rank progress. | The player can identify a weak area and revisit practice. |
 | Personalize practice | Choose effects, audio, theme and wardrobe. | A player can practice silently. Locked cosmetics explain their unlock condition. |
 | Resume work | Save locally, export a JSON backup and confirm before replacement. | Reload retains drafts and progress. An invalid backup leaves existing data intact. |
@@ -19,9 +21,11 @@
 
 ## Current scope
 
-The curriculum has 160 Python and 120 API exercises across 28 topics, plus one boss per track. API tasks use simulations. The design system is a companion page for contributors and an isolated place to preview feedback.
+The curriculum has 160 Python and 120 simulated API exercises across 28 topics, plus one boss per original track. JavaScript functions and SQLite queries add ten problems each. The full-page chat is the entry point for both new and returning players. The shared Courses picker opens each subject independently of onboarding. My Plan shows the saved goal, schedule and suggested next exercise.
 
 The default experience stores progress locally. When configured, Supabase supports accounts, signed-in attempt synchronization and deliberate backup transfers. Local practice remains usable when that service is unavailable.
+
+[Meet Byte](PHASE_1.md) offers structured conversation, optional signed-in goal interpretation and a prerequisite-based plan. The plan adapts when reopened. A player can override the suggested lesson, edit the plan or delete it while preserving gameplay. The initial assessment is a suggestion. It awards no mastery or completion.
 
 ## How to judge a release
 
@@ -34,10 +38,17 @@ The default experience stores progress locally. When configured, Supabase suppor
 
 ## Proposed features
 
-The [feature roadmap](PLANNED_FEATURES.md) covers Byte’s goal chat, personalized paths, five difficulty tiers, daily rewards, a walkable home and a [pixel Pomodoro with per-problem speed records](PLANNED_FEATURES.md#6-pixel-pomodoro-and-personal-bests). These proposals are under review. Current scoring, saves and product scope remain unchanged.
+The [feature roadmap](PLANNED_FEATURES.md) covers five difficulty tiers, daily rewards, a walkable home and a [pixel Pomodoro with per-problem speed records](PLANNED_FEATURES.md#6-pixel-pomodoro-and-personal-bests). These proposals are under review. Current scoring, saves and product scope remain unchanged.
 
 ## Boundaries and open decisions
 
-The current release excludes live third-party API credentials, competitive score verification, public leaderboards and automatic merging of competing saves. Revisit cross-device day boundaries before introducing shared streaks. Define a migration for legacy numeric positions before expanding or reordering tracks.
+The current release excludes player-provided third-party API credentials in coding exercises, competitive score verification, public leaderboards and automatic merging of competing saves. Revisit cross-device day boundaries before introducing shared streaks. Define a migration for legacy numeric positions before expanding or reordering tracks.
 
 Implementation details live in [RULES.md](RULES.md). The [README](README.md) covers setup and local verification.
+
+## Phase 1 coaching acceptance
+
+Learners can ask whether Bytebound supports their goal without changing their plan. Replies describe the available practice and realistic next steps without promising employment. A learner can request a worked example, switch languages where supported and answer a follow-up without affecting progress.
+
+
+When a learner interrupts planning, Byte can answer an introductory question and resume the pending field. A report about time spent should leave the schedule unchanged. A direct time change produces a reviewable draft. Clarifications should lead to a useful next turn.

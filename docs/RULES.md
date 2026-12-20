@@ -2,6 +2,22 @@
 
 These are the game and data contracts to preserve when changing features. See [AGENTS.md](AGENTS.md) for contributor workflow.
 
+## Meet Byte
+
+- Start on Byte. Show one current reply in a live speech bubble. Keep the learner’s text out of the transcript. Chat organizes goals. Launch practice from Courses or a confirmed My Plan. Use the same header across all subjects. Preserve saved plans until explicit confirmation or deletion.
+- Keep the input available after the last answer. Support follow-ups before and after saving. Topic memory is session-only. An unconfirmed draft is discarded on leaving the conversation. Review, coaching examples and generated responses cannot change XP or mark exercises solved.
+- Derive coaching and My Plan from the same ordered exercise rows. Show solved totals independently of placement, self-reported skills and the next recommended retry. A requested language never unlocks all inferred languages.
+- Local replies work without an account. The [interpreter](../src/mentor/interpret.ts) and [coach](../src/mentor/askCoach.ts) send only the field identifier and current text in the request body. Authentication headers identify the caller. The current text can include pasted code. Require explicit opt-in and an authenticated account. Reject unrecognized output fields. Never grant credit, infer completion or execute model output.
+- Store a validated version 1 plan inside the version 2 save. Treat a missing plan as normal. Reject invalid imported plans. Ignore invalid local plans while preserving practice data. Save confirmed choices and placement outcomes only. Clearing a plan keeps earned progress and drafts.
+- Recompute the path on open. Favor a topic with two unresolved errors, then a guided-only pass, then the earliest remaining prerequisite. Three distinct unaided passes can advance a topic. A due review can be offered after milestones. Self-reported familiarity and placement affect suggestions only.
+- Run placement code through a separate sandbox with the existing four-second execution limit. A runtime failure offers retry or skip. No attempt events, grades, streak changes, points or saved code come from placement.
+
+## JavaScript and SQL
+
+- Record [lab completion](../src/labs/Lab.tsx) without XP. Keep stable string IDs for each lab exercise under `labs`. Missing lab data means empty progress. Save drafts up to 5,000 characters, active language, per-language positions with a legacy last-exercise fallback and unique completions. Preserve legacy numeric positions and all existing game rewards.
+- Execute JavaScript inside QuickJS. Require the stated function name, allow different parameter names and test multiple arguments. Run one read-only SQL query against fresh example and alternate SQLite tables. Compare values and row order. A worker timeout or runtime error never grants completion.
+- The recommended course follows prerequisite evidence through Python functions. Offer JavaScript for full-stack practice and SQL for full-stack, backend, AI or data dashboard goals. Guided review and unresolved errors still take precedence. Explicit language requests can start directly with those subjects. Players can open any course immediately.
+
 ## Exercises and submissions
 
 - Preserve the order of IDs in [the compatibility map](../content/legacy-v3.json). Positions 0–159 belong to Python and 160–279 to API Engineering. Each topic contains ten regular exercises. Variations share completion with their parent.
@@ -14,22 +30,22 @@ These are the game and data contracts to preserve when changing features. See [A
 
 ## Scoring
 
-[Progression](../src/game/progression.js) applies the following base awards in priority order.
+For Python and API Engineering, [progression](../src/game/progression.js) applies the following base awards in priority order.
 
 | Pass | Base XP |
 | --- | ---: |
 | First boss clear per track | 250 |
-| Repeat boss or Predict | 5 |
-| Review | 15 |
-| Previously completed regular exercise | 5 |
+| First correct prediction on an unsolved exercise | 5 |
+| First code clear in Review | 15 |
+| Previously completed code, repeat boss, repeated prediction or prediction on solved code | 0 |
 | First regular pass, debugging or unaided | 20 |
 | Other first regular pass | 10 |
 
-Increment the combo before applying its [multiplier](../src/game/rules.ts). Use 1× initially, 1.2× at 3, 1.5× at 5, 2× at 10, 2.2× at 15 and 2.5× at 20. Round the multiplied base to the nearest integer. First boss clears keep the fixed 250 base.
+[Eligibility](../src/game/progression.js) uses the exercise ID across modes and variations, the track for bosses and a separate ID record for predictions. Predict cannot complete the code problem. A replay preserves practice history, daily activity and recall scheduling. It cannot grow the combo, advance quests, grant bonuses or award XP. Incorrect attempts still reset the combo. When eligible, increment the combo before applying its [multiplier](../src/game/rules.ts). Use 1× initially, 1.2× at 3, 1.5× at 5, 2× at 10, 2.2× at 15 and 2.5× at 20. Round the multiplied base to the nearest integer. First boss clears keep the fixed 250 base.
 
-Add 10 XP for a hidden reference outside Predict and 10 XP for correcting a pending mistake. The hidden-reference bonus checks visibility at submission. The unaided record also checks whether the answer was viewed earlier. A first unaided regular pass at combo 1 earns 30 XP before topic or quest rewards.
+On eligible clears only, add 10 XP for a hidden reference outside Predict and 10 XP for correcting a pending mistake. The hidden-reference bonus checks visibility at submission. The unaided record also checks whether the answer was viewed earlier. A first unaided regular pass at combo 1 earns 30 XP before topic or quest rewards.
 
-A newly completed topic adds 50 XP and another 100 if none of its exercises has a recorded miss. Daily quests pay once per local day. Ten solves award 50 XP, three memory solves award 75 and two corrections award 30.
+A newly completed topic adds 50 XP and another 100 if none of its exercises has a recorded miss. Daily quests pay once per local day. Ten eligible clears award 50 XP, three memory solves award 75 and two corrections award 30.
 
 ## Progression and review
 
@@ -45,3 +61,10 @@ Validate imports before replacement, ask the player to confirm and archive the p
 Signed-in attempt batches contain identifiers, variant, version, outcome and timestamp. Keep code out of these events. A full backup includes code and needs explicit upload. Scope rows to the authenticated owner, deduplicate attempt IDs and reject stale revisions. Check isolation with [the SQL tests](../tests/unit/cloud.test.ts).
 
 When changing these rules, update the corresponding examples, tests and player-facing explanations in the same change.
+
+## Chat boundaries
+
+Check incoming text before planning or requesting remote help. Limit messages to 400 characters and remote coaching output to 420. Check requests with the [shared filter](../supabase/functions/_shared/guard.ts). Its patterns catch some credential and reward requests. Keep reward writes outside the tutor regardless of how input is classified. Apply authentication, request size checks and quotas on the server. Treat responses as display text. Chat cannot execute code, award XP or silently replace confirmed goals.
+
+
+Honor explicit coding follow-ups without transferring a previous example to unrelated questions. If the language is unsupported, explain the available choices. Keep clarification context in the current conversation only. A learner saying they solved something cannot change course completion or XP.

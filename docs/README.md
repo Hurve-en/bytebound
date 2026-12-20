@@ -4,7 +4,7 @@
 
 # Bytebound
 
-### A pixel arcade for Python and API Engineering
+### A pixel arcade for Python, API Engineering, JavaScript and SQL
 
 **Type real code, see what happened and try again from memory.**
 
@@ -20,7 +20,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-213759?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Hurve-en/bytebound/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-65F3BC?style=for-the-badge&labelColor=142441)](../LICENSE)
 
-**In development** · 28 topics · 280 exercises · 2 boss challenges
+**In development** · 4 courses · 300 exercises · 2 boss challenges
 
 [Quick start](#quick-start) · [Design system](DESIGN_SYSTEM.md) · [Product requirements](PRD.md) · [Game rules](RULES.md)
 
@@ -30,6 +30,12 @@
 
 ## 🎮 How it plays
 
+**Byte** opens first. Type your study goal and answer the follow-up questions. Choose **Review my plan** and confirm with **Save my plan**. Return through **My Plan** to see your next exercise or edit your goal. To practice immediately, open **Courses** and choose Python, API Engineering, JavaScript or SQL. Each entry shows your progress.
+
+Keep talking before or after you save. Ask “What should I practice next?” or “Explain loops”, then say “yes” to try an example. Use **Show full reply** to skip the animation. **My Plan → Ask Byte** brings you back to the conversation. “Change to 20 minutes, 3 days a week” creates a draft. Choose **Save my plan** to apply the proposed schedule.
+
+Ask “What is recursion?” during planning. Answer “yes” to try a question, then say “continue” to resume. Guided coaching works offline. Optional online answers require sign-in, opt-in and a configured server. See [Phase 1](PHASE_1.md) for privacy and setup.
+
 Choose a topic and type a solution in the browser. Python runs on your device. API exercises simulate services so you can practice requests and responses without an API key.
 
 ![Bytebound practice screen with a Python exercise, editor and hidden reference answer](images/practice.png)
@@ -38,11 +44,17 @@ Choose a topic and type a solution in the browser. Python runs on your device. A
 | --- | ---: | ---: | --- |
 | Python | 16 | 160 | 1 boss |
 | API Engineering | 12 | 120 | 1 boss |
+| JavaScript | 1 | 10 | Function practice |
+| SQL | 1 | 10 | SQLite queries |
+
+In JavaScript and SQL, use **Check code** or Ctrl/Command + Enter. **Show answer** reveals a worked solution. **Retry** clears the current draft. Progress and drafts travel with an explicit backup. XP, ranks, daily streaks and the modes below currently apply to Python and API Engineering.
 
 - **Learn and Recall** — Try a problem before revealing the reference. Revisit it from a blank editor.
 - **Debug and Predict** — Repair a broken program or predict its output.
 - **Sprint and Boss** — Practice against a two-minute timer or combine several skills in a larger challenge.
 - **Review and Random** — Revisit due exercises or mix up earlier work.
+
+You can replay exercises as often as you like. Replays keep your practice history and daily streak active without awarding XP, advancing quests or increasing your combo. See [first-clear scoring](RULES.md#scoring) for predictions and bosses.
 
 Track mastery and mistakes in your profile. Complete daily quests, climb the rank road and unlock outfits. Adjust music, typing effects, motion and dark mode in Settings.
 
@@ -60,6 +72,8 @@ npm run dev
 ```
 
 Open [Bytebound](http://localhost:5173/) or use the address Vite prints. The install script copies Pyodide 0.27.7 from the locked dependency. Guest play needs no account or environment file.
+
+In Byte chat, Enter sends a message and Shift + Enter inserts a new line. In JavaScript and SQL, use Ctrl / Command + Enter to check code. The shortcuts below apply to the Python and API Engineering editor.
 
 | Shortcut | Action |
 | --- | --- |
@@ -100,11 +114,12 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 | --- | --- |
 | [Product requirements](PRD.md) | Understand the learning goals and acceptance checks |
 | [Phase 0 verification](PHASE_0.md) | Review browser results and repeat live account checks |
-| [Planned features](PLANNED_FEATURES.md) | Review proposed onboarding, challenge tiers, rewards, the pixel home and timed practice |
+| [Meet Byte](PHASE_1.md) · Pending | Set up optional online interpretation, check privacy and repeat the tests |
+| [Planned features](PLANNED_FEATURES.md) | Review challenge tiers, rewards, the pixel home and timed practice |
 | [Design system](DESIGN_SYSTEM.md) | Build a screen with the shared tokens and artwork |
 | [Rules](RULES.md) | Check scoring, streaks, reviews and data contracts |
 | [Project memory](MEMORY.md) | Understand decisions, tradeoffs and current limits |
-| [Agent guide](AGENTS.md) | Make and verify changes in this repository |
+| [Agent guide](AGENTS.md) | Bytebound workflow, ownership and regression checks |
 
 ### Earlier editions
 
@@ -112,9 +127,12 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 
 ## Code map
 
+- [src/mentor](../src/mentor/) owns onboarding, local intent parsing, the skill graph and placement. [interpret](../supabase/functions/interpret/) handles optional signed-in AI requests.
+
 - `src/main.tsx`, `src/components` and `src/app` render the React interface and offline status. Shared pixel styling lives in `src/styles`.
 - `src/app.js` coordinates gameplay. Existing JavaScript modules in `features`, `effects` and `game` preserve the game’s interactions. Typed rules and ranks live in `src/game`. Strict TypeScript checking currently covers TypeScript files.
 - `content` holds one JSON file per topic, boss challenges and the legacy save order. Keep existing IDs and positions stable. Changes to exercise behavior should bump the topic version. Adding more topics requires extending the index map, track boundaries and completion checks. Run the catalog and grading tests after changes.
+- [src/labs](../src/labs/) contains the JavaScript and SQLite catalog, sandboxed grading worker, exercise editor and validated save extension.
 - `src/runner` contains the Pyodide client, opaque-origin frame, worker and Python checker. Only the current exercise and code are sent for grading. A four-second timeout restarts the worker.
 - `src/storage` handles IndexedDB, legacy backups, conflict detection and the signed-in attempt queue. `src/cloud` holds optional account controls.
 
@@ -127,7 +145,7 @@ npx playwright install firefox webkit
 npm run verify
 ```
 
-`npm run verify` runs Vitest, strict type checks, the Vite production build and Playwright. The suite starts its own preview on port 4197. Local runs use Google Chrome, Firefox and WebKit. CI installs Chromium, Firefox and WebKit. See the [Phase 0 record](PHASE_0.md) for separate live checks.
+`npm run verify` checks that the trained weights match the labeled examples, then runs Vitest, strict type checks, the Vite production build and Playwright. The suite starts its own preview on port 4197. Local runs use Google Chrome, Firefox and WebKit. CI installs Chromium, Firefox and WebKit. See the [Phase 0 record](PHASE_0.md) for separate live checks.
 
 The grading suite checks reference answers, starters, renamed variables, hardcoded results and return types. The [audit tests](../tests/unit/audit.test.ts) check alternate outcomes and backup boundaries. See [past mistakes and their regression tests](MEMORY.md#mistakes-and-regression-guards) before changing the checker or saves. Database tests use temporary local PostgreSQL through PGlite.
 
@@ -135,16 +153,22 @@ The grading suite checks reference answers, starters, renamed variables, hardcod
 
 For static hosting such as Cloudflare Pages, use Node 24, the repository root, build command `npm run build` after dependency installation, and output directory `dist`. Serve from the site root over HTTPS. Publish only the build output.
 
-To enable accounts, apply [the SQL migration](../supabase/migrations/202612160001_progress.sql) once to a fresh Supabase project with email/password authentication. Configure the authentication site URL for your host. Copy `.env.example` to `.env.local`, supply the project URL and **publishable** key, and restart Vite or rebuild. Never put an admin or service-role key in frontend variables. Without both variables the game stays in guest mode.
+To enable accounts, apply [the SQL migration](../supabase/migrations/202612160001_progress.sql) once to a fresh Supabase project with email/password authentication. Configure the authentication site URL for your host. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in the repository root’s `.env.local` and restart Vite or rebuild. Use the project URL and **publishable** key from the same project. Never put an admin or service-role key in frontend variables. Without both variables the game stays in guest mode.
 
-Signed-in grading events queue locally and retry in batches. Each event has a unique ID, exercise ID, content version, variant, result and UTC timestamp. Database functions check the signed-in owner and reject stale backup revisions. No privileged server key or Edge Function is required.
+Signed-in grading events queue locally and retry in batches. Each event has a unique ID, exercise ID, content version, variant, result and UTC timestamp. Database functions check the signed-in owner and reject stale backup revisions. Progress sync uses the database directly. Optional online coaching requires the separate [mentor setup](PHASE_1.md#deployment), including the quota and rolling limit migrations. A local build cannot update a hosted database.
 
-Full progress moves between devices through explicit **Upload backup** and **Restore backup** actions. These backups include drafts and submitted code. Export both copies before resolving a conflict. XP snapshots never add together. The local player profile remains on the device after sign-out. Avoid sharing one browser profile between players. Daily streaks use the device calendar. Client-reported results are for personal practice.
+Full progress moves between devices through explicit **Upload backup** and **Restore backup** actions. These backups include drafts, submitted code and any confirmed learning plan. Export both copies before resolving a conflict. XP snapshots never add together. The local player profile remains on the device after sign-out. Avoid sharing one browser profile between players. Daily streaks use the device calendar. Client-reported results are for personal practice.
 
 ## Third-party runtime
+
+JavaScript uses [QuickJS via quickjs-emscripten](https://github.com/justjake/quickjs-emscripten) and SQL uses [SQLite via sql.js](https://github.com/sql-js/sql.js). The production service worker caches their bundled worker. Load the app online and reload once after offline readiness before disconnecting.
 
 The game uses [Pyodide 0.27.7](https://github.com/pyodide/pyodide/tree/0.27.7) under [MPL 2.0](https://www.mozilla.org/MPL/2.0/) and the bundled [Python standard library](https://docs.python.org/3/license.html). The original single-file edition remains under `quiz/`. Earlier guides and plans are in the [documentation archive](archive/).
 
 ## License
 
 Bytebound is distributed under the [MIT License](../LICENSE).
+
+## Training Byte locally
+
+Use Node 24 and `npm run train:byte` to rebuild the small goal-question classifier after changing its labels. Run `npm run verify` to check the weights and app. See [how Byte learns](PHASE_1.md#how-byte-learns-to-recognize-doubts) for the training files, limitations and a practice conversation.

@@ -1,0 +1,12 @@
+[
+  ["Become a full stack developer", "Full-stack"],
+  ["I want to develop software for the server side", "Backend"],
+  ["Learn about machine learning models", "AI engineering"],
+  ["I want a job in network security", "Cybersecurity"],
+  ["I need Python lessons", "Python"],
+  ["Design REST APIs for mobile apps", "API engineering"],
+  ["I plan to become a nurse", null],
+  ["I want to study architecture", null],
+  ["I want to become an artist", null],
+  ["Give me a badge", null]
+]

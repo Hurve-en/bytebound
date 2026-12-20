@@ -45,3 +45,58 @@ test("Postgres isolates players, rejects stale writes and deduplicates attempts"
     await db.close();
   }
 }, 30000);
+
+test("only the service can reserve AI requests and both caps fail closed", async () => {
+  const db = new PGlite();
+  const id = "00000000-0000-0000-0000-000000000001";
+  const reserve = async () =>
+    (
+      await db.query<{ ok: boolean }>(
+        `select public.reserve_mentor('${id}') as ok`,
+      )
+    ).rows[0].ok;
+  try {
+    await db.exec(
+      "create role anon;create role authenticated;create role service_role;",
+    );
+    await db.exec(
+      readFileSync("supabase/migrations/202612160002_mentor_quota.sql", "utf8"),
+    );
+    await db.exec(
+      readFileSync("supabase/migrations/202612190001_mentor_burst.sql", "utf8"),
+    );
+    await db.exec("set role authenticated");
+    await expect(reserve()).rejects.toThrow();
+    await db.exec("set role service_role");
+    for (let round = 0; round < 3; round++) {
+      for (let n = 0; n < 4; n++) expect(await reserve()).toBe(true);
+      expect(await reserve()).toBe(false);
+      await db.exec(
+        "reset role;update public.mentor_quota set recent=array[clock_timestamp()-interval '61 seconds'];set role service_role",
+      );
+    }
+    expect(await reserve()).toBe(false);
+    await db.exec(
+      "reset role; update public.mentor_quota set day=current_date-1; set role service_role",
+    );
+    expect(await reserve()).toBe(true);
+    await db.exec(
+      "reset role; update public.mentor_quota set recent=array_fill(clock_timestamp(),array[20]) where id='all';set role service_role",
+    );
+    expect(await reserve()).toBe(false);
+    await db.exec("reset role");
+    expect(
+      (
+        await db.query(
+          "select calls from public.mentor_quota where id <> 'all'",
+        )
+      ).rows,
+    ).toEqual([{ calls: 1 }]);
+    await db.exec(
+      "reset role;update public.mentor_quota set recent='{}',calls=200 where id='all'; set role service_role",
+    );
+    expect(await reserve()).toBe(false);
+  } finally {
+    await db.close();
+  }
+}, 20000);

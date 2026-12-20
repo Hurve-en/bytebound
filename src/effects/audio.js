@@ -74,6 +74,25 @@ export function createAudio({ state, $ }) {
         osc.start(start);
         osc.stop(start + len + 0.005);
       }
+      if (kind.startsWith("byte-")) {
+        const phrase = {
+          "byte-wave": [76, 81],
+          "byte-think": [71, 67],
+          "byte-cheer": [72, 79, 84],
+          "byte-curious": [74, 71, 78],
+          "byte-voice-0": [74],
+          "byte-voice-1": [79, 76],
+          "byte-voice-2": [76],
+        }[kind] ?? [72, 76];
+        const volume = kind.includes("voice") ? 0.045 : 0.075;
+        phrase.forEach((pitch, i) => {
+          const offset = i * 0.071;
+          hit(pitch, offset, 0.1, volume, "sine", i % 2 ? 1.16 : 0.76);
+          hit(pitch - 12, offset, 0.066, volume * 0.38, "triangle", 1.12);
+          hit(pitch + 12, offset, 0.045, volume * 0.15, "sine", 0.8);
+        });
+        return;
+      }
       if (low) {
         hit(55, 0, 0.12, 0.155, "triangle", 1.12);
         hit(52, 0.072, 0.15, 0.13, "sine", 1.05);
@@ -176,7 +195,6 @@ export function createAudio({ state, $ }) {
   let player = null,
     musicJob = 0,
     musicUnlocked = false,
-    musicPending = "",
     cachedSong = null;
   const resumeAt = { chill: 0, boost: 0 };
   function stopMusic(fast = false) {
@@ -196,7 +214,6 @@ export function createAudio({ state, $ }) {
       state.sound && id !== "off" && g.musicVolume > 0 && !document.hidden;
     const ticket = ++musicJob;
     if (!active) {
-      musicPending = "";
       stopMusic(true);
       return;
     }
@@ -214,7 +231,6 @@ export function createAudio({ state, $ }) {
         return;
       }
       stopMusic();
-      musicPending = id;
       if (cachedSong?.id !== id || cachedSong.ctx !== audio) {
         cachedSong = {
           id,
@@ -245,11 +261,9 @@ export function createAudio({ state, $ }) {
       const offset = resumeAt[id] % song.duration;
       source.start(t, offset);
       player = { id, source, bus, offset, length: song.duration, started: t };
-      musicPending = "";
     } catch (e) {
       if (ticket !== musicJob) return;
       cachedSong = null;
-      musicPending = "";
       console.warn("Music unavailable", e);
       if ($("music"))
         $("music").insertAdjacentText(

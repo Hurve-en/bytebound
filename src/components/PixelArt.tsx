@@ -17,13 +17,13 @@ export function Brand() {
     </div>
   );
 }
-export function Byte() {
+export function Byte({ guide = false, name = "Byte" } = {}) {
   return (
     <svg
-      aria-label="Byte, your coding companion"
+      aria-label={name + ", your coding companion"}
       role="img"
       viewBox="0 0 32 32"
-      id="byte"
+      id={guide ? "guideByte" : "byte"}
     >
       <path d="M15 3h2v6h-2zM6 8h20v2h3v13h-3v2H6v-2H3V10h3zM1 14h2v6H1zm28 0h2v6h-2zM8 25h5v3H8zm11 0h5v3h-5z" />
       <path className="shine" d="M14 1h4v4h-4zM7 9h14v1H7z" />
@@ -34,6 +34,14 @@ export function Byte() {
         className="happy"
         d="M9 16h1v-2h3v2h1v2h-2v-2h-1v2H9zm9 0h1v-2h3v2h1v2h-2v-2h-1v2h-2z"
       />
+      {guide && (
+        <g>
+          <path className="smile" d="M14 18h1v1h2v-1h1v1h-1v1h-2v-1h-1z" />
+          <path className="mouth" d="M14 17h4v3h-4z" />
+          <path className="blush" d="M8 18h2v1H8zm14 0h2v1h-2z" />
+          <path className="brow" d="M19 13h2v-1h2v1h-2v1h-2z" />
+        </g>
+      )}
       <g className="hand">
         <path d="M28 16h2v-4h2v-2h2v5h-2v4h-4z" />
         <path fill="#fff" d="M32 10h2v2h-2z" />

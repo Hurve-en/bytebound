@@ -1,6 +1,10 @@
+import { emptyLabs, labsSchema } from "../labs/state";
+import { planSchema } from "../mentor/profile";
 export function createCodec({ ids, range, base }) {
   const initial = () => ({
     version: 2,
+    plan: undefined,
+    labs: emptyLabs(),
     track: 0,
     pos: [0, 160],
     hidden: [true, true],
@@ -29,6 +33,16 @@ export function createCodec({ ids, range, base }) {
     assert(map(obj));
     const old = obj.version === undefined;
     const out = initial();
+    if (!old && obj.labs !== undefined) {
+      const labs = labsSchema.safeParse(obj.labs);
+      if (!local) assert(labs.success);
+      if (labs.success) out.labs = labs.data;
+    }
+    if (!old && obj.plan !== undefined) {
+      const plan = planSchema.safeParse(obj.plan);
+      if (!local) assert(plan.success);
+      out.plan = plan.data;
+    }
     function copy(k, test) {
       assert(map(obj[k]));
       for (const [i, v] of Object.entries(obj[k])) {
@@ -308,6 +322,7 @@ export function createCodec({ ids, range, base }) {
       bosses: {},
       debug: 0,
       predict: 0,
+      predicted: {},
       reviews: 0,
       fixes: 0,
     };
@@ -375,7 +390,19 @@ export function createCodec({ ids, range, base }) {
     if (typeof g.fxShake === "boolean") a.fxShake = g.fxShake;
     a.avatar = avatarData(g.avatar, a.best);
     a.learning = readLearning(g.learning);
+    if (g.predicted !== undefined) {
+      ok(
+        g.predicted &&
+          typeof g.predicted === "object" &&
+          !Array.isArray(g.predicted),
+      );
+      for (const [key, value] of Object.entries(g.predicted)) {
+        ok(String(+key) === key && ids.includes(+key) && value === true);
+        a.predicted[key] = true;
+      }
+    }
     for (const [k, d] of Object.entries(g.days)) {
+      if (d.replays !== undefined) ok(num(d.replays) <= d.count);
       ok(
         Array.isArray(d.paid) &&
           d.paid.length <= 3 &&
@@ -383,6 +410,7 @@ export function createCodec({ ids, range, base }) {
       );
       a.days[date(k)] = {
         count: num(d.count),
+        ...(d.replays ? { replays: d.replays } : {}),
         recall: num(d.recall),
         fix: num(d.fix),
         paid: [...d.paid],

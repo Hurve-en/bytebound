@@ -1,0 +1,173 @@
+#guideByte {
+  overflow: visible;
+  height: auto;
+  stroke: none;
+  shape-rendering: crispEdges;
+  width: clamp(124px, 18vh, 172px);
+  fill: #66f3ba;
+  filter: drop-shadow(3px 0 #0d203c) drop-shadow(-3px 0 #0d203c)
+    drop-shadow(0 4px #0d203c);
+}
+#guideByte .shine,
+#guideByte .blink {
+  fill: white;
+}
+#guideByte .visor {
+  fill: #21b7a3;
+}
+#guideByte .face {
+  fill: #112748;
+}
+#guideByte :is(.hand, .raspberry, .happy, .sleep, .heart) {
+  display: none;
+}
+#mentor [data-mood="cheer"] #guideByte :is(.happy, .heart),
+#mentor [data-mood="wave"] #guideByte .hand {
+  display: block;
+  fill: #ff8b9c;
+}
+#mentor [data-mood="cheer"] #guideByte .blink {
+  display: none;
+}
+#mentor [data-mood="wave"] #guideByte .hand {
+  fill: #66f3ba;
+  transform-origin: 28px 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mentor [data-animate="true"] #guideByte {
+    animation: guideFloat 2s steps(6) infinite;
+  }
+  #mentor [data-animate="true"] .hand {
+    animation: guideWave 0.8s steps(4) infinite;
+  }
+  #mentor [data-animate="true"][data-mood="think"] #guideByte {
+    animation: guideWave 0.45s steps(3) infinite;
+  }
+  #mentor [data-animate="true"][data-mood="cheer"] #guideByte {
+    animation: guideFloat 0.6s steps(6) 3;
+  }
+  #mentor:has(form input:not(:placeholder-shown)) .blink {
+    transform: translateY(1px);
+  }
+}
+@keyframes guideFloat {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes guideWave {
+  50% {
+    transform: rotate(16deg);
+  }
+}
+#mentor section {
+  padding: 23px 30px 27px;
+}
+#mentor h1,
+#mentor small {
+  font: 700 12px/1.45 var(--mono);
+  color: var(--teal);
+}
+#mentor h1 {
+  margin: 0 0 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  outline: none;
+}
+#mentor h2 {
+  font-size: clamp(21px, 4vw, 26px);
+  margin: 6px 0;
+}
+#mentor p,
+#mentor .consent {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+#mentor .consent {
+  font-size: 12px;
+  align-items: flex-start;
+}
+#mentor .replies,
+#mentor form {
+  display: flex;
+  gap: 11px 9px;
+  flex-wrap: wrap;
+  margin: 17px 0;
+}
+#mentor form {
+  flex-wrap: nowrap;
+  margin-bottom: 6px;
+}
+#mentor button {
+  background: var(--paper, #f5f9ff);
+  color: inherit;
+  border-radius: 4px;
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+#mentor .go,
+#mentor button:hover:not(:disabled) {
+  background: #74f0c4;
+  color: #102441;
+}
+#mentor input:not([type="checkbox"]),
+#mentor textarea {
+  min-width: 0;
+  width: 100%;
+  border: 2px solid var(--line);
+  padding: 12px;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border-radius: 4px;
+}
+#mentor textarea {
+  resize: vertical;
+  height: 135px;
+  background: #102441;
+  color: white;
+  font: 14px/1.5 var(--mono);
+}
+#mentor .details {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+#mentor .details button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  overflow-wrap: anywhere;
+  align-items: start;
+  flex-direction: column;
+  gap: 3px;
+}
+#mentor .details button:hover small {
+  color: #112748;
+}
+#mentor summary {
+  cursor: pointer;
+  font-size: 14px;
+}
+#mentor details label {
+  justify-content: space-between;
+}
+#mentor .erase {
+  font-size: 12px;
+}
+@media (max-width: 420px) {
+  #tracks {
+    gap: 4px;
+  }
+  #tracks button {
+    font-size: 12px;
+  }
+}
+@media (min-width: 731px) and (max-width: 860px) {
+  #account > div:first-child {
+    display: none;
+  }
+}

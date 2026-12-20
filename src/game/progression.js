@@ -122,10 +122,15 @@ export function createProgression({
     g.pending[pendingKey(i, m)] = true;
     playSound("error");
   }
-  function award({ i, first, unaided, alt, mode, debug, hidden = unaided }) {
+  function eligible(i, mode) {
+    if (mode === "boss") return !state.game.bosses[groupTrack(i)];
+    return !state.done[i] && (mode !== "predict" || !state.game.predicted[i]);
+  }
+  function award({ i, unaided, alt, mode, debug, hidden = unaided }) {
     const g = state.game,
       t = dateKey(),
       before = stats(),
+      first = eligible(i, mode),
       key = pendingKey(i, mode),
       recovered = !!g.pending[key],
       isBoss = mode === "boss",
@@ -134,50 +139,56 @@ export function createProgression({
     delete g.pending[key];
     const d = (g.days[t] ??= { count: 0, recall: 0, fix: 0, paid: [] });
     d.count++;
-    g.combo++;
-    g.best = Math.max(g.combo, g.best);
-    if (recovered) {
-      g.fixes++;
-      d.fix++;
-    }
     if (predict) g.predict++;
     if (debug && code) g.debug++;
     if (mode === "review") g.reviews++;
-    const bossFirst = isBoss && !g.bosses[groupTrack(i)];
-    if (isBoss) g.bosses[groupTrack(i)] = true;
+    if (recovered) g.fixes++;
     if (unaided && code) {
-      d.recall++;
       const r = g.recalls[i];
       if (!r) g.recalls[i] = { date: t, alt: !!alt, master: false };
       else if (r.date < t && r.alt !== !!alt) r.master = true;
     }
-    const basePoints = isBoss
-      ? bossFirst
-        ? 250
-        : 5
-      : predict
-        ? 5
-        : mode === "review"
-          ? 15
-          : !first
-            ? 5
-            : debug || unaided
-              ? 20
-              : 10;
+    if (!first) {
+      d.replays = (d.replays ?? 0) + 1;
+      playSound("correct");
+      return {
+        xp: 0,
+        bonus: 0,
+        kind: "correct",
+        message: "Practice complete",
+        combo: 0,
+        badges: [],
+        newDay: d.count === 1,
+        streak: streakInfo(g, t).streak,
+      };
+    }
+    if (isBoss) g.bosses[groupTrack(i)] = true;
+    else if (predict) g.predicted[i] = true;
+    else state.done[i] = true;
+    g.combo++;
+    g.best = Math.max(g.combo, g.best);
+    if (recovered) d.fix++;
+    if (unaided && code) d.recall++;
+    const basePoints = predict
+      ? 5
+      : mode === "review"
+        ? 15
+        : debug || unaided
+          ? 20
+          : 10;
     const bonus = hidden && !predict ? 10 : 0;
     let xp =
       bonus +
-      (bossFirst ? 250 : Math.round(basePoints * multiplier(g.combo))) +
+      (isBoss ? 250 : Math.round(basePoints * multiplier(g.combo))) +
       (recovered ? 10 : 0);
     const topic =
       code &&
-      first &&
-      topics[group(i)].items.every((q, j) => state.done[group(i) * 10 + j]);
+      topics[group(i)].items.every((_, j) => state.done[group(i) * 10 + j]);
     let perfect = false;
     if (topic) {
       xp += 50;
       perfect = topics[group(i)].items.every(
-        (q, j) => !state.records[group(i) * 10 + j]?.missed,
+        (_, j) => !state.records[group(i) * 10 + j]?.missed,
       );
       if (perfect) {
         g.perfect[group(i)] = true;
@@ -198,20 +209,6 @@ export function createProgression({
       badges = after.badges
         .filter((b, j) => b.earned && !before.badges[j].earned)
         .map((b) => b.name);
-    if (code && first && after.stars.filter(Boolean).length === 1)
-      badges.unshift("First steps");
-    for (const [start, end, name] of [
-      [0, 160, "Python complete"],
-      [160, 280, "API complete"],
-    ])
-      if (
-        first &&
-        code &&
-        i >= start &&
-        i < end &&
-        after.stars.slice(start, end).every(Boolean)
-      )
-        badges.push(name);
     const milestone = {
       3: "Nice streak",
       5: "On fire",
@@ -220,7 +217,7 @@ export function createProgression({
       20: "Legendary",
     }[g.combo];
     const kind =
-      bossFirst || topic
+      isBoss || topic
         ? "topic"
         : levelUp
           ? "level"
@@ -239,7 +236,7 @@ export function createProgression({
                   : badges.length
                     ? "badge"
                     : "correct";
-    const praise = bossFirst
+    const praise = isBoss
       ? "Boss cleared"
       : predict
         ? "Output predicted"
@@ -279,5 +276,5 @@ export function createProgression({
     };
   }
 
-  return { stats, recordSprint, miss, award };
+  return { stats, recordSprint, miss, eligible, award };
 }

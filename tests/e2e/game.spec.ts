@@ -8,6 +8,8 @@ test("Python, ranks, import, offline restart and export", async ({
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   const ready = () =>
     expect(page.locator("#status")).toHaveText("Python ready");
   await ready();
@@ -41,12 +43,17 @@ test("Python, ranks, import, offline restart and export", async ({
     await navigator.serviceWorker.ready;
   });
   await page.reload();
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   await ready();
   await context.setOffline(true);
   await page.reload();
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   await ready();
   await expect(page.locator("#editor")).toHaveValue("draft text");
-  await page.click("#api");
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice API Engineering" }).click();
   await page.click("#settings");
   const download = page.waitForEvent("download");
   await page.click("#export");
@@ -207,6 +214,8 @@ test("profile tabs, preferences and recovery during temporary practice", async (
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   await expect(page.locator("#status")).toHaveText("Python ready");
   await page.click("#profile");
   for (const tab of ["stats", "quests", "badges", "mastery", "wardrobe"])
@@ -223,6 +232,8 @@ test("profile tabs, preferences and recovery during temporary practice", async (
   await page.fill("#editor", "temporary");
   await expect(page.locator("#save")).toContainText("Saved");
   await page.reload();
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   await expect(page.locator("#status")).toHaveText("Python ready");
   await expect(page.locator("#editor")).toHaveValue("my draft");
   await page.click("#settings");
@@ -232,6 +243,8 @@ test("profile tabs, preferences and recovery during temporary practice", async (
 
 test("editor respects selections at the character limit", async ({ page }) => {
   await page.goto("/");
+  await page.click("#courses");
+  await page.getByRole("button", { name: "Practice Python" }).click();
   const editor = page.locator("#editor");
   await expect(page.locator("#status")).toHaveText("Python ready");
   await editor.fill("x".repeat(19996));

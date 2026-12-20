@@ -40,6 +40,7 @@ test("a new learner can place offline, save and delete without changing game pro
   await click("Start practice →");
   await expect(dialog).not.toBeVisible();
   await page.fill("#editor", "draft saved");
+  await expect(page.locator("#save")).toHaveText("Saved in this browser");
   await page.reload();
   await expect(page.locator("#editor")).toHaveValue("draft saved");
   await page.click("#myPlan");

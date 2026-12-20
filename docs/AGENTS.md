@@ -35,7 +35,7 @@ Read the [product requirements](PRD.md) for intended outcomes, [game rules](RULE
 
 ## Mentor checks
 
-- Verify plan creation, edits and deletion by reloading immediately after confirmed success. Exercise storage conflicts in two tabs. A click starts a write and the success view must wait for it. Reproduce CI-specific failures with the CI browser and worker settings.
+- Verify plan creation, edits and deletion by reloading immediately after confirmed success. Exercise storage conflicts in two tabs. Clear stale save messages before waiting for draft persistence. A click starts a write and the success view must wait for it. Reproduce CI-specific failures with the CI browser and worker settings.
 
 - Keep the study conversation open after goal capture, during review changes and after saving. Exercise an interrupted onboarding question, a follow-up, a proposed change abandoned before saving, and a reload. Verify the next exercise against My Plan. Compare changes from parallel audits before integrating.
 - Run local checks between integrations and the full browser suite before handoff. The [CI workflow](../.github/workflows/ci.yml) also supports manual runs and supersedes older runs on the same ref. Keep model tests isolated from live credentials.

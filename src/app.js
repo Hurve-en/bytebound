@@ -98,6 +98,7 @@ function persist(passed) {
     Object.keys(state.done).length
   )
     $("quickImport")?.remove();
+  if (!$("quickImport")) $("save").textContent = "Saving…";
   store.save(
     backup(),
     (message) => {

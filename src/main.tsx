@@ -12,6 +12,8 @@ function Bytebound() {
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     import("./app.js").catch((e) => {
+      document.getElementById("root")!.style.visibility = "";
+      document.getElementById("root")!.hidden = false;
       console.error(e);
       setFailed(true);
     });
@@ -36,7 +38,9 @@ function Bytebound() {
 }
 const guide = /^\/design-system\/?$/.test(location.pathname);
 const System = lazy(() => import("./DesignSystem"));
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!;
+if (!guide) root.style.visibility = "hidden";
+createRoot(root).render(
   guide ? (
     <Suspense fallback={<p role="status">Loading design system…</p>}>
       <System />

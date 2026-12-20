@@ -6,6 +6,14 @@ Open [the live reference](http://localhost:5173/design-system) after running `np
 
 Make the exercise easy to read before adding rewards. Keep instructions on a light or dark paper surface, code on a navy panel, and the main action in mint. Use the pixel skyline, Byte and gold accents for identity and milestones. Keep decorative art outside the typing area.
 
+## Meet Byte
+
+Keep **Byte**, **Courses** and **My Plan** in one responsive header. Use a [native modal](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal) for the course list with a close control, Escape and completion counts. Practice shares the game bar, numbered exercise controls and a dark editor. Center the larger Byte over one live speech bubble and one composer. Remove preset responses, mirrored input and saved-plan banners. Wave, think, tilt, nod or cheer with each turn. Respect reduced motion, scenery, mute and volume. Follow [Web Audio guidance](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) and start sound on interaction. Scope the transparent Python editor overlay to avoid hiding other inputs.
+
+Render each response once in a polite live region. Reveal individual words visually with punctuation pauses. The skip button reveals the rest. Disable the reveal for reduced motion or disabled scenery. Pair speech with a moving mouth, blinks and mood-specific facial details. The composer stays visible when review becomes available.
+
+My Plan leads with the goal and cadence. A dark panel names the next exercise, explains the recommendation and offers practice or coaching. The ordered path uses counts and text labels in addition to color. Keep edit near the schedule and delete at the end.
+
 ## [Colors](http://localhost:5173/design-system#colors)
 
 Select a swatch to copy the active theme's hex value. The reference reads computed properties from the document root. [game.css](../src/styles/game.css) contains the base palette, later arcade overrides and `html.dark` values. The table shows the final values.
@@ -53,7 +61,22 @@ Check at phone, tablet and desktop widths. Sections must remain reachable by key
 
 ## Updating the system
 
-1. Change a shared token in [game.css](../src/styles/game.css) or artwork in [PixelArt.tsx](../src/components/PixelArt.tsx).
-2. Update the [reference](../src/DesignSystem.tsx), [scoped styles](../src/DesignSystem.module.css) and this file together. Avoid global selectors for guide-only styling.
+1. For a change shared across screens, update the relevant token in [game.css](../src/styles/game.css) or artwork in [PixelArt.tsx](../src/components/PixelArt.tsx).
+2. If a shared pattern changes, update the [reference](../src/DesignSystem.tsx) and this guide. Adjust [reference styles](../src/DesignSystem.module.css) when needed. Keep screen-specific fixes scoped to the affected component. Avoid global selectors for guide-only styling.
 3. Check both themes and the real practice screen. Verify the reference without loading Python or writing player progress.
 4. Run `npm run verify`. The [route test](../tests/e2e/design-system.spec.ts) covers the interactive examples and mobile deep links.
+
+## Byte chat controls
+
+Center the send glyph on both axes. Keep navigation arrows aligned with their labels. The expanding composer sends on Enter and inserts a newline on Shift+Enter. Preserve input composition. Keep examples in a separate code block. Brief robot chirps accompany speech and respect mute and volume. All feedback remains readable without audio. The [chat browser test](../tests/e2e/polish.spec.ts) checks the send icon at 375 and 1160 CSS pixels. Check other arrows, sound and focus separately in the running app.
+
+## Dropdowns and practice feedback
+
+Use a single 16 px chevron centered vertically with a 12 px right inset and 40 px end padding. Settings, topic and plan selects retain native keyboard behavior. Forced colors restore the system arrow. The mastery button rotates its chevron when expanded. Test long options, hover, both themes and narrow screens. See [MDN on appearance](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/appearance).
+
+For completed exercises, hide the hidden-answer bonus offer and show practice feedback instead of an XP gain. Correct replays still receive visual feedback.
+
+
+## Clarification copy
+
+Keep a clarification in the existing speech bubble. Ask one focused question. If the learner is still unsure, offer a short example they can type. Reserve the code panel for an actual example and remove it when the topic changes.

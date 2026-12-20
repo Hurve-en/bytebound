@@ -1,4 +1,5 @@
 export function createEditor({
+  eligible,
   element,
   getReview,
   state,
@@ -49,12 +50,15 @@ export function createEditor({
     const hide = answerHidden();
     $("guide").hidden = hide;
     $("workspace").classList.toggle("solo", hide);
-    $("secret").hidden = !hide || predict;
+    const bonus = !predict && eligible(getIndex(), mode());
+    $("secret").hidden = !hide || !bonus;
     $("reference").textContent = hide ? "Show answer" : "Hide answer";
-    if (!hide && !predict) element("b", "+10 XP", $("reference"));
+    if (!hide && bonus) element("b", "+10 XP", $("reference"));
     $("reference").title = hide
       ? "Show the solution for this question only. This attempt will count as guided."
-      : "Hide the answer to earn 10 extra XP on a correct submission";
+      : bonus
+        ? "Hide the answer for 10 extra XP on your first clear"
+        : "Hide the answer to practice from memory";
     $("reference").setAttribute("aria-expanded", String(!hide));
     if (hide) {
       document.querySelector(".editor .tab .row").prepend($("reference"));

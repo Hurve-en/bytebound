@@ -1,0 +1,28 @@
+#mentor .byteExample {
+  max-width: 690px;
+  margin: 20px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #0b1a31;
+  color: #e7f1ff;
+  text-align: left;
+  border: 1px solid var(--edge);
+}
+.byteExample figcaption {
+  padding: 9px 16px;
+  background: #1a3451;
+  color: #80f4cf;
+  font: 700 13px var(--mono);
+}
+.byteExample pre {
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  font: 15px/1.6 var(--mono);
+  white-space: pre;
+  tab-size: 4;
+}
+.byteExample pre:focus-visible {
+  outline: 2px solid #53eabc;
+  outline-offset: -2px;
+}

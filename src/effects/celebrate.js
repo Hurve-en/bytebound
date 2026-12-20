@@ -100,9 +100,7 @@ export function createCelebrations({
       .filter(Boolean)
       .join(" · ");
     $("flash").textContent =
-      "+" +
-      xp +
-      " XP" +
+      (xp ? "+" + xp + " XP" : "Practice · No repeat XP") +
       (result.bonus
         ? " (includes +" + result.bonus + " hidden answer bonus)"
         : "") +
@@ -115,7 +113,7 @@ export function createCelebrations({
     }
     if (result.rankUp) celebrateRank(result, checkpoint);
     $("xpFloat")?.remove();
-    const popup = element("span", "+" + xp + " XP", card);
+    const popup = element("span", xp ? "+" + xp + " XP" : "Practice", card);
     popup.id = "xpFloat";
     for (let i = 0; i < (big ? 18 : 8); i++) {
       const f = element("i", "", card);

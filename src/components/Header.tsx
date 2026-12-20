@@ -3,13 +3,21 @@ export function Header() {
   return (
     <header>
       <div className="wrap row">
-        <Brand />
-        <nav id="tracks" className="row" aria-label="Learning track">
-          <button id="python">Python</button>
-          <button id="api">API Engineering</button>
+        <button id="brandHome" className="plain" aria-label="Bytebound home">
+          <Brand />
+        </button>
+        <nav id="tracks" className="row" aria-label="Main navigation">
+          <button id="byteHome">Byte</button>
+          <button id="courses" aria-haspopup="dialog" aria-controls="catalog">
+            Courses{" "}
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <button id="myPlan">My Plan</button>
         </nav>
         <div className="row" id="account">
-          <div>
+          <div id="gameTotal">
             <span id="total"></span>
             <progress
               max={160}
@@ -17,6 +25,7 @@ export function Header() {
               aria-label="Track completion"
             ></progress>
           </div>
+          <div id="labTotal" />
           <button id="mute" aria-label="Mute sounds">
             <svg viewBox="0 0 24 24">
               <path d="M3 9h4l5-4v14l-5-4H3Z" />

@@ -1,8 +1,8 @@
 # Bytebound planned features
 
-[Phase 0 verification](PHASE_0.md) passed on December 16, 2026. The proposals below remain planned.
+[Phase 0 verification](PHASE_0.md) passed on December 16, 2026. [Phase 1](PHASE_1.md) implements guided onboarding, optional AI interpretation and a local learning path.
 
-**Status** · Proposal for review. No gameplay changes are included. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
+**Status** · Phase 1 is **pending**. The next development priority is [Phase 2](#2-five-difficulties). Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
 
 **The player promise** · Tell Byte what you want to build. Practice one useful skill at a time. Spend the coins you earn making a home that feels like yours.
 
@@ -17,9 +17,11 @@
 
 ## 1. Meet Byte
 
+The following examples are design references. See [the implemented behavior](PHASE_1.md) for current labels, skill coverage and AI availability.
+
 ### First visit
 
-Open on a small animated Byte beside an editable chat field. Use quick replies for common choices and accept free text. Keep **Skip to practice** visible. Returning players resume their last activity and can open **My plan → Talk to Byte**. Existing players keep their saves and can opt into onboarding.
+Open on a centered Byte with one message and one text field. Use the shared Courses picker for immediate practice. My Plan keeps the confirmed goal and next exercise visible on demand.
 
 | Byte asks | Example answer | How the answer changes the plan |
 | --- | --- | --- |
@@ -41,7 +43,7 @@ Ask one question at a time. Skip information the player already supplied. If the
 
 For a new Python learner, introduce lists, dictionaries, loops and functions before combining them in the milestone. Then use Requests & responses, JSON & Python, and Pagination & filtering. For a learner who already writes functions, check those prerequisites and offer the first relevant gap. If the goal is outside the catalog, say which parts Bytebound can cover.
 
-**Available today** · Python and simulated API Engineering. **Future full-stack path** · HTML/CSS, JavaScript, TypeScript, React, a backend framework, SQL, testing and deployment. Mark missing courses as planned. Never link a learner to an unbuilt exercise or imply that two tracks complete a full-stack education.
+**Available today** · Python, simulated API Engineering, introductory JavaScript and SQLite queries. **Future full-stack path** · HTML/CSS, TypeScript, React, a backend framework, advanced databases, testing and deployment. Label upcoming courses honestly.
 
 ### Recommendation logic
 
@@ -57,7 +59,7 @@ For a new Python learner, introduce lists, dictionaries, loops and functions bef
 | Scripted conversation with a local skill map | Predictable, easy to test, offline, no inference cost | Unusual goals need clarification menus |
 | AI conversation backed by the same skill map | Flexible phrasing, follow-up questions and personalized explanations | Needs connectivity, a protected server endpoint, usage budget and a fallback |
 
-**Recommendation** · Start with the local conversation. Add optional AI for interpreting free text and phrasing follow-ups once the recommendation rules work. Describe the scripted version honestly. The model may suggest known skill IDs. The app validates them, owns placement and handles scoring. Keep a local fallback, disclose what leaves the device, and store the confirmed plan rather than raw chat by default. Give players edit and delete controls.
+**Current implementation** · [Phase 1](PHASE_1.md) combines local rules, a classifier for goal questions and optional server interpretation. Online tutoring depends on server configuration. The app validates suggestions and controls placement and scoring. Future changes must preserve local fallback, confirmation, editing and deletion. The examples above are design proposals.
 
 Research basis · [Codecademy career paths](https://help.codecademy.com/hc/en-us/articles/360022552694-What-is-a-Career-Path) combine guided lessons and projects. [Khan Academy mastery challenges](https://support.khanacademy.org/hc/en-us/articles/360037127892-What-are-Mastery-Challenges-in-course-Mastery) revisit skills using prior progress. Byte’s questions and placement rules are original proposals.
 
@@ -89,7 +91,7 @@ One coherent project connects both tracks. The player is building the task track
 
 **Authoring standard** · Each prompt specifies the goal, supplied input, exact output, constraints, two worked examples, edge cases and a hint ladder. A complete author pack includes a reference solution, an alternative valid solution, a plausible wrong solution, deterministic checks, a repair explanation and a transfer variation. Use simulated services and virtual time. No internet, real tokens or actual sleeps.
 
-**Two content approaches** · Five rewrites of every exercise would produce 1,400 versions before variations, with considerable duplication. Start by rating the existing 280 and adding original problems only where a skill lacks a useful progression. Pilot the ten briefs above. Add lessons for prerequisites such as dependency graphs before recommending them. Keep the existing two bosses separate during the pilot.
+**Two content approaches** · Five versions of the 280 Python and API exercises alone would produce 1,400 items before variations. The JavaScript and SQL courses add ten exercises each. Start by rating existing exercises and adding original problems only where a skill lacks a useful progression. Pilot the ten briefs above. Add lessons for prerequisites such as dependency graphs before recommending them. Keep the existing two bosses separate during the pilot.
 
 **Calibration** · Record first unaided success, active minutes, hint use and recurring mistakes per exercise during opt-in tests. Compare neighboring tiers within the same skill. If most failures come from misunderstood wording, rewrite the prompt before raising the rating. Split oversized Nightmare tasks into checkpoints if they exceed the editor or checker limits.
 
@@ -103,8 +105,8 @@ Research basis · [CS50 Python syllabus](https://cs50.harvard.edu/python/syllabu
 
 - Pilot the difficulty table on new, tagged regular problems first. Keep untagged content on [current scoring](RULES.md). Do not recalculate past XP or add two base awards for the same solution.
 - On a first unaided clear, apply the existing combo multiplier to the new base XP, then add eligible hidden-answer, recovery, quest and topic bonuses once. Coin payouts stay fixed. Preview base amounts before starting and itemize bonuses afterward.
-- On a guided first pass, grant half the tier base XP and half the coins. Offer the remaining half once for an unaided transfer variation. Rehiding the answer does not erase its use. A failed check costs nothing.
-- Keep repeat practice available with current repeat XP. A due, unaided review can earn 20% of its tier coins once per scheduled review. Immediate replays pay no new coins. Preserve the current boss and Predict scoring until they have a separate balance review.
+- On a guided first pass, grant half the tier base XP and half the coins. Transfer variations of a solved exercise award no additional XP. Rehiding the answer does not erase its use. A failed check costs nothing.
+- Keep repeat practice available for zero XP. A due, unaided review can earn 20% of its tier coins once per scheduled review. Immediate replays pay no new coins. Preserve the current boss and Predict scoring until they have a separate balance review.
 - Explain every transaction. For example, a first Easy clear from memory at combo 1 gives 20 base XP + 10 hidden-answer XP + 10 coins before other bonuses.
 
 ### The daily parcel
@@ -207,14 +209,15 @@ The [Stardew Valley farmhouse reference](https://stardewvalleywiki.com/Farmhouse
 
 **Recommended first milestone** · A new player tells Byte they want to become a full-stack engineer, solves a recommended task, receives a receipt, walks into a free room, turns on a lamp and resumes the exact exercise. Build this small journey before committing to a large AI service or furniture catalog.
 
-| Order | Planned work | Ready for review when |
+| Phase | Planned work | Ready for review when |
 | --- | --- | --- |
-| 1 | [ ] Goal chat, editable plan and placement | A beginner, an experienced learner and a guest who skips can all reach appropriate practice offline. Unsupported goals show honest gaps. |
-| 2 | [ ] Difficulty tags and ten pilot briefs | Both tracks have a playable example at each tier. Alternative correct solutions pass. Incomplete solutions fail with useful feedback. |
+| 0 | **Complete** · [Stability and verification](PHASE_0.md) | Baseline checks passed on December 16, 2026. |
+| 1 | **Pending** · Goal chat, editable plan and placement | A beginner, an experienced learner and a guest who skips can all reach appropriate practice offline. Unsupported goals show honest gaps. |
+| 2 | **Next** · Difficulty tags and ten pilot briefs | Both tracks have a playable example at each tier. Alternative correct solutions pass. Incomplete solutions fail with useful feedback. |
 | 3 | [ ] Coin wallet, receipt and daily parcel | Replaying the same result, reopening the app and retrying an interrupted save cannot award twice. A missed day preserves the parcel index. |
 | 4 | [ ] Starter room, avatar, Byte and exterior | The avatar can walk, sit, interact and return on keyboard and touch. The editor regains its draft and focus. |
 | 5 | [ ] Shop, inventory and first expansion | Preview is free. Buying, placing, moving, undoing, restoring and expanding preserve balances, access paths and ownership. |
-| 6 | [ ] Further rooms, collections and AI-assisted chat | Validate pacing, low-end device performance, privacy and service cost before expanding. Scripted onboarding still works offline. |
+| 6 | [ ] Further rooms, collections and expanded AI tutoring | Validate pacing, low-end device performance, privacy and service cost before expanding. Scripted onboarding still works offline. |
 | 7 | [ ] Pixel Pomodoro and personal bests | A session can track several problems, show a fair comparison and preserve an unfinished draft. |
 
 ### Data and compatibility decisions before implementation

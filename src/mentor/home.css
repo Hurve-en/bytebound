@@ -1,0 +1,270 @@
+#mentor {
+  --sheet: var(--paper, #fff);
+  --edge: #d4dfe9;
+  --deep: #112544;
+  --tint: #f6f9fc;
+  --text: var(--bright, #122847);
+  min-height: calc(100dvh - 64px);
+  color: var(--text);
+  background:
+    radial-gradient(ellipse 520px 330px at center 29%, #57e4c01a, transparent),
+    var(--tint);
+}
+.dark #mentor {
+  --tint: #0d192e;
+  --edge: #304461;
+}
+#mentor .centerStage {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 76px);
+  padding: 12px 0 clamp(35px, 9vh, 105px);
+}
+#mentor section {
+  width: min(760px, 92%);
+  margin: auto;
+  padding: 12px 2px;
+}
+#mentor .hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 12px;
+}
+#mentor .hero::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0;
+  background: radial-gradient(#5bc7b46b 1px, transparent 1px) center/14px 14px;
+  mask-image: radial-gradient(ellipse closest-side, #000, transparent);
+  pointer-events: none;
+}
+#mentor .hero::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  background: #23688721;
+  width: 118px;
+  height: 10px;
+  border-radius: 100%;
+}
+#mentor .hero i {
+  color: #17bc95;
+  font: 28px var(--mono);
+  transform: translateY(13px);
+}
+#mentor .hero i:last-child {
+  color: #efa931;
+  transform: translateY(-35px);
+  font-size: 24px;
+}
+#mentor [data-view="chat"] {
+  text-align: center;
+}
+#mentor form {
+  background: var(--sheet);
+  box-shadow:
+    0 8px 23px #213b5710,
+    0 2px 3px #213b570a;
+  border-radius: 23px;
+  border: 1.5px solid var(--edge);
+  margin: 28px auto 0;
+  align-items: center;
+  padding: 12px;
+  gap: 6px;
+  max-width: 690px;
+}
+#mentor form:focus-within {
+  border-color: #1bbd91;
+  box-shadow: 0 0 0 4px #78eec430;
+}
+#mentor form textarea {
+  height: 46px;
+  min-height: 46px;
+  max-height: clamp(92px, 28dvh, 206px);
+  background: transparent;
+  resize: none;
+  caret-color: currentColor;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  -webkit-text-fill-color: currentColor;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  color: var(--text);
+  font: 16px/24px system-ui;
+  padding: 11px;
+}
+#mentor form textarea:focus-visible {
+  outline: none;
+}
+#mentor form textarea::placeholder {
+  -webkit-text-fill-color: currentColor;
+  color: var(--muted);
+}
+#mentor form .go {
+  border-radius: 14px;
+  background: #53eabc;
+  color: #102742;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+  flex-shrink: 0;
+}
+#mentor form .go svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.6;
+}
+#mentor form .go:disabled {
+  background: var(--tint);
+  color: var(--muted);
+}
+#mentor [data-view]:not([data-view="chat"]) section {
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  padding: clamp(16px, 4vw, 36px);
+  border-radius: 20px;
+}
+#mentor button:focus-visible {
+  outline: 3px solid #369bdf;
+  outline-offset: 4px;
+}
+[data-screen="lab"] #mentor {
+  min-height: 0;
+  background: none;
+}
+#mentor textarea {
+  position: static;
+  -webkit-text-fill-color: currentColor;
+  white-space: pre-wrap;
+}
+#mentor textarea:focus-visible {
+  outline: 2px solid #41dcb1;
+  outline-offset: -2px;
+}
+.speech > span {
+  display: inline-block;
+  position: relative;
+  padding: 14px 22px;
+  background: var(--sheet);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  max-width: 540px;
+  font: 650 clamp(17px, 2vw, 20px)/1.45 system-ui;
+  box-shadow: 0 4px 0 #25517f12;
+}
+.speech > span:before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  background: inherit;
+  border: 1px solid var(--edge);
+  border-width: 1px 0 0 1px;
+}
+.aiMode {
+  margin-top: 22px;
+}
+.aiMode summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mentor [data-animate="true"][data-mood="nod"] #guideByte {
+    animation:
+      nod 0.48s steps(6),
+      guideFloat 2s 0.48s steps(6) infinite;
+  }
+  #mentor [data-animate="true"][data-mood="curious"] #guideByte {
+    animation: tilt 0.72s steps(6) forwards;
+  }
+  [data-animate="true"] + .speech > span {
+    animation: speak 0.23s ease-out;
+  }
+}
+@keyframes nod {
+  45% {
+    transform: translateY(7px) scaleY(0.91);
+  }
+  75% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes tilt {
+  55% {
+    transform: rotate(-15deg);
+  }
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes speak {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@media (max-width: 640px) {
+  #mentor .centerStage {
+    min-height: calc(100dvh - 128px);
+  }
+  #mentor form {
+    padding: 6px;
+  }
+}
+
+#mentor .reviewPlan {
+  display: flex;
+  margin: 18px auto 0;
+}
+
+#mentor .forwardArrow {
+  display: inline-grid;
+  position: relative;
+  place-items: center;
+  color: transparent;
+  width: 16px;
+  height: 16px;
+  line-height: 1;
+}
+#mentor .forwardArrow::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #102441;
+  clip-path: polygon(
+    0 42%,
+    70% 42%,
+    44% 16%,
+    55% 5%,
+    100% 50%,
+    55% 95%,
+    44% 84%,
+    70% 58%,
+    0 58%
+  );
+}
+#mentor .hero i {
+  width: 30px;
+}
+@media (forced-colors: active) {
+  #mentor .forwardArrow {
+    color: ButtonText;
+  }
+  #mentor .forwardArrow::before {
+    display: none;
+  }
+}

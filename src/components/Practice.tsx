@@ -6,9 +6,6 @@ export function Practice() {
       <nav id="topics" className="split" aria-label="Practice">
         <div className="menu">
           <select aria-label="Choose a topic" id="topic"></select>
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path d="M6 9l6 6 6-6" />
-          </svg>
         </div>
         <div id="steps" aria-label="Exercises"></div>
         <button id="review">

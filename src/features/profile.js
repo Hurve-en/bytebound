@@ -506,7 +506,7 @@ export function createProfile({
       ],
       [
         "Extra practice",
-        "Reviews earn 15 XP. Repeats and predictions earn 5 XP. Your first win against each boss earns 250 XP.",
+        "Replays are practice only. First prediction before solving earns 5 XP. First boss clear earns 250 XP.",
       ],
       [
         "Combos",
@@ -514,7 +514,7 @@ export function createProfile({
       ],
       [
         "Bonuses",
-        "Earn 10 more XP for fixing a mistake and 10 for submitting with the answer hidden, except in Predict. Finish a topic for 50 XP plus 100 if every exercise passed on the first try.",
+        "On your first clear, earn 10 more XP for a correction and 10 for a hidden answer outside Predict. Finish a topic for 50 XP plus 100 if every exercise passed on the first try.",
       ],
       ["Level up", "Every 200 XP earns a level, up to level 50."],
     ]) {
@@ -552,9 +552,9 @@ export function createProfile({
       element(
         "p",
         [
-          "Each correct answer counts, including repeats.",
-          "Keep the answer hidden from start to finish.",
-          "Retry an exercise you missed and get it right.",
+          "Only first clears count. Replays keep your daily streak.",
+          "Solve new exercises without opening the answer.",
+          "Correct a mistake on your first clear.",
         ][i],
         text,
       );

@@ -16,6 +16,7 @@ import { rankForXP, rankRoad } from "./game/ranks";
 import { store } from "./storage/progress";
 import { runner } from "./runner/client";
 import prefs from "./features/preferences.html?raw";
+import { mountMentor } from "./mentor/navigation";
 import { mountAccount } from "./cloud/mount";
 
 const $ = (id) => document.getElementById(id);
@@ -35,6 +36,9 @@ const range = (t) => ids.slice(bounds[t], bounds[t + 1]);
 function practiceFocus(i) {
   if (busy || !ids.includes(i)) return;
   modal.close();
+  document.documentElement.dataset.screen = "game";
+  $("mentor").hidden = true;
+  delete state.labs.active;
   go(i);
   focusCode();
 }
@@ -88,8 +92,13 @@ function persist(passed) {
           passed,
         }
       : undefined;
-  if (Object.keys(state.drafts).length || Object.keys(state.done).length)
+  if (
+    state.labs.active ||
+    Object.keys(state.drafts).length ||
+    Object.keys(state.done).length
+  )
     $("quickImport")?.remove();
+  if (!$("quickImport")) $("save").textContent = "Saving…";
   store.save(
     backup(),
     (message) => {
@@ -131,10 +140,16 @@ function updateStats() {
   $("stats").textContent =
     today + " passed today · " + session + " this session";
 }
+function syncPlanButton() {
+  const sprint = mode() === "sprint";
+  for (const id of ["brandHome", "byteHome", "myPlan", "courses"]) {
+    $(id).disabled = busy || sprint;
+    $(id).title = sprint ? "Finish your sprint to navigate" : "";
+  }
+}
 function progress() {
+  syncPlanButton();
   updateStats();
-  $("python").setAttribute("aria-pressed", track() === 0);
-  $("api").setAttribute("aria-pressed", track() === 1);
   $("reviewBar").hidden = !queue;
   if (queue)
     $("reviewInfo").textContent =
@@ -157,7 +172,8 @@ function progress() {
       " solved";
   if (mode() === "sprint") tickSprint();
   $("conceptTitle").textContent =
-    "Exercise " +
+    tracks[track()] +
+    " · Exercise " +
     String(n + 1).padStart(2, "0") +
     " / 10 · " +
     (state.alt[index]
@@ -410,7 +426,6 @@ let practice = "learn",
   sprintEnd = 0,
   roundTotal = 0,
   roundClock = null,
-  feedbackTimer,
   byteTimer,
   bossAnswer = "",
   lastSpecial = null;
@@ -432,7 +447,7 @@ const modes = {
   random: ["Random", "Mix completed topics or revisit previous successes."],
 };
 const { playSound, syncMusic, tap, soundInit } = createAudio({ state, $ });
-const { stats, recordSprint, miss, award } = createProgression({
+const { stats, recordSprint, miss, eligible, award } = createProgression({
   dateKey,
   state,
   rankForXP,
@@ -464,6 +479,7 @@ const {
   last,
   answerHidden,
 } = createEditor({
+  eligible,
   element,
   getReview: () => review,
   state,
@@ -622,15 +638,6 @@ function addAction(label, id, fn, parent = body) {
   b.onclick = fn;
   return b;
 }
-function lineItem(title, detail, value) {
-  const row = element("div", "");
-  row.className = "statrow";
-  const desc = element("div", "", row);
-  element("strong", title, desc);
-  if (detail) element("p", detail, desc).className = "small";
-  element("span", value, row);
-  return desc;
-}
 function chooseMode() {
   openDialog("Practice modes");
   element(
@@ -773,6 +780,7 @@ function lock(value) {
     b.disabled = value;
   $("prev").disabled = value || index === start();
   run.disabled = value || !ready;
+  syncPlanButton();
   $("status").textContent = value
     ? "Checking…"
     : ready
@@ -814,8 +822,7 @@ function highlight(ok, output, reason) {
   }
   const isSpecial = ["predict", "boss"].includes(mode());
   const first = !isSpecial && !golden(index),
-    unaided = answerHidden() && !state.used[index],
-    wasQueue = !!queue;
+    unaided = answerHidden() && !state.used[index];
   if (!isSpecial) {
     logCheck(index, true, unaided, "");
     const r = record(index);
@@ -824,7 +831,6 @@ function highlight(ok, output, reason) {
     if (!unaided) r.stage = 0;
     else if (r.due && r.due <= Date.now()) r.stage = Math.min(2, r.stage + 1);
     r.due = Date.now() + [1, 3, 7][r.stage] * day;
-    state.done[index] = true;
     state.answers[index] = { code: editor.value, alt: !!state.alt[index] };
     state.last[track()] = index;
   } else {
@@ -834,7 +840,6 @@ function highlight(ok, output, reason) {
   if (queue) roundCount++;
   const gain = award({
     i: index,
-    first,
     unaided,
     hidden: answerHidden(),
     alt: !!state.alt[index],
@@ -969,6 +974,7 @@ async function replaceSave(data) {
   practice = "learn";
   review = queue = null;
   Object.assign(state, data);
+  window.dispatchEvent(new Event("bytebound:restored"));
   syncMusic();
   session = 0;
   go(state.pos[track()]);
@@ -983,7 +989,7 @@ $("help").onclick = () => {
     ],
     [
       "Hidden answer bonus",
-      "Hide the reference when you submit a correct solution for 10 extra XP. For mastery, use Recall and keep the answer hidden the entire time.",
+      "Hide the reference on your first clear for 10 extra XP. Replays earn no XP. For mastery, use Recall and keep the answer hidden the entire time.",
     ],
     [
       "Try the problem first",
@@ -1082,14 +1088,6 @@ $("notes").onclick = () => notes(index);
 $("recap").onclick = () => recap(recapId);
 $("summary").onclick = () => recap(group(index));
 $("again").onclick = () => repeat(group(index) * 10, false);
-$("python").onclick = () => {
-  restore();
-  go(state.pos[0]);
-};
-$("api").onclick = () => {
-  restore();
-  go(state.pos[1]);
-};
 select.onchange = () => go(+select.value * 10);
 $("reference").onclick = () => {
   if (queue) review.hidden = !review.hidden;
@@ -1194,8 +1192,25 @@ window.addEventListener("resize", lines);
 window.addEventListener("focus", updateStats);
 setInterval(updateStats, 60000);
 run.onclick = check;
+mountMentor({
+  state,
+  persist: () => {
+    persist();
+    return store.flushed();
+  },
+  sound: playSound,
+  leaveRound: () => {
+    if (review) go(review.home);
+  },
+  available: () => !busy && !modal.open && mode() !== "sprint",
+  play: practiceFocus,
+});
 show(index);
-if (!Object.keys(state.done).length && !Object.keys(state.drafts).length) {
+if (
+  !state.labs.active &&
+  !Object.keys(state.done).length &&
+  !Object.keys(state.drafts).length
+) {
   const quick = addAction(
     "Import prior progress",
     "quickImport",

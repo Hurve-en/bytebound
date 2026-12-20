@@ -201,11 +201,6 @@ select {
   position: relative;
   max-width: 100%;
 }
-.menu svg {
-  position: absolute;
-  right: 12px;
-  pointer-events: none;
-}
 #steps {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
@@ -817,12 +812,6 @@ dialog li button {
   #topics {
     gap: 14px 7px;
   }
-  #topic {
-    padding-right: 30px;
-  }
-  .menu svg {
-    right: 8px;
-  }
   #review {
     padding: 0 9px;
   }
@@ -1332,33 +1321,6 @@ dialog li button {
   background: #d9f4eb;
   color: var(--teal);
 }
-#modal .statrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  border-bottom: 1px solid var(--line);
-  padding: 11px 0;
-}
-#modal .statrow:last-child {
-  border-bottom: none;
-}
-.statrow strong {
-  font-size: 14px;
-}
-.statrow span {
-  flex: none;
-  color: var(--teal);
-  font-weight: 660;
-  font-size: 14px;
-}
-.statrow .small {
-  margin: 2px 0;
-}
-.statrow progress {
-  margin-top: 8px;
-  width: min(220px, 36vw);
-}
 #modal .scale {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
@@ -1387,7 +1349,6 @@ dialog li button {
   font-size: 15px;
 }
 #modal select {
-  appearance: auto;
   max-width: 100%;
   padding: 7px 9px;
 }
@@ -3890,11 +3851,14 @@ html:not(.dark) .stylePicker button,
   color: white;
 }
 #topicPicker:after {
-  content: "▼";
-  color: var(--gold);
+  content: "";
+  flex: 0 0 16px;
+  height: 16px;
+  background-color: var(--gold);
+  mask: var(--select-arrow) center / contain no-repeat;
 }
 #topicPicker[aria-expanded="true"]:after {
-  content: "▲";
+  transform: rotate(180deg);
 }
 #modal #practiceTopic {
   background: var(--mint);
@@ -4620,4 +4584,31 @@ html:not(.dark) .stylePicker button,
 }
 #deck #rankHud:focus-visible b {
   color: var(--mint);
+}
+
+#modal select,
+#mentor select,
+#topics #topic {
+  appearance: none;
+  min-width: 0;
+  padding-inline: 12px 40px;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  background-position: right 12px center;
+}
+:root {
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23142441' stroke-width='2'/%3E%3C/svg%3E");
+}
+.dark {
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23f1f5ff' stroke-width='2'/%3E%3C/svg%3E");
+}
+@media (forced-colors: active) {
+  #modal select,
+  #mentor select,
+  #topics #topic {
+    appearance: auto;
+    background-image: none;
+    padding-inline-end: 12px;
+  }
 }

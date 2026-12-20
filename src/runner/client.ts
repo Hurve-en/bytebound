@@ -32,6 +32,15 @@ async function assets() {
     checker: bindings + "\n" + checker,
   };
 }
+// The first page may go offline before the service worker takes control.
+// Share immutable runtime binaries, never Python state, between isolated workers.
+let cached: ReturnType<typeof assets> | undefined;
+function runtimeFiles() {
+  return (cached ??= assets().catch((error) => {
+    cached = undefined;
+    throw error;
+  }));
+}
 // Only a private message port crosses the boundary. No cookies or storage access.
 export function runner() {
   const frame = document.createElement("iframe");
@@ -90,13 +99,9 @@ export function runner() {
   frame.sandbox.add("allow-scripts");
   frame.srcdoc = frameHTML;
   frame.onload = () => {
-    assets()
+    runtimeFiles()
       .then((payload) => {
-        if (!stopped)
-          frame.contentWindow!.postMessage(payload, "*", [
-            port2,
-            ...Object.values(payload.assets),
-          ]);
+        if (!stopped) frame.contentWindow!.postMessage(payload, "*", [port2]);
       })
       .catch(fail);
   };

@@ -38,6 +38,29 @@ test("Keep chatting before and after save, skip paced speech, review edits befor
   await send("30 minutes", "drafted");
   await page.getByText("Review my plan →").click();
   await page.getByText("Save my plan").click();
+  await expect(page.locator(".studyMap")).toContainText("30 min");
   await page.reload();
   await send("My plan", "30 minutes");
+});
+
+test("a stale tab keeps the draft and reports a failed plan save", async ({
+  page,
+  context,
+}) => {
+  await page.goto("/");
+  const input = page.getByLabel("Message Byte");
+  await input.fill("SQL, 15 minutes, 3 days a week");
+  await input.press("Enter");
+  await page.getByText("Review my plan →").click();
+  const other = await context.newPage();
+  await other.goto("/");
+  await other.click("#courses");
+  await other.locator("#catalog button").filter({ hasText: "Python" }).first().click();
+  await other.fill("#editor", "newer draft");
+  await expect(other.locator("#save")).toContainText("Saved in this browser");
+  await page.getByText("Save my plan").click();
+  await expect(page.locator("#mentor [role=alert]")).toContainText("weren’t saved");
+  await expect(page.getByText("Save my plan")).toBeVisible();
+  await page.click("#myPlan");
+  await expect(page.locator("#mentor h2")).toHaveText("Build your study plan");
 });

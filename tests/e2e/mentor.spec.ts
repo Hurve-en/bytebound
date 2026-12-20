@@ -53,6 +53,8 @@ test("a new learner can place offline, save and delete without changing game pro
   await expect(dialog).toContainText("30 min");
   await click("Delete plan");
   await click("Confirm deletion");
+  await expect(dialog).toContainText("Build your study plan");
+  await page.reload();
   await expect(page.locator("#editor")).toHaveValue("draft saved");
   await page.click("#myPlan");
   await expect(dialog).toContainText("Build your study plan");

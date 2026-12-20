@@ -145,7 +145,7 @@ npx playwright install firefox webkit
 npm run verify
 ```
 
-`npm run verify` checks that the trained weights match the labeled examples, then runs Vitest, strict type checks, the Vite production build and Playwright. The suite starts its own preview on port 4197. Local runs use Google Chrome, Firefox and WebKit. CI installs Chromium, Firefox and WebKit. See the [Phase 0 record](PHASE_0.md) for separate live checks.
+`npm run verify` checks that the trained weights match the labeled examples, then runs Vitest, strict type checks, the Vite production build and Playwright. The suite starts its own preview on port 4197. Local runs use Google Chrome, Firefox and WebKit. [CI](../.github/workflows/ci.yml) runs on pull requests, pushes to main and manual dispatch. Feature branches with open PRs run once per update. CI installs Chromium, Firefox and WebKit and runs up to three [Playwright workers](https://playwright.dev/docs/test-parallel). To reproduce locally, install the three browsers with `npx playwright install chromium firefox webkit` and run `CI=true npm run verify`. See the [Phase 0 record](PHASE_0.md) for separate live checks.
 
 The grading suite checks reference answers, starters, renamed variables, hardcoded results and return types. The [audit tests](../tests/unit/audit.test.ts) check alternate outcomes and backup boundaries. See [past mistakes and their regression tests](MEMORY.md#mistakes-and-regression-guards) before changing the checker or saves. Database tests use temporary local PostgreSQL through PGlite.
 

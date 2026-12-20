@@ -7,7 +7,7 @@ import { courses } from "../labs/content";
 import "./navigation.css";
 type Props = {
   state: Player;
-  persist: () => void;
+  persist: () => Promise<boolean>;
   play: (i: number) => void;
   available: () => boolean;
   leaveRound: () => void;
@@ -17,7 +17,7 @@ export function mountMentor({
   state,
   persist,
   play,
-  available,
+  available: canNavigate,
   leaveRound,
   sound,
 }: Props) {
@@ -32,6 +32,18 @@ export function mountMentor({
   const surface = createRoot(host),
     menu = createRoot(picker);
   let version = 0;
+  let saving = false;
+  const available = () => !saving && canNavigate();
+  async function savePlan() {
+    saving = true;
+    try {
+      return await persist();
+    } catch {
+      return false;
+    } finally {
+      saving = false;
+    }
+  }
   function page(screen: "chat" | "plan" | "game" | "lab") {
     version++;
     document.documentElement.dataset.screen = screen;
@@ -63,7 +75,7 @@ export function mountMentor({
         initial={tab}
         launch={launch}
         sound={sound}
-        persist={persist}
+        persist={savePlan}
         open={open}
       />,
     );

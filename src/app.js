@@ -1193,7 +1193,10 @@ setInterval(updateStats, 60000);
 run.onclick = check;
 mountMentor({
   state,
-  persist,
+  persist: () => {
+    persist();
+    return store.flushed();
+  },
   sound: playSound,
   leaveRound: () => {
     if (review) go(review.home);

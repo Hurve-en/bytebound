@@ -11,7 +11,7 @@ type Props = {
   initial: "chat" | "plan";
   open: (tab: "chat" | "plan") => void;
   state: Player;
-  persist: () => void;
+  persist: () => Promise<boolean>;
   launch: Launch;
   sound: (kind: string) => void;
 };
@@ -29,11 +29,22 @@ export function Mentor({
   );
   const [previous, restore] = useState<Draft>();
   const [edit, setEdit] = useState<Field | "priority">();
-  function save() {
-    state.plan = planSchema.parse({ ...draft, version: 1 });
-    persist();
-    open("plan");
+  const [saving, setSaving] = useState(false);
+  const [failed, setFailed] = useState(false);
+  async function commit(plan?: Player["plan"]) {
+    const prior = state.plan;
+    setFailed(false);
+    setSaving(true);
+    if (plan) state.plan = plan;
+    else delete state.plan;
+    const saved = await persist();
+    setSaving(false);
+    if (saved) return open("plan");
+    if (prior) state.plan = prior;
+    else delete state.plan;
+    setFailed(true);
   }
+  if (saving) return <p role="status">Saving your changes…</p>;
   function review() {
     setEdit(undefined);
     show("review");
@@ -42,6 +53,12 @@ export function Mentor({
   return (
     <div className="centerStage" data-view={view}>
       <section>
+        {failed && (
+          <p role="alert">
+            Your changes weren’t saved. Check browser storage and other open
+            Bytebound tabs before trying again.
+          </p>
+        )}
         {view === "chat" ? (
           <>
             <Chat
@@ -100,7 +117,7 @@ export function Mentor({
               show("chat");
             }}
             test={() => show("test")}
-            save={save}
+            save={() => commit(planSchema.parse({ ...draft, version: 1 }))}
           />
         )}
         {view === "test" && (
@@ -120,15 +137,7 @@ export function Mentor({
             </p>
             <div className="replies">
               <button onClick={() => show("plan")}>Cancel</button>
-              <button
-                onClick={() => {
-                  delete state.plan;
-                  persist();
-                  open("plan");
-                }}
-              >
-                Confirm deletion
-              </button>
+              <button onClick={() => commit()}>Confirm deletion</button>
             </div>
           </>
         )}

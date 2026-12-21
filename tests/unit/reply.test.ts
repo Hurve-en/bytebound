@@ -32,6 +32,8 @@ test.each([
   ["what is the weather today", "coding and study"],
   ["will you teach me rust", "dedicated course"],
   ["why is my code wrong", "Which line"],
+  ["how do i earn coins", "parcel"],
+  ["where is my wallet", "header"],
   ["why did i get 0 xp", "Replays"],
   ["do you provide a certificate", "doesn’t issue"],
   ["how long will it take to learn Python", "finish date"],

@@ -1,3 +1,4 @@
+import { emptyWallet, walletSchema } from "../wallet/model";
 import { emptyLabs, labsSchema } from "../labs/state";
 import { planSchema } from "../mentor/profile";
 export function createCodec({ ids, range, base }) {
@@ -5,6 +6,7 @@ export function createCodec({ ids, range, base }) {
     version: 2,
     plan: undefined,
     labs: emptyLabs(),
+    wallet: emptyWallet(),
     track: 0,
     pos: [0, 160],
     hidden: [true, true],
@@ -33,6 +35,11 @@ export function createCodec({ ids, range, base }) {
     assert(map(obj));
     const old = obj.version === undefined;
     const out = initial();
+    if (!old && obj.wallet !== undefined) {
+      const wallet = walletSchema.safeParse(obj.wallet);
+      if (!local) assert(wallet.success);
+      if (wallet.success) out.wallet = wallet.data;
+    }
     if (!old && obj.labs !== undefined) {
       const labs = labsSchema.safeParse(obj.labs);
       if (!local) assert(labs.success);

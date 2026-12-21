@@ -49,6 +49,10 @@ On eligible clears only, add 10 XP for a hidden reference outside Predict and 10
 
 A newly completed topic adds 50 XP and another 100 if none of its exercises has a recorded miss. Daily quests pay once per local day. Ten eligible clears award 50 XP, three memory solves award 75 and two corrections award 30.
 
+## Wallet
+
+Use the [Phase 3 payout table](PHASE_3.md). First-clear coins are fixed, halve with guidance and never multiply with a combo. A due unaided regular review pays 2 coins once per schedule. The first successful coding exercise each local day also triggers a separate parcel, even on a replay. Predict is excluded. Preserve the existing XP rules for the exercise itself. No retroactive credit. Replace balances when restoring a backup.
+
 ## Progression and review
 
 - A graded mistake resets the combo. Daily streaks count active calendar days and allow one missed day per streak. A rest day does not increase the active-day count.

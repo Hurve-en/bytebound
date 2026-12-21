@@ -2,7 +2,7 @@
 
 [Phase 0 verification](PHASE_0.md) passed on December 16, 2026. [Phase 1](PHASE_1.md) implements guided onboarding, optional AI interpretation and a local learning path.
 
-**Status** · Phase 1 is **pending**. [Phase 2](PHASE_2.md) is **complete**. Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
+**Status** · Phase 1 is **pending**. [Phase 2](PHASE_2.md) is **complete**. [Phase 3](PHASE_3.md) is **complete**. Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
 
 **The player promise** · Tell Byte what you want to build. Practice one useful skill at a time. Spend the coins you earn making a home that feels like yours.
 
@@ -79,7 +79,7 @@ These are untimed estimates for a first unaided clear. Aim for comparable earnin
 
 ### Original pilot problem bank
 
-One coherent project connects both tracks. The player is building the task tracker Byte recommended. These briefs open inside course practice alongside 90 additional Python and API challenges. The base XP and guided discounts are live locally. Coins and combined bonuses remain proposals.
+One coherent project connects both tracks. The player is building the task tracker Byte recommended. These briefs open inside course practice alongside 90 additional Python and API challenges. The base XP and guided discounts are live locally. See [current coin rules](PHASE_3.md). Combining tier rewards with legacy combo bonuses remains a proposal.
 
 | Level | Python machine problem | API Engineering machine problem |
 | --- | --- | --- |
@@ -98,6 +98,8 @@ One coherent project connects both tracks. The player is building the task track
 Research basis · [CS50 Python syllabus](https://cs50.harvard.edu/python/syllabus/) informs progression through functions, control flow, exceptions and testing. [Codewars ranks](https://docs.codewars.com/gamification/ranks/) illustrates graded programming challenges. Technical references for the examples include [Python stream merging](https://docs.python.org/3/library/heapq.html), [GitHub pagination](https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api), [MDN on 429](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429) and [AWS on idempotent retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/). The five tiers and payouts are Bytebound proposals.
 
 ## 3. Coins, XP and daily rewards
+
+[Implemented scope](PHASE_3.md) covers earning, receipts and daily parcels. The estimates below include future shop purchases and potential XP changes.
 
 **XP** records learning progress and determines level. **Coins** buy furniture and expansions. Show them side by side. Buying an item never costs a level. No paid currency, random draws, expiring furniture or missed-day debt in this proposal.
 
@@ -214,7 +216,7 @@ The [Stardew Valley farmhouse reference](https://stardewvalleywiki.com/Farmhouse
 | 0 | **Complete** · [Stability and verification](PHASE_0.md) | Baseline checks passed on December 16, 2026. |
 | 1 | **Pending** · Goal chat, editable plan and placement | A beginner, an experienced learner and a guest who skips can all reach appropriate practice offline. Unsupported goals show honest gaps. |
 | 2 | **Complete** · [In-practice challenges and expanded labs](PHASE_2.md) | 760 exercises across four courses. [Acceptance checks](PHASE_2.md#verification) passed on December 21, 2026. |
-| 3 | [ ] Coin wallet, receipt and daily parcel | Replaying the same result, reopening the app and retrying an interrupted save cannot award twice. A missed day preserves the parcel index. |
+| 3 | **Complete** · [Coin wallet, receipt and daily parcel](PHASE_3.md) | Replaying the same result, reopening the app and retrying an interrupted save cannot award twice. A missed day preserves the parcel index. |
 | 4 | [ ] Starter room, avatar, Byte and exterior | The avatar can walk, sit, interact and return on keyboard and touch. The editor regains its draft and focus. |
 | 5 | [ ] Shop, inventory and first expansion | Preview is free. Buying, placing, moving, undoing, restoring and expanding preserve balances, access paths and ownership. |
 | 6 | [ ] Further rooms, collections and expanded AI tutoring | Validate pacing, low-end device performance, privacy and service cost before expanding. Scripted onboarding still works offline. |

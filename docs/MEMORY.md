@@ -25,6 +25,12 @@ The variable, lambda and Task instance exercises previously embedded sample vari
 
 Output-only checking would accept a quoted number where an integer is required. The [checker](../src/runner/checker.py) uses [Python syntax trees](https://docs.python.org/3/library/ast.html) and [execution namespaces](https://docs.python.org/3/library/functions.html#exec) to inspect learner bindings and keep checker metadata separate. The checker targets ordinary assignments and print calls. It cannot establish equivalence for every possible Python program. Keep the [browser regressions](../tests/e2e/game.spec.ts) for alternate spellings, wrong types and hardcoded answers when extending the catalog.
 
+## Phase 3 handoff
+
+A malformed parcel index could throw during save recovery because a refinement read a missing schedule entry. Guard the lookup and test both 0 and 8 in [wallet validation](../tests/unit/wallet.test.ts). Invalid imports should fail cleanly and local recovery should preserve the rest of the save.
+
+An empty editor or a reset could erase a prior reveal before a first clear. Preserve that flag across clearing, navigation and temporary modes. Cover this with the [wallet tests](../tests/e2e/wallet.spec.ts). Verify a failed save leaves the original XP, completion, balance and receipt count, then retry and reload. An older backup replaces the wallet. Never sum two balances.
+
 ## Phase 2 handoff
 
 Use [the challenge catalog](../src/labs/challenges.ts) for difficulty practice. Python and API challenges have string IDs, separate from the fixed numeric curriculum. Difficulty is part of practice. A separate catalog tab split the experience and five pilot problems left only one per tier. Keep a single course entry and test the tenth problem of each tier. Derive plan totals from the catalog. Exercise [reload, guided and replay behavior](../tests/e2e/challenges.spec.ts) before changing rewards.

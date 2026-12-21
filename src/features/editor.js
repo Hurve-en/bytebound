@@ -51,6 +51,25 @@ export function createEditor({
     $("guide").hidden = hide;
     $("workspace").classList.toggle("solo", hide);
     const bonus = !predict && eligible(getIndex(), mode());
+    const i = getIndex();
+    const due = mode() === "review" && state.records[i]?.due;
+    const guided = !hide || state.used[i];
+    const coins =
+      mode() === "boss" || predict
+        ? 0
+        : bonus
+          ? guided
+            ? 5
+            : 10
+          : due && due <= Date.now() && !guided
+            ? 2
+            : 0;
+    $("coinPreview").hidden = !coins;
+    $("coinPreview").textContent =
+      (bonus ? (guided ? "Guided" : "First clear") : "Due review") +
+      " · +" +
+      coins +
+      " coins";
     $("secret").hidden = !hide || !bonus;
     $("reference").textContent = hide ? "Show answer" : "Hide answer";
     if (!hide && bonus) element("b", "+10 XP", $("reference"));

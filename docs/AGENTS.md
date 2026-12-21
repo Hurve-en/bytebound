@@ -106,6 +106,10 @@ Test the same natural question before onboarding, midway through planning and af
 
 Pair each positive routing example with a message sharing its keywords that should take another route. Compare “Change to 15 minutes” with “I solved it in 15 minutes”. Check the reply and the absence of a new draft. After an example try a topic switch, an unrelated request and a return to planning. See [routing cases](../tests/unit/reply.test.ts).
 
+## Wallet changes
+
+Exercise out-of-range parcel days through both import and local recovery. Check both the core Python flow and the shared challenge grader. Abort a reward write, retry, reload and inspect the receipt count. Test a missed day, local midnight, stale tabs and an answer reveal followed by clearing. Keep XP and wallet in the same saved snapshot. Never infer claim eligibility from the recent receipt list.
+
 ## Course navigation
 
 Keep difficulty inside practice with one entry per course. Verify at least ten problems per tier for Python and API Engineering, draft restoration, first-clear XP and progress totals when expanding the catalog.

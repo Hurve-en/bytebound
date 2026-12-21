@@ -4612,3 +4612,8 @@ html:not(.dark) .stylePicker button,
     padding-inline-end: 12px;
   }
 }
+
+#coinPreview {
+  color: var(--teal);
+  font: 700 14px var(--mono);
+}

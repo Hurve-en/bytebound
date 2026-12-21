@@ -1,3 +1,4 @@
+import { coinReward, type Solve } from "../wallet/model";
 import type { Attempt } from "../storage/progress";
 import { useLayoutEffect, useEffect, useRef, useState } from "react";
 import { relationalExample } from "./relational";
@@ -20,7 +21,7 @@ type Props = {
   celebrate: () => void;
   labs: Labs;
   persist: () => Promise<boolean>;
-  confirm: (attempt: Attempt) => Promise<boolean>;
+  confirm: (attempt: Attempt, solve?: Omit<Solve, "day">) => Promise<boolean>;
   home: () => void;
 };
 export function Lab({
@@ -118,7 +119,14 @@ export function Lab({
         const positions = labs.positions;
         labs.last = next;
         labs.positions = { ...positions, [language]: next };
-        const saved = await confirm(attempt);
+        const saved = await confirm(attempt, {
+          id: lesson.id,
+          title: lesson.title,
+          first: xp > 0,
+          guided: !!labs.guided?.[lesson.id],
+          difficulty: lesson.difficulty,
+          xp,
+        });
         setStorageError(!saved);
         if (!saved) {
           if (xp) delete labs.done[lesson.id];
@@ -133,7 +141,13 @@ export function Lab({
           });
           return;
         }
-        message += xp ? " +" + xp + " XP" : " Replay · 0 XP";
+        message += xp
+          ? " +" +
+            xp +
+            " XP · +" +
+            coinReward(lesson.difficulty, !!labs.guided?.[lesson.id]) +
+            " coins"
+          : " Replay · 0 XP";
         celebrate();
       } else {
         setStorageError(!(await confirm(attempt)));
@@ -167,7 +181,9 @@ export function Lab({
             : (labs.guided?.[lesson.id] ? "Guided · " : "First clear · ") +
               "+" +
               reward +
-              " XP"}
+              " XP · +" +
+              coinReward(lesson.difficulty, !!labs.guided?.[lesson.id]) +
+              " coins"}
         </b>
       </div>
       {lesson.topic && (

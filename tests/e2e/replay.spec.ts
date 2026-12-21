@@ -16,12 +16,16 @@ test("repeating a saved solution preserves XP and settings have inset arrows", a
     await ready();
   };
   await submit();
-  await expect(page.locator("#xp")).toHaveText("30 XP");
+  await expect(page.locator("#xp")).toHaveText("35 XP");
   await page.click("#steps button:first-child");
   await page.click("#retry");
   await expect(page.locator("#secret")).toBeHidden();
   await submit();
-  await expect(page.locator("#xp")).toHaveText("30 XP");
+  await expect(page.locator("#xp")).toHaveText("35 XP");
+  await page.click("#walletButton");
+  await expect(page.locator("#walletBalance")).toHaveText("20");
+  await expect(page.locator(".walletReceipt")).toHaveCount(1);
+  await page.click("#walletClose");
   await page.click("#profile");
   await page.click("#tab-mastery");
   const picker = page.locator("#topicPicker");

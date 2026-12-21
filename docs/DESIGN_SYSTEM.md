@@ -8,6 +8,8 @@ Make the exercise easy to read before adding rewards. Keep instructions on a lig
 
 ## Challenge navigation
 
+Use the pixel envelope on Byte and the coin icon in practice for the same wallet dialog. Highlight the next active day, distinguish coins from XP and itemize the parcel separately on receipts. Respect reduced motion.
+
 Show each subject once in Courses. Difficulty belongs inside practice. Keep the Python and API topic picker and ten numbered steps visible when switching between core and challenge problems. Pair each colored square with a difficulty name and expose the selected filter through aria-pressed. Display XP before the editor. Group JavaScript and SQL into sets of ten with named topics, a solved count and collapsible notes. Preserve local numbering when filtering. Use a numbered grid on desktop and one labeled native problem selector at 540px or narrower. See [challenge styles](../src/labs/challenges.css).
 
 ## Meet Byte

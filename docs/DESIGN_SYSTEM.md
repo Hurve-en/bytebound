@@ -6,6 +6,10 @@ Open [the live reference](http://localhost:5173/design-system) after running `np
 
 Make the exercise easy to read before adding rewards. Keep instructions on a light or dark paper surface, code on a navy panel, and the main action in mint. Use the pixel skyline, Byte and gold accents for identity and milestones. Keep decorative art outside the typing area.
 
+## Challenge navigation
+
+Show each subject once in Courses. Difficulty belongs inside practice. Keep the Python and API topic picker and ten numbered steps visible when switching between core and challenge problems. Pair each colored square with a difficulty name and expose the selected filter through aria-pressed. Display XP before the editor. Group JavaScript and SQL into sets of ten with named topics, a solved count and collapsible notes. Preserve local numbering when filtering. Use a numbered grid on desktop and one labeled native problem selector at 540px or narrower. See [challenge styles](../src/labs/challenges.css).
+
 ## Meet Byte
 
 Keep **Byte**, **Courses** and **My Plan** in one responsive header. Use a [native modal](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDialogElement/showModal) for the course list with a close control, Escape and completion counts. Practice shares the game bar, numbered exercise controls and a dark editor. Center the larger Byte over one live speech bubble and one composer. Remove preset responses, mirrored input and saved-plan banners. Wave, think, tilt, nod or cheer with each turn. Respect reduced motion, scenery, mute and volume. Follow [Web Audio guidance](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices) and start sound on interaction. Scope the transparent Python editor overlay to avoid hiding other inputs.

@@ -25,6 +25,14 @@ The variable, lambda and Task instance exercises previously embedded sample vari
 
 Output-only checking would accept a quoted number where an integer is required. The [checker](../src/runner/checker.py) uses [Python syntax trees](https://docs.python.org/3/library/ast.html) and [execution namespaces](https://docs.python.org/3/library/functions.html#exec) to inspect learner bindings and keep checker metadata separate. The checker targets ordinary assignments and print calls. It cannot establish equivalence for every possible Python program. Keep the [browser regressions](../tests/e2e/game.spec.ts) for alternate spellings, wrong types and hardcoded answers when extending the catalog.
 
+## Phase 2 handoff
+
+Use [the challenge catalog](../src/labs/challenges.ts) for difficulty practice. Python and API challenges have string IDs, separate from the fixed numeric curriculum. Difficulty is part of practice. A separate catalog tab split the experience and five pilot problems left only one per tier. Keep a single course entry and test the tenth problem of each tier. Derive plan totals from the catalog. Exercise [reload, guided and replay behavior](../tests/e2e/challenges.spec.ts) before changing rewards.
+
+Only celebrate challenge XP after the queued save succeeds. A stale tab must roll back its provisional completion and XP, leave the draft available and display a storage warning. See the two-tab test in [challenges.spec.ts](../tests/e2e/challenges.spec.ts).
+
+A flat bank of 30 problems left most JavaScript and SQL skills uncovered. Use [the curriculum map](CURRICULUM.md), topic-level progress and real grader tests when growing a subject. New questions can change numeric display positions. Keep IDs stable, check that old saves reopen at the same problem, and never use the topic index as a reward identifier.
+
 ## Mistakes and regression guards
 
 The chat and plan now share one recommendation calculation. Keep example answers with the corresponding lesson. Local follow-up memory expires on leaving chat and holds no transcript.
@@ -34,6 +42,9 @@ Use this table before editing. For a repeat failure, improve the existing guard 
 
 | Observed mistake | Why it passed review | Prevention and evidence |
 | --- | --- | --- |
+| Returning to Python or API opened a regular topic after switching subjects | One global active course could not represent four saved positions | [Switch through all four courses and reload](../tests/e2e/challenges.spec.ts). Reset a challenge position only on explicit topic resume. |
+| Valid SQL comments failed and missing JS values passed as null | SQL was inspected as raw text and JS results lost types during conversion | [Test quoted punctuation and nested missing values](../tests/unit/graderAlternatives.test.ts) before changing graders. |
+| Challenge progress could be backed up without queuing its attempt | The lab passed no attempt metadata into the normal save | Check a signed-in offline challenge, reconnect, deduplicate its event and restore the backup using [Phase 2 verification](PHASE_2.md#verification). |
 | Offline drafts could disappear on immediate reload | The editor still showed the previous save result while queuing a draft | Clear old success feedback on write and [wait for the current draft](../tests/e2e/mentor.spec.ts) before reload. |
 | Reload restored an older schedule or lost a new plan in Chromium | The UI showed success before the queued [IndexedDB transaction](https://developer.mozilla.org/en-US/docs/Web/API/IDBTransaction/complete_event) committed. Local timing masked the race. | Wait for storage confirmation before showing My Plan. Test immediate reload after [edits and stale-tab rejection](../tests/e2e/coach.spec.ts) and [creation and deletion](../tests/e2e/mentor.spec.ts). Reload during a pending write can still interrupt it. |
 | New placement workers lost Python after a first-visit disconnect | Offline restart covered a controlled page, while the fresh page still fetched its runtime | Cache the runtime asset promise and clone binaries into each sandbox. Exercise a pre-reload disconnect in [mentor tests](../tests/e2e/mentor.spec.ts). |
@@ -89,4 +100,4 @@ Time units in a personal update could create schedule drafts. Broad plan keyword
 
 ## Phase handoff · December 20, 2026
 
-The maintainer paused Phase 1 with Byte available for testing. Phase 2 starts with five difficulty tiers and ten pilot problems across Python and API Engineering. Follow the [delivery checklist](PLANNED_FEATURES.md#5-delivery-checklist) for current status. Preserve first-clear scoring when adding difficulty.
+The maintainer paused Phase 1 with Byte available for testing. Phase 2 has five difficulty tiers and 100 challenges across Python and API Engineering. Follow the [delivery checklist](PLANNED_FEATURES.md#5-delivery-checklist) for current status. Preserve first-clear scoring when adding difficulty.

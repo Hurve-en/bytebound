@@ -28,7 +28,7 @@ For recognized programming questions that local coaching cannot answer, signed-i
 
 ### Direct practice
 
-JavaScript and SQL have ten exercises each. [Course recognition](../src/mentor/route.ts) records explicit requests in the draft. Requesting both creates a plan for both. Full-stack paths also include JavaScript and SQL. Backend, AI engineering and dashboard plans include SQL. Labs save progress independently without XP or placement effects. [Browser tests](../tests/e2e/labs.spec.ts) check each solution, incorrect results and offline restore.
+JavaScript has 200 exercises and SQL has 180. [Course recognition](../src/mentor/route.ts) records explicit requests in the draft. Requesting both creates a plan for both. Full-stack paths also include JavaScript and SQL. Backend, AI engineering and dashboard plans include SQL. Labs save progress independently and award [first-clear XP](PHASE_2.md) without affecting placement. [Browser tests](../tests/e2e/labs.spec.ts) check representative submissions and offline restore.
 
 ## Interpretation and privacy
 

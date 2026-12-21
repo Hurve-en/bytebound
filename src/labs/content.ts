@@ -1,8 +1,28 @@
+import { jsCore } from "./jsCore";
+import { jsAdvanced } from "./jsAdvanced";
+import { webLessons } from "./browserPractice";
+import { sqlRead } from "./sqlRead";
+import { sqlWrite } from "./sqlWrite";
+import { javascriptChallenges } from "./javascriptChallenges";
+import { sqlChallenges } from "./sqlChallenges";
+export { extraSqlTables } from "./sqlChallenges";
+
+export type Difficulty = "Easy" | "Medium" | "Hard" | "Extreme" | "Nightmare";
 export const languages = ["JavaScript", "SQL"] as const;
 export type Language = (typeof languages)[number];
 export type Lesson = {
+  topic?: string;
+  inspect?: string;
+  moduleSource?: string;
+  browser?: boolean;
+  asynchronous?: boolean;
+  relational?: boolean;
+  write?: boolean;
   id: string;
   title: string;
+  difficulty: Difficulty;
+  hints?: string[];
+  transfer?: string;
   prompt: string;
   example: string;
   answer: string;
@@ -26,12 +46,13 @@ const js: JS[] = [
   [
     "greet",
     "Welcome a player",
-    "Return the text Hello, followed by a space, the name and an exclamation mark.",
+    "Given a name as text, return 'Hello, ' followed by the name exactly as supplied and an exclamation mark. Keep the comma and the space.",
     'name => "Hello, " + name + "!"',
     "Combine the fixed text with the name. Spaces and punctuation belong inside the quotes.",
     [
       ["Ada", "Hello, Ada!"],
       ["Leo", "Hello, Leo!"],
+      ["Jo Lee", "Hello, Jo Lee!"],
     ],
   ],
   [
@@ -61,7 +82,7 @@ const js: JS[] = [
   [
     "initial",
     "Read the first letter",
-    "Return the first character in uppercase, or an empty string for empty input.",
+    "Given a string of English letters, return its first letter in uppercase. Return an empty string for empty input.",
     "text => text.slice(0, 1).toUpperCase()",
     "slice stops before index 1. An empty slice is still a string.",
     [
@@ -85,7 +106,7 @@ const js: JS[] = [
   [
     "points",
     "Transform scores",
-    "Return an array with one point added to every number, in order.",
+    "Given an array of scores, return an array with one point added to each score in order. An empty array stays empty.",
     "scores => scores.map(n => n + 1)",
     "map builds an array by transforming each entry.",
     [
@@ -103,7 +124,7 @@ const js: JS[] = [
   [
     "active",
     "Filter tasks",
-    "Return the titles of unfinished tasks in their original order. Each object has title and done.",
+    "Given an array of objects with a title string and a done boolean, return an array of titles where done is false. Keep the input order. Return [] if none qualify.",
     "tasks => tasks.filter(t => !t.done).map(t => t.title)",
     "filter retains unfinished tasks. map then reads each title.",
     [
@@ -127,7 +148,7 @@ const js: JS[] = [
   [
     "total",
     "Sum a cart",
-    "Return the sum of the numbers. An empty cart totals zero.",
+    "Given an array of prices, return their sum. Include negative prices as discounts. An empty cart totals zero.",
     "prices => prices.reduce((sum, n) => sum + n, 0)",
     "Start the running total at zero so empty arrays work too.",
     [
@@ -139,7 +160,7 @@ const js: JS[] = [
   [
     "unique",
     "Remove duplicates",
-    "Return each distinct string once, preserving first appearance.",
+    "Given an array of strings, return an array with each distinct string once, in order of first appearance. Treat uppercase and lowercase as different.",
     "items => [...new Set(items)]",
     "A Set retains each value once in insertion order. Spread converts it back into an array.",
     [
@@ -195,7 +216,7 @@ const sql = [
   [
     "count",
     "Count completions",
-    "Return one number counting tasks with done equal to 1.",
+    "Return one row with one number counting tasks where done is 1. Return 0 if none are complete.",
     "SELECT COUNT(*) FROM tasks WHERE done = 1",
     "COUNT counts the rows that survive the filter.",
   ],
@@ -209,14 +230,14 @@ const sql = [
   [
     "teams",
     "Distinct teams",
-    "Return each team once in alphabetical order.",
+    "List the team column once per distinct team, sorted by team name ascending.",
     "SELECT DISTINCT team FROM tasks ORDER BY team",
     "DISTINCT removes repeated output rows.",
   ],
   [
     "group",
     "Team totals",
-    "List team and its total points, sorted by team name.",
+    "Return one row per team with two columns, team and the sum of its points. Sort by team name ascending.",
     "SELECT team, SUM(points) FROM tasks GROUP BY team ORDER BY team",
     "GROUP BY forms one group per team before SUM is applied.",
   ],
@@ -236,26 +257,50 @@ const sql = [
   ],
 ];
 export const courses: Record<Language, Lesson[]> = {
-  JavaScript: js.map(([name, title, task, fn, why, cases]) => ({
-    id: "js-" + name,
-    title,
-    prompt: "Define " + name + " with one argument. " + task,
-    example:
-      name +
-      "(" +
-      JSON.stringify(cases[0][0]) +
-      ") → " +
-      JSON.stringify(cases[0][1]),
-    answer: "const " + name + " = " + fn + ";",
-    why,
-    cases,
-  })),
-  SQL: sql.map(([id, title, prompt, answer, why]) => ({
-    id: "sql-" + id,
-    title,
-    prompt,
-    answer: answer + ";",
-    example: schema,
-    why,
-  })),
+  JavaScript: js
+    .map<Lesson>(([name, title, task, fn, why, cases], i) => ({
+      difficulty: i < 6 ? "Easy" : "Medium",
+      topic: "JavaScript warm-up",
+      id: "js-" + name,
+      title,
+      prompt: "Define " + name + " with one argument. " + task,
+      example:
+        name +
+        "(" +
+        JSON.stringify(cases[0][0]) +
+        ") → " +
+        JSON.stringify(cases[0][1]),
+      answer: "const " + name + " = " + fn + ";",
+      why,
+      cases,
+    }))
+    .concat(
+      jsCore,
+      jsAdvanced,
+      webLessons,
+      javascriptChallenges.map((q, i) => ({
+        ...q,
+        topic:
+          i < 10 ? "Algorithms and collections" : "State machines and graphs",
+      })),
+    ),
+  SQL: sql
+    .map<Lesson>(([id, title, prompt, answer, why], i) => ({
+      difficulty: i < 5 ? "Easy" : "Medium",
+      topic: "SQL warm-up",
+      id: "sql-" + id,
+      title,
+      prompt,
+      answer: answer + ";",
+      example: schema,
+      why,
+    }))
+    .concat(
+      sqlRead,
+      sqlWrite,
+      sqlChallenges(schema).map((q, i) => ({
+        ...q,
+        topic: i < 10 ? "Task reports" : "Advanced analytics",
+      })),
+    ),
 };

@@ -10,6 +10,10 @@ Start here for repository rules. If supplied separately, use the portable `AI_AG
 
 Read the [product requirements](PRD.md) for intended outcomes, [game rules](RULES.md) for contracts and [roadmap](PLANNED_FEATURES.md) for proposals. If a document and the app disagree, reproduce the behavior and identify the evidence for the intended result. Preserve the contract when fixing a bug. Correct stale instructions when implementation and intent agree. A roadmap entry alone does not authorize a feature.
 
+## Parallel work and handoff
+
+Use multiple agents on implementation work. Divide independent tasks by file ownership and agree on shared types first. Integrate centrally, then verify the combined changes. Leave commits, pushes and pull requests to the maintainer unless they explicitly request otherwise.
+
 ## Before editing
 
 - Check `git status -sb`. Preserve existing edits, staged files, local configuration and the portable game. The maintainer handles commits and pull requests unless explicitly requested.
@@ -77,6 +81,10 @@ Every change must include a documentation update in the same change set. Identif
 3. For UI work, check keyboard navigation, phone and desktop widths, dark mode and reduced motion. For docs-only changes, check local links and anchors, compare commands with [package scripts](../package.json) and verify claims against the linked implementation. No application run is needed unless the change affects runtime output.
 4. Review the diff and untracked files. Report checks actually run, remaining limitations and any configuration the maintainer must supply. Keep credentials and generated artifacts out of Git.
 
+## Curriculum changes
+
+Before expanding a language, map missing skills and grader capabilities against primary learning references. Keep ten distinct problems per topic, stable exercise IDs, a topic note and deterministic alternatives or edge cases. Verify the full bank with the same graders used in the workers, and sample each topic in browsers. Label simulated APIs explicitly. Keep [curriculum coverage](CURRICULUM.md) and course totals in sync.
+
 ## Evidence for recurring mistakes
 
 | Claim | Existing check | What still needs judgment |
@@ -97,3 +105,9 @@ Test the same natural question before onboarding, midway through planning and af
 
 
 Pair each positive routing example with a message sharing its keywords that should take another route. Compare “Change to 15 minutes” with “I solved it in 15 minutes”. Check the reply and the absence of a new draft. After an example try a topic switch, an unrelated request and a return to planning. See [routing cases](../tests/unit/reply.test.ts).
+
+## Course navigation
+
+Keep difficulty inside practice with one entry per course. Verify at least ten problems per tier for Python and API Engineering, draft restoration, first-clear XP and progress totals when expanding the catalog.
+
+Test switching through all four courses and reloading before resuming a draft. Verify signed-in attempts and explicit backups separately. Include a valid annotated query and a nested non-JSON return value in grader regressions.

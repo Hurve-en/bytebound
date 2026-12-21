@@ -40,35 +40,47 @@ test("Courses routes to both labs, runs alternate solutions offline and restores
   await page.reload();
   await expect(message).toBeVisible();
   await page.click("#courses");
-  await expect(page.locator("#catalog")).toContainText("1 / 10");
+  await expect(page.locator("#catalog")).toContainText("1 / 180");
   await page.getByRole("button", { name: "Practice SQL" }).click();
   await expect(code).toHaveValue("SELECT title FROM tasks WHERE");
 });
-test("every new exercise accepts its reference and rejects the wrong result", async ({
-  page,
-}) => {
-  await page.goto("/");
-  const home = page.locator("#mentor");
-  for (const name of languages) {
-    await page.click("#courses");
-    await page.getByRole("button", { name: "Practice " + name }).click();
-    for (const [i, q] of courses[name].entries()) {
-      await home.locator(".labSteps button").nth(i).click();
-      for (const [answer, correct] of [
-        [
-          name === "SQL"
-            ? "SELECT 'incorrect'"
-            : "const " + q.id.slice(3) + "=()=>false",
-          false,
-        ],
-        [q.answer, true],
-      ] as const) {
-        await home.locator("textarea").fill(answer);
-        await home.getByRole("button", { name: "Run & check" }).click();
-        await expect(home.getByRole("status"), q.id).toContainText(
-          correct ? "All checks passed" : "Expected",
-        );
+for (const name of languages) {
+  test(
+    name +
+      " checks the original bank and a representative problem from every new topic",
+    async ({ page }) => {
+      await page.goto("/");
+      const home = page.locator("#mentor");
+      await page.click("#courses");
+      await page.getByRole("button", { name: "Practice " + name }).click();
+      for (const [i, q] of courses[name].entries()) {
+        const original = i < 10 || i >= courses[name].length - 20;
+        if (!original && i % 10 !== 0) continue;
+        if (i % 10 === 0)
+          await home.getByLabel("Choose a topic").selectOption(q.topic!);
+        await home
+          .locator(".labSteps button")
+          .nth(i % 10)
+          .click();
+        for (const [answer, correct] of [
+          [
+            name === "SQL"
+              ? "SELECT 'incorrect'"
+              : (q.moduleSource ? "export " : "") +
+                "const " +
+                q.id.slice(3) +
+                (q.asynchronous ? "=async ()=>false" : "=()=>false"),
+            false,
+          ],
+          [q.answer, true],
+        ] as const) {
+          await home.locator("textarea").fill(answer);
+          await home.getByRole("button", { name: "Run & check" }).click();
+          await expect(home.getByRole("status"), q.id).toContainText(
+            correct ? "All checks passed" : /Expected|Call fetch|another table/,
+          );
+        }
       }
-    }
-  }
-});
+    },
+  );
+}

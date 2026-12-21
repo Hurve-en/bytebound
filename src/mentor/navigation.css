@@ -18,7 +18,7 @@
   width: 15px;
   height: 15px;
 }
-html:not([data-screen="game"]) #root > main,
+html:not([data-screen="game"]):not([data-core-practice]) #root > main,
 html:not([data-screen="game"]) #gameTotal,
 html:not([data-screen="lab"]) #labTotal,
 html:is([data-screen="chat"], [data-screen="plan"]) #deck,

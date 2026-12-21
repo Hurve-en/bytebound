@@ -1,13 +1,15 @@
+import type { Attempt } from "../storage/progress";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { Courses, type Player, type Launch } from "./Courses";
 import { Mentor } from "./Mentor";
 import { Lab } from "../labs/Lab";
-import { courses } from "../labs/content";
+import { courseProgress } from "../labs/challenges";
+import { practiceNav } from "../labs/practiceNav";
 import "./navigation.css";
 type Props = {
-  state: Player;
-  persist: () => Promise<boolean>;
+  state: Player & { game: { xp: number } };
+  persist: (attempt?: Attempt) => Promise<boolean>;
   play: (i: number) => void;
   available: () => boolean;
   leaveRound: () => void;
@@ -34,10 +36,10 @@ export function mountMentor({
   let version = 0;
   let saving = false;
   const available = () => !saving && canNavigate();
-  async function savePlan() {
+  async function saveConfirmed(attempt?: Attempt) {
     saving = true;
     try {
-      return await persist();
+      return await persist(attempt);
     } catch {
       return false;
     } finally {
@@ -46,6 +48,7 @@ export function mountMentor({
   }
   function page(screen: "chat" | "plan" | "game" | "lab") {
     version++;
+    delete document.documentElement.dataset.corePractice;
     document.documentElement.dataset.screen = screen;
     host.hidden = screen === "game";
     get("root").style.visibility = "";
@@ -75,7 +78,7 @@ export function mountMentor({
         initial={tab}
         launch={launch}
         sound={sound}
-        persist={savePlan}
+        persist={saveConfirmed}
         open={open}
       />,
     );
@@ -87,30 +90,52 @@ export function mountMentor({
       page("game");
       surface.render(null);
       delete state.labs.active;
+      delete state.labs.positions?.[target < 160 ? "Python" : "API Engineering"];
       play(target);
       window.dispatchEvent(new Event("resize"));
       return;
     }
     leaveRound();
     page("lab");
+    const core =
+      target === "Python" || target === "API Engineering" ? target : undefined;
+    if (core) document.documentElement.dataset.corePractice = "true";
     state.labs.active = target;
     if (exercise) (state.labs.positions ??= {})[target] = exercise;
-    const save = () => {
-      const list = courses[target];
-      get("labTotal").textContent =
-        list.filter((q) => state.labs.done[q.id]).length +
-        " / " +
-        list.length +
-        " complete";
-      persist();
+    const refresh = () => {
+      const { done, count } = courseProgress(target, state);
+      get("labTotal").textContent = done + " / " + count + " complete";
     };
-    save();
+    refresh();
+    persist();
     surface.render(
       <Lab
         key={version}
         language={target}
+        syncPractice={
+          core
+            ? (active, pick, disabled) =>
+                practiceNav({
+                  track: core,
+                  state,
+                  active,
+                  pick,
+                  disabled,
+                  core: (i) => launch(i),
+                })
+            : undefined
+        }
+        resume={
+          core ? () => launch(state.pos[core === "Python" ? 0 : 1]) : undefined
+        }
         labs={state.labs}
-        persist={save}
+        game={state.game}
+        celebrate={() => {
+          refresh();
+          sound("correct");
+        }}
+        persist={persist}
+        confirm={saveConfirmed}
         home={choose}
       />,
     );
@@ -120,6 +145,7 @@ export function mountMentor({
     flushSync(() =>
       menu.render(
         <Courses
+          key={version}
           state={state}
           launch={launch}
           dismiss={() => picker.close()}
@@ -139,4 +165,5 @@ export function mountMentor({
     queueMicrotask(() => open("chat")),
   );
   open("chat");
+  return launch;
 }

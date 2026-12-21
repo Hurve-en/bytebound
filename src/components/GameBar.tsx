@@ -38,14 +38,10 @@ export function GameBar() {
             </span>
           </span>
           <span>
-            <svg id="bolt" viewBox="0 0 10 10">
-              <path
-                fill="#ee902f"
-                d="M2 0h6v1h1v1h1v6H9v1H8v1H2V9H1V8H0V2h1V1h1z"
-              />
-              <path fill="#ffcf47" d="M2 1h6v1h1v5H8v1H2V7H1V2h1z" />
-              <path fill="#fff8b0" d="M2 1h5v1H3v1H2v3H1V2h1z" />
-              <path fill="#c17718" d="M4 3h2v4H4z" />
+            <svg id="bolt" viewBox="0 0 12 14" aria-hidden="true">
+              <path fill="#ed8d26" d="M5 0h6L8 5h4L2 14l2-6H0z" />
+              <path fill="#ffd256" d="M5 0h5L6 6h4l-7 7 2-6H1z" />
+              <path fill="#fff8b0" d="M5 0h2L3 6H2z" />
             </svg>
             <span id="xp"></span>
           </span>

@@ -1,3 +1,5 @@
+import { award as credit } from "./wallet/model";
+import { mountWallet } from "./wallet/ui";
 import { createSettings } from "./features/settings";
 import { createCelebrations } from "./effects/celebrate";
 import { createProfile } from "./features/profile";
@@ -57,6 +59,31 @@ const state = initial();
 const snapshot = await store.load();
 if (snapshot) {
   Object.assign(state, validate(snapshot, { local: true }));
+}
+const refreshWallet = mountWallet(
+  () => state.wallet,
+  () => state.game.xp,
+);
+window.addEventListener("bytebound:restored", () => refreshWallet());
+async function saveReward(solve, attempt) {
+  const previous = state.wallet;
+  const next = structuredClone(previous);
+  const receipt = solve && credit(next, { ...solve, day: dateKey() });
+  const extra = receipt?.parcel?.xp ?? 0;
+  state.wallet = next;
+  state.game.xp += extra;
+  try {
+    persist(attempt ? undefined : true, attempt);
+    if (await store.flushed()) {
+      refreshWallet(receipt);
+      return true;
+    }
+  } catch {
+    $("save").textContent = "Unable to save rewards. Please retry.";
+  }
+  state.wallet = previous;
+  state.game.xp -= extra;
+  return false;
 }
 let index = state.pos[state.track],
   timer,
@@ -267,7 +294,7 @@ function show(i, focus = false, recap = null) {
       draft === base(i).answer ||
       draft === base(i).variation?.answer);
   editor.value = solved ? q.starter || "" : (draft ?? q.starter ?? "");
-  if (solved || (!queue && !draft)) state.used[i] = false;
+  if (solved) state.used[i] = false;
   editor.scrollTop = editor.scrollLeft = 0;
   renderTask(q);
   $("prev").disabled = i === start();
@@ -297,9 +324,10 @@ function restore(keep = false) {
   if (!keep && mode() === "sprint" && roundCount > state.game.bestSprint)
     recordSprint(roundCount);
   const { i, draft, used, alt } = review;
+  const keepGuided = !golden(i) && mode() !== "boss" && state.used[i];
   for (const [map, v] of [
     ["drafts", draft],
-    ["used", used],
+    ["used", keepGuided || used],
     ["alt", alt],
   ]) {
     if (v === undefined) delete state[map][i];
@@ -324,7 +352,7 @@ function reset(i, alt = false, blank = false) {
   if (busy) return;
   if (!queue) $("flash").textContent = "";
   state.alt[i] = alt;
-  state.used[i] = false;
+  if (golden(i)) state.used[i] = false;
   state.drafts[i] = blank ? "" : (qAt(i, alt).starter ?? "");
   show(i, true);
 }
@@ -804,11 +832,13 @@ function fail(output, reason, mark = true) {
   editor.focus({ preventScroll: true });
   $("result").scrollIntoView({ block: "nearest" });
 }
-function highlight(ok, output, reason) {
+async function highlight(ok, output, reason) {
   if (!ok) {
     fail(output, reason);
     return;
   }
+  const before = structuredClone(state);
+  const scheduled = state.records[index]?.due;
   const isSpecial = ["predict", "boss"].includes(mode());
   const first = !isSpecial && !golden(index),
     unaided = answerHidden() && !state.used[index];
@@ -826,7 +856,6 @@ function highlight(ok, output, reason) {
     lastSpecial = { q: current(), code: editor.value, id: mode() };
     if (mode() === "boss") bossAnswer = editor.value;
   }
-  if (queue) roundCount++;
   const gain = award({
     i: index,
     unaided,
@@ -840,8 +869,28 @@ function highlight(ok, output, reason) {
     state.passes = 0;
   }
   state.passes++;
+  const solve = mode() !== "predict" && {
+    id: mode() === "boss" ? "boss-" + track() : base(index).id,
+    title: current().title,
+    first: gain.xp > 0,
+    guided: !unaided,
+    difficulty: isSpecial ? undefined : "Easy",
+    xp: gain.xp,
+    breakdown: gain.breakdown,
+    review:
+      mode() === "review" && scheduled && scheduled <= Date.now()
+        ? String(scheduled)
+        : undefined,
+  };
+  if (!(await saveReward(solve))) {
+    Object.assign(state, before);
+    lock(false);
+    $("status").textContent =
+      "Progress not saved. No rewards granted. Retry after resolving the storage conflict.";
+    return;
+  }
+  if (queue) roundCount++;
   session++;
-  persist(true);
   progress();
   lock(true);
   celebrate(gain);
@@ -938,7 +987,11 @@ function backup() {
   for (const [k, v] of [
     ["drafts", review.draft],
     ["alt", review.alt],
-    ["used", review.used],
+    [
+      "used",
+      (!golden(review.i) && mode() !== "boss" && state.used[review.i]) ||
+        review.used,
+    ],
   ]) {
     if (v === undefined) delete copy[k][review.i];
     else copy[k][review.i] = v;
@@ -1183,7 +1236,8 @@ setInterval(updateStats, 60000);
 run.onclick = check;
 const launchCourse = mountMentor({
   state,
-  persist: (attempt) => {
+  persist: (attempt, solve) => {
+    if (solve) return saveReward(solve, attempt);
     persist(undefined, attempt);
     return store.flushed();
   },

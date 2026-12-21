@@ -45,7 +45,7 @@ for (const track of ["Python", "API Engineering"] as const) {
           "All checks passed.",
         );
       }
-      await expect(page.locator("#xp")).toHaveText("620 XP");
+      await expect(page.locator("#xp")).toHaveText("625 XP");
       await page.locator("#steps button").nth(9).click();
       await lab.locator("textarea").fill("challenge_draft = 7");
       await levels.getByText("Resume topic").click();
@@ -90,7 +90,9 @@ test("answer use survives hiding and reload, replays award no XP", async ({
   await expect(lab.getByRole("status")).toContainText("+10 XP");
   await lab.getByText("Run & check").click();
   await expect(lab.getByRole("status")).toContainText("Replay · 0 XP");
-  await expect(page.locator("#xp")).toHaveText("10 XP");
+  await expect(page.locator("#xp")).toHaveText("15 XP");
+  await page.click("#walletButton");
+  await expect(page.locator("#walletBalance")).toHaveText("15");
 });
 
 test("a stale challenge tab cannot claim unsaved XP", async ({
@@ -114,6 +116,9 @@ test("a stale challenge tab cannot claim unsaved XP", async ({
   );
   await expect(page.locator("#xp")).toHaveText("0 XP");
   await expect(page.locator(".labMeta")).toContainText("First clear");
+  await page.click("#walletButton");
+  await expect(page.locator("#walletBalance")).toHaveText("0");
+  await expect(page.locator(".walletReceipt")).toHaveCount(0);
 });
 
 test("switching courses restores each challenge draft until resuming its regular topic", async ({

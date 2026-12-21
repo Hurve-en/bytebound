@@ -16,7 +16,7 @@ The table shows one example per subject at each level.
 | Extreme | Dependency planner | Retry within budget | 160 XP | 80 XP |
 | Nightmare | Merge offline task histories | Recover a lost response | 320 XP | 160 XP |
 
-All 480 difficulty problems use [one scoring function](../src/labs/challenges.ts). Showing the answer once marks that problem guided across hiding, clearing, switching and reloading. Hints are free. Old completions retain credit without a retroactive payout. Failed checks and replays award zero. These awards increase lifetime XP only. Original track combos, quests and streaks remain separate. Coins and daily rewards are planned for Phase 3.
+All 480 difficulty problems use [one scoring function](../src/labs/challenges.ts). Showing the answer once marks that problem guided across hiding, clearing, switching and reloading. Hints are free. Old completions retain credit without a retroactive payout. Failed checks and replays award zero. These awards increase lifetime XP only. Original track combos, quests and streaks remain separate. See [Phase 3](PHASE_3.md) for separate coin awards and daily parcels.
 
 ## Acceptance review · December 21, 2026
 

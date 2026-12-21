@@ -1,3 +1,4 @@
+import type { Solve } from "../wallet/model";
 import type { Attempt } from "../storage/progress";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
@@ -9,7 +10,7 @@ import { practiceNav } from "../labs/practiceNav";
 import "./navigation.css";
 type Props = {
   state: Player & { game: { xp: number } };
-  persist: (attempt?: Attempt) => Promise<boolean>;
+  persist: (attempt?: Attempt, solve?: Omit<Solve, "day">) => Promise<boolean>;
   play: (i: number) => void;
   available: () => boolean;
   leaveRound: () => void;
@@ -36,10 +37,10 @@ export function mountMentor({
   let version = 0;
   let saving = false;
   const available = () => !saving && canNavigate();
-  async function saveConfirmed(attempt?: Attempt) {
+  async function saveConfirmed(attempt?: Attempt, solve?: Omit<Solve, "day">) {
     saving = true;
     try {
-      return await persist(attempt);
+      return await persist(attempt, solve);
     } catch {
       return false;
     } finally {
@@ -90,7 +91,9 @@ export function mountMentor({
       page("game");
       surface.render(null);
       delete state.labs.active;
-      delete state.labs.positions?.[target < 160 ? "Python" : "API Engineering"];
+      delete state.labs.positions?.[
+        target < 160 ? "Python" : "API Engineering"
+      ];
       play(target);
       window.dispatchEvent(new Event("resize"));
       return;

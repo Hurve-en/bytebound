@@ -26,6 +26,24 @@ export function Header() {
             ></progress>
           </div>
           <div id="labTotal" />
+          <button
+            id="walletButton"
+            aria-haspopup="dialog"
+            aria-controls="walletDialog"
+          >
+            <svg className="walletMail" viewBox="0 0 18 16" aria-hidden="true">
+              <path fill="#e58a31" d="M0 2h18v12H0z" />
+              <path fill="#ffd256" d="M1 3h16v10H1z" />
+              <path fill="#a75224" d="M1 3h16v2h-2v2h-3v2H6V7H3V5H1z" />
+              <path
+                fill="#fff2bd"
+                d="M1 3h16v1h-2v1h-2v1h-2v1H7V6H5V5H3V4H1z"
+              />
+              <path fill="#ff6059" d="M7 7h4v4H7z" />
+              <path fill="#ffbca5" d="M7 7h2v2H7z" />
+            </svg>
+            <span id="walletCount" />
+          </button>
           <button id="mute" aria-label="Mute sounds">
             <svg viewBox="0 0 24 24">
               <path d="M3 9h4l5-4v14l-5-4H3Z" />

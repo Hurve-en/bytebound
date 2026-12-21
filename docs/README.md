@@ -54,7 +54,9 @@ Open **Courses** and choose a subject. Challenges are part of practice. In Pytho
 - **Sprint and Boss** — Practice against a two-minute timer or combine several skills in a larger challenge.
 - **Review and Random** — Revisit due exercises or mix up earlier work.
 
-You can replay exercises as often as you like. Replays keep your practice history and daily streak active without awarding XP, advancing quests or increasing your combo. See [first-clear scoring](RULES.md#scoring) for predictions and bosses.
+Open the [wallet](PHASE_3.md) from the header to check your coins, receipts and next daily parcel. Your first successful coding submission each active day automatically earns a parcel, even on a replay. A skipped day pauses the seven-day cycle.
+
+You can replay exercises as often as you like. Replays keep your practice history and daily streak active without awarding more exercise XP, advancing quests or increasing your combo. See [first-clear scoring](RULES.md#scoring) for predictions and bosses.
 
 Track mastery and mistakes in your profile. Complete daily quests, climb the rank road and unlock outfits. Adjust music, typing effects, motion and dark mode in Settings.
 

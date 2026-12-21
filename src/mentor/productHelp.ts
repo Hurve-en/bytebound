@@ -7,12 +7,18 @@ export function productHelp(s: string, name: string): Reply | undefined {
   });
   const plain = s.replace(/[!.?]+$/, "");
   if (
+    /^(?:how (?:do|can) i (?:get|earn|collect|claim|spend)|how (?:do|does)|where (?:is|are)|what (?:is|are)) (?:my |more |the |a )?(?:coins?|wallet|daily (?:parcels?|rewards?))(?: work)?$/.test(plain)
+  )
+    return say(
+      "Open the envelope or coin count in the header. First clears earn coins. Your first successful code each active day also earns a parcel, even on a replay. Missed days keep your place. The shop is coming later.",
+    );
+  if (
     /^(?:how (?:can|do) i (?:level up|gain levels)|how (?:do levels|does leveling) work)$/.test(
       plain,
     )
   )
     return say(
-      "Every 200 XP adds a level, up to level 50. Try a new Python or API Engineering exercise. Repeating a completed one gives practice without extra XP.",
+      "Every 200 XP adds a level, up to level 50. Try a new Python or API Engineering exercise. Your first coding success each day also earns parcel XP.",
     );
   if (
     /^(?:is (?:it|this|bytebound|this app) free|do i (?:need to|have to) pay|is (?:an? )?account required)$/.test(
@@ -39,7 +45,7 @@ export function productHelp(s: string, name: string): Reply | undefined {
     /\b(earn|gain|get|work|repeat|replay|why|more|increase)\b/.test(s)
   )
     return say(
-      "All four courses award XP on first clears. Replays give no extra XP. On difficulty problems, revealing the answer halves the reward.",
+      "All four courses award XP on first clears. Replays earn no exercise XP. A separate parcel can still arrive on your first coding success of the day.",
     );
   if (/\b(?:certificate|certification|certified|diploma)\b/.test(s))
     return say(

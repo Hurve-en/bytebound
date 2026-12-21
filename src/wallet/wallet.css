@@ -1,0 +1,206 @@
+#account #walletButton,
+.walletTotals,
+#walletToast:not(:empty) {
+  background: #142441;
+  border: 2px solid #07122b;
+  color: var(--gold);
+  font: 750 14px var(--mono);
+  box-shadow:
+    inset 0 2px #345072,
+    0 3px #07122b;
+}
+#account #walletButton {
+  width: auto;
+  padding: 0 9px;
+  gap: 7px;
+}
+#account #walletButton:hover {
+  background: #264167;
+}
+#walletButton .walletMail {
+  stroke: none;
+  shape-rendering: crispEdges;
+  width: 22px;
+  height: 20px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-screen="chat"]:not(:has(#deck.still)) .walletMail {
+    animation: mailBounce 5s steps(4) infinite;
+  }
+}
+@keyframes mailBounce {
+  0%,
+  12%,
+  22%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: translateY(-4px) rotate(-10deg);
+  }
+  17% {
+    transform: translateY(-2px) rotate(6deg);
+  }
+}
+#walletToast:not(:empty) {
+  position: fixed;
+  z-index: 18;
+  right: 4vw;
+  top: 8px;
+  pointer-events: none;
+  text-align: center;
+  border-radius: 5px;
+  padding: 10px;
+  font-size: 13px;
+  max-width: 92vw;
+}
+#walletDialog {
+  background: var(--paper, #fff);
+  border: 3px solid var(--ink);
+  box-shadow:
+    0 6px var(--ink),
+    0 18px 48px #07122b66;
+  border-radius: 10px;
+  width: min(520px, 94vw);
+}
+#walletDialog::backdrop {
+  background: #08162a99;
+}
+.walletTop,
+.walletTotals,
+.walletReceipt div,
+#walletNext {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.walletTop {
+  background: inherit;
+  position: sticky;
+  top: 0;
+  padding: 12px 4%;
+  border-bottom: 2px solid var(--line);
+}
+.walletBody {
+  padding: 4%;
+}
+.walletTotals {
+  padding: 16px;
+  border-radius: 6px;
+  font-size: 18px;
+}
+.walletTotals span {
+  color: var(--mint);
+}
+html:not([data-screen="chat"]) #walletCount::before,
+.walletTotals strong::before,
+.parcelGrid b::before {
+  content: "";
+  display: inline-block;
+  height: 0.75em;
+  width: 0.75em;
+  margin-right: 0.35em;
+  background: linear-gradient(
+    90deg,
+    #fff7ae 20%,
+    #ffd256 20% 45%,
+    #c17619 45% 65%,
+    #ffd256 65%
+  );
+  border: 2px solid #e58a31;
+  border-radius: 35%;
+  vertical-align: middle;
+}
+#walletNext small,
+.walletReceipt b {
+  color: var(--teal);
+  font: 700 13px var(--mono);
+}
+.parcelGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 12px 0;
+}
+.parcelGrid div {
+  text-align: center;
+  background: var(--panel);
+  color: white;
+  display: grid;
+  gap: 8px;
+  padding: 10px 0;
+  font: 700 12px var(--mono);
+  border-radius: 4px;
+  box-shadow: 0 3px #07122b;
+}
+.parcelGrid [aria-current] {
+  background: var(--mint);
+  color: #142441;
+  outline: 2px solid #142441;
+}
+.parcelGrid b {
+  font-size: 14px;
+}
+.parcelGrid small {
+  font-size: 11px;
+}
+.walletReceipt {
+  padding: 12px 0;
+  border-top: 1px dashed var(--line);
+  line-height: 1.6;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.walletBody p,
+.walletReceipt time,
+.walletReceipt small {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 1050px) and (min-width: 731px) {
+  #root header #account > div {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  #root header #account > div {
+    display: none;
+  }
+  #account #walletButton {
+    padding: 0 5px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  #walletButton .walletMail {
+    width: 17px;
+  }
+  .parcelGrid {
+    gap: 3px;
+  }
+  .parcelGrid div,
+  .parcelGrid small {
+    font-size: 10px;
+  }
+  .parcelGrid b {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  #root header #brandHome .logotype {
+    width: 94px;
+  }
+  .parcelGrid b::before {
+    display: block;
+    margin: 0 auto 4px;
+  }
+}
+
+html:not([data-screen="chat"]) #walletButton .walletMail {
+  display: none;
+}
+#walletCount {
+  white-space: nowrap;
+}

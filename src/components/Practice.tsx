@@ -54,6 +54,7 @@ export function Practice() {
             <b id="mult"></b>
           </div>
         </div>
+        <small id="coinPreview" hidden />
         <Question />
       </section>
       <Editor />

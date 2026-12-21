@@ -196,11 +196,13 @@ export function createProgression({
       }
     }
     const quests = [];
+    const questAwards = [];
     goals(d).forEach((q, j) => {
       if (q.n >= q.goal && !d.paid.includes(j)) {
         xp += q.xp;
         d.paid.push(j);
         quests.push(q.name);
+        questAwards.push(q.name + " +" + q.xp);
       }
     });
     g.xp += xp;
@@ -263,6 +265,18 @@ export function createProgression({
     const unlock = tier >= 3 && before.best < g.combo ? outfitNames[tier] : "";
     return {
       xp,
+      breakdown: [
+        isBoss
+          ? "Boss +250"
+          : "Base " + basePoints + " × " + multiplier(g.combo),
+        bonus && "Hidden answer +10",
+        recovered && "Recovery +10",
+        topic && "Topic +50",
+        perfect && "Perfect +100",
+        ...questAwards,
+      ]
+        .filter(Boolean)
+        .join(" · "),
       rankUp,
       unlock,
       bonus,

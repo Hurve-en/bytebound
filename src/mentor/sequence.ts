@@ -46,7 +46,7 @@ export function sequence(plan: Plan, state: Progress & { labs: Labs }) {
     exercise: courses[name].find((q) => !state.labs.done[q.id])?.id,
     solved: courses[name].filter((q) => state.labs.done[q.id]).length,
     total: courses[name].length,
-    note: name === "SQL" ? "SQLite" : "Functions",
+    note: name === "SQL" ? "SQLite" : "JavaScript",
   }));
   const explicit = new Set(plan.subjects);
   rows.splice(boundary, 0, ...labs.filter((l) => !explicit.has(l.target)));

@@ -32,7 +32,7 @@ test("explicit courses start immediately but inferred courses require prerequisi
   for (const q of courses.JavaScript) s.labs.done[q.id] = true;
   const plan = sequence(profile, s);
   expect(plan.language).toBeUndefined();
-  expect(plan.solved).toBe(10);
+  expect(plan.solved).toBe(courses.JavaScript.length);
   expect(plan.complete).toBe(false);
   expect(sequence({ ...profile, level: "Comfortable" }, s).language).toBe(
     "SQL",
@@ -53,7 +53,7 @@ test("priority retries outrank additional languages, never override a language-o
   };
   const plan = sequence(single, s);
   expect(plan.language).toBe("JavaScript");
-  expect(plan.total).toBe(10);
+  expect(plan.total).toBe(courses.JavaScript.length);
   for (const q of courses.JavaScript) s.labs.done[q.id] = true;
   expect(sequence(single, s).complete).toBe(true);
 });

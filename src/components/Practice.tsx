@@ -3,6 +3,7 @@ import { Question } from "./Question";
 export function Practice() {
   return (
     <main>
+      <div id="practiceLevels" role="group" aria-label="Challenge difficulty" />
       <nav id="topics" className="split" aria-label="Practice">
         <div className="menu">
           <select aria-label="Choose a topic" id="topic"></select>

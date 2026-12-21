@@ -39,7 +39,7 @@ export function productHelp(s: string, name: string): Reply | undefined {
     /\b(earn|gain|get|work|repeat|replay|why|more|increase)\b/.test(s)
   )
     return say(
-      "Python and API Engineering award XP on first clears. Replays build practice history without extra XP. JavaScript and SQL save progress without XP.",
+      "All four courses award XP on first clears. Replays give no extra XP. On difficulty problems, revealing the answer halves the reward.",
     );
   if (/\b(?:certificate|certification|certified|diploma)\b/.test(s))
     return say(

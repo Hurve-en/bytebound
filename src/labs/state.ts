@@ -1,8 +1,10 @@
 import { z } from "zod";
-import { languages, courses } from "./content";
+import { challenges as courses, type Track } from "./challenges";
+const languages = Object.keys(courses) as Track[];
 const id = z.enum(languages.flatMap((l) => courses[l].map((q) => q.id)));
 export const labsSchema = z.strictObject({
   done: z.partialRecord(id, z.literal(true)),
+  guided: z.partialRecord(id, z.literal(true)).optional(),
   drafts: z.partialRecord(id, z.string().max(5000)),
   active: z.enum(languages).optional(),
   last: id.optional(),

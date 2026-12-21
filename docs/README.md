@@ -20,7 +20,7 @@
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-213759?style=for-the-badge&logo=githubactions&logoColor=white)](https://github.com/Hurve-en/bytebound/actions/workflows/ci.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-65F3BC?style=for-the-badge&labelColor=142441)](../LICENSE)
 
-**In development** · 4 courses · 300 exercises · 2 boss challenges
+**In development** · 4 courses · 760 exercises · 2 boss challenges
 
 [Quick start](#quick-start) · [Design system](DESIGN_SYSTEM.md) · [Product requirements](PRD.md) · [Game rules](RULES.md)
 
@@ -40,14 +40,14 @@ Choose a topic and type a solution in the browser. Python runs on your device. A
 
 ![Bytebound practice screen with a Python exercise, editor and hidden reference answer](images/practice.png)
 
-| Track | Topics | Exercises | Challenge |
+| Track | Core topics | Exercises | Includes |
 | --- | ---: | ---: | --- |
-| Python | 16 | 160 | 1 boss |
-| API Engineering | 12 | 120 | 1 boss |
-| JavaScript | 1 | 10 | Function practice |
-| SQL | 1 | 10 | SQLite queries |
+| Python | 16 | 210 | 50 challenges plus a separate boss |
+| API Engineering | 12 | 170 | 50 challenges plus a separate boss |
+| JavaScript | 20 | 200 | Language, browser simulations and algorithms |
+| SQL | 18 | 180 | Relational queries, schema and transactions |
 
-In JavaScript and SQL, use **Check code** or Ctrl/Command + Enter. **Show answer** reveals a worked solution. **Retry** clears the current draft. Progress and drafts travel with an explicit backup. XP, ranks, daily streaks and the modes below currently apply to Python and API Engineering.
+Open **Courses** and choose a subject. Challenges are part of practice. In Python and API Engineering, choose a difficulty above the topic picker to open ten challenges. **Resume topic** returns to the original problem. JavaScript and SQL filter by level within practice. Use the topic picker to choose a set of ten, then expand **Topic notes** for a short explanation. [Browse the curriculum](CURRICULUM.md). Use **Run & check** or Ctrl/Command + Enter. **Clear** resets the draft. [First clears](PHASE_2.md) award 20–320 XP. Showing the answer halves the award. Progress and drafts travel with an explicit backup. Daily streaks and the modes below apply to the original Python and API tracks.
 
 - **Learn and Recall** — Try a problem before revealing the reference. Revisit it from a blank editor.
 - **Debug and Predict** — Repair a broken program or predict its output.
@@ -62,7 +62,7 @@ Track mastery and mistakes in your profile. Complete daily quests, climb the ran
 
 ## Quick start
 
-Use **Node.js 24** and npm. From a fresh checkout, run
+Use **Node.js 24** and npm. Install Python 3 for the challenge authoring tests. From a fresh checkout, run
 
 ```sh
 git clone https://github.com/Hurve-en/bytebound.git

@@ -2,7 +2,7 @@
 
 [Phase 0 verification](PHASE_0.md) passed on December 16, 2026. [Phase 1](PHASE_1.md) implements guided onboarding, optional AI interpretation and a local learning path.
 
-**Status** · Phase 1 is **pending**. The next development priority is [Phase 2](#2-five-difficulties). Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
+**Status** · Phase 1 is **pending**. [Phase 2](PHASE_2.md) is **complete**. Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
 
 **The player promise** · Tell Byte what you want to build. Practice one useful skill at a time. Spend the coins you earn making a home that feels like yours.
 
@@ -43,7 +43,7 @@ Ask one question at a time. Skip information the player already supplied. If the
 
 For a new Python learner, introduce lists, dictionaries, loops and functions before combining them in the milestone. Then use Requests & responses, JSON & Python, and Pagination & filtering. For a learner who already writes functions, check those prerequisites and offer the first relevant gap. If the goal is outside the catalog, say which parts Bytebound can cover.
 
-**Available today** · Python, simulated API Engineering, introductory JavaScript and SQLite queries. **Future full-stack path** · HTML/CSS, TypeScript, React, a backend framework, advanced databases, testing and deployment. Label upcoming courses honestly.
+**Available today** · Python, simulated API Engineering, [JavaScript and SQL practice](CURRICULUM.md). **Future full-stack path** · HTML/CSS, TypeScript, React, a backend framework, advanced databases, testing and deployment. Label upcoming courses honestly.
 
 ### Recommendation logic
 
@@ -79,7 +79,7 @@ These are untimed estimates for a first unaided clear. Aim for comparable earnin
 
 ### Original pilot problem bank
 
-One coherent project connects both tracks. The player is building the task tracker Byte recommended. Each problem below is a brief for a future author, with a visible example and at least one edge case. No exercise has been added yet.
+One coherent project connects both tracks. The player is building the task tracker Byte recommended. These briefs open inside course practice alongside 90 additional Python and API challenges. The base XP and guided discounts are live locally. Coins and combined bonuses remain proposals.
 
 | Level | Python machine problem | API Engineering machine problem |
 | --- | --- | --- |
@@ -91,7 +91,7 @@ One coherent project connects both tracks. The player is building the task track
 
 **Authoring standard** · Each prompt specifies the goal, supplied input, exact output, constraints, two worked examples, edge cases and a hint ladder. A complete author pack includes a reference solution, an alternative valid solution, a plausible wrong solution, deterministic checks, a repair explanation and a transfer variation. Use simulated services and virtual time. No internet, real tokens or actual sleeps.
 
-**Two content approaches** · Five versions of the 280 Python and API exercises alone would produce 1,400 items before variations. The JavaScript and SQL courses add ten exercises each. Start by rating existing exercises and adding original problems only where a skill lacks a useful progression. Pilot the ten briefs above. Add lessons for prerequisites such as dependency graphs before recommending them. Keep the existing two bosses separate during the pilot.
+**Two content approaches** · Five versions of the 280 Python and API exercises alone would produce 1,400 items before variations. JavaScript and SQL now include 200 and 180 exercises respectively. Start by rating existing exercises and adding original problems only where a skill lacks a useful progression. Pilot the ten briefs above. Add lessons for prerequisites such as dependency graphs before recommending them. Keep the existing two bosses separate during the pilot.
 
 **Calibration** · Record first unaided success, active minutes, hint use and recurring mistakes per exercise during opt-in tests. Compare neighboring tiers within the same skill. If most failures come from misunderstood wording, rewrite the prompt before raising the rating. Split oversized Nightmare tasks into checkpoints if they exceed the editor or checker limits.
 
@@ -213,7 +213,7 @@ The [Stardew Valley farmhouse reference](https://stardewvalleywiki.com/Farmhouse
 | --- | --- | --- |
 | 0 | **Complete** · [Stability and verification](PHASE_0.md) | Baseline checks passed on December 16, 2026. |
 | 1 | **Pending** · Goal chat, editable plan and placement | A beginner, an experienced learner and a guest who skips can all reach appropriate practice offline. Unsupported goals show honest gaps. |
-| 2 | **Next** · Difficulty tags and ten pilot briefs | Both tracks have a playable example at each tier. Alternative correct solutions pass. Incomplete solutions fail with useful feedback. |
+| 2 | **Complete** · [In-practice challenges and expanded labs](PHASE_2.md) | 760 exercises across four courses. [Acceptance checks](PHASE_2.md#verification) passed on December 21, 2026. |
 | 3 | [ ] Coin wallet, receipt and daily parcel | Replaying the same result, reopening the app and retrying an interrupted save cannot award twice. A missed day preserves the parcel index. |
 | 4 | [ ] Starter room, avatar, Byte and exterior | The avatar can walk, sit, interact and return on keyboard and touch. The editor regains its draft and focus. |
 | 5 | [ ] Shop, inventory and first expansion | Preview is free. Buying, placing, moving, undoing, restoring and expanding preserve balances, access paths and ownership. |

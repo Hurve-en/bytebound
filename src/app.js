@@ -16,12 +16,13 @@ import { rankForXP, rankRoad } from "./game/ranks";
 import { store } from "./storage/progress";
 import { runner } from "./runner/client";
 import prefs from "./features/preferences.html?raw";
+import { practiceNav } from "./labs/practiceNav";
+import { courseProgress } from "./labs/challenges";
 import { mountMentor } from "./mentor/navigation";
 import { mountAccount } from "./cloud/mount";
 
 const $ = (id) => document.getElementById(id);
 const editor = $("editor"),
-  select = $("topic"),
   run = $("run"),
   modal = $("modal"),
   body = $("body");
@@ -82,7 +83,7 @@ const qAt = (i, alt) => (alt && base(i).variation) || base(i);
 const current = () =>
   mode() === "boss" ? bosses[track()] : qAt(index, state.alt[index]);
 const dateStamp = () => new Date().toDateString();
-function persist(passed) {
+function persist(passed, challenge) {
   const attempt =
     typeof passed === "boolean"
       ? {
@@ -91,7 +92,7 @@ function persist(passed) {
           variant: mode() + (state.alt[index] ? "-alt" : ""),
           passed,
         }
-      : undefined;
+      : challenge;
   if (
     state.labs.active ||
     Object.keys(state.drafts).length ||
@@ -127,8 +128,7 @@ function golden(i) {
 }
 function updateStats() {
   hud();
-  const count = completed(),
-    n = all().length;
+  const { done: count, count: n } = courseProgress(tracks[track()], state);
   $("total").textContent = count + " / " + n + " complete";
   const bar = document.querySelector("progress");
   bar.max = n;
@@ -207,24 +207,13 @@ function progress() {
     $("clear").hidden = false;
   }
   $("clear").textContent = queue && mode() === "debug" ? "Reset code" : "Clear";
-  select.replaceChildren();
-  for (let j = group(start()); j <= group(end()); j++) {
-    const count = topics[j].items.filter((_, k) => golden(j * 10 + k)).length;
-    select.add(
-      new Option(
-        j -
-          group(start()) +
-          1 +
-          ". " +
-          topics[j].name +
-          "  ·  " +
-          count +
-          "/10",
-        j,
-      ),
-    );
-  }
-  select.value = group(index);
+  $("practiceLevels").hidden = !!queue;
+  practiceNav({
+    track: tracks[track()],
+    state,
+    core: (i) => go(i),
+    pick: (id) => launchCourse(tracks[track()], id),
+  });
   $("steps").replaceChildren();
   for (let i = group(index) * 10; i < group(index) * 10 + 10; i++) {
     const b = element("button", (i % 10) + 1, $("steps"));
@@ -394,7 +383,7 @@ function advance(auto, justCompleted = false) {
   ) {
     show(index);
     finish(
-      tracks[track()] + " complete",
+      tracks[track()] + " core topics complete",
       "You passed all " +
         all().length +
         " exercises. Choose a topic to repeat or review the explanations.",
@@ -405,8 +394,8 @@ function advance(auto, justCompleted = false) {
     const left = all().filter((i) => !golden(i));
     if (!left.length) {
       finish(
-        tracks[track()] + " complete",
-        "Every question has been passed. Repeat any exercise or review your notes.",
+        tracks[track()] + " core topics complete",
+        "All core exercises passed. Pick a challenge level or revisit a topic.",
       );
       return;
     }
@@ -1088,7 +1077,7 @@ $("notes").onclick = () => notes(index);
 $("recap").onclick = () => recap(recapId);
 $("summary").onclick = () => recap(group(index));
 $("again").onclick = () => repeat(group(index) * 10, false);
-select.onchange = () => go(+select.value * 10);
+
 $("reference").onclick = () => {
   if (queue) review.hidden = !review.hidden;
   else state.hidden[track()] = !state.hidden[track()];
@@ -1192,13 +1181,16 @@ window.addEventListener("resize", lines);
 window.addEventListener("focus", updateStats);
 setInterval(updateStats, 60000);
 run.onclick = check;
-mountMentor({
+const launchCourse = mountMentor({
   state,
-  persist: () => {
-    persist();
+  persist: (attempt) => {
+    persist(undefined, attempt);
     return store.flushed();
   },
-  sound: playSound,
+  sound: (kind) => {
+    if (kind === "correct") updateStats();
+    if (state.sound) playSound(kind);
+  },
   leaveRound: () => {
     if (review) go(review.home);
   },

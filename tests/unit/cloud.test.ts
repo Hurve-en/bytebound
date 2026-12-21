@@ -1,5 +1,7 @@
 import { test, expect } from "vitest";
 import { PGlite } from "@electric-sql/pglite";
+import { challenges, complete } from "../../src/labs/challenges";
+import { emptyLabs, labsSchema } from "../../src/labs/state";
 import { readFileSync } from "node:fs";
 test("Postgres isolates players, rejects stale writes and deduplicates attempts", async () => {
   const db = new PGlite();
@@ -15,13 +17,31 @@ test("Postgres isolates players, rejects stale writes and deduplicates attempts"
       readFileSync("supabase/migrations/202612160001_progress.sql", "utf8"),
     );
     await db.exec(`set role authenticated;set app.uid='${a}'`);
+    const labs = emptyLabs();
+    const game = { xp: 0 };
+    const tasks = Object.values(challenges).map((bank) => bank[bank.length - 1]);
+    for (const task of tasks) {
+      labs.drafts[task.id] = "synthetic draft";
+      labs.guided = { ...labs.guided, [task.id]: true };
+      complete(labs, task, game);
+    }
     const save = async (n: number) =>
       (
         await db.query(
-          `select public.sync_progress(${n},'{"version":2,"done":{}}',auth.uid()) as rev`,
+          "select public.sync_progress($1,$2::jsonb,auth.uid()) as rev",
+          [n, JSON.stringify({ version: 2, done: {}, labs, game })],
         )
       ).rows;
     expect(await save(0)).toEqual([{ rev: 1 }]);
+    const restored = await db.query<{ payload: { labs: unknown; game: typeof game } }>(
+      "select payload from public.player_saves",
+    );
+    const { payload } = restored.rows[0];
+    const recovered = labsSchema.parse(payload.labs);
+    expect(recovered).toEqual(labs);
+    for (const task of tasks)
+      expect(complete(recovered, task, payload.game)).toBe(0);
+    expect(payload.game).toEqual(game);
     expect(await save(1)).toEqual([{ rev: 2 }]);
     expect(await save(1)).toEqual([{ rev: 0 }]);
     for (let i = 0; i < 2; i++)

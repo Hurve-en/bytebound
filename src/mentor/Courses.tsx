@@ -1,4 +1,5 @@
-import { courses, languages, type Language } from "../labs/content";
+import { courseProgress, type CoreTrack, type Track } from "../labs/challenges";
+import { languages } from "../labs/content";
 import type { Labs } from "../labs/state";
 import type { Progress } from "./path";
 import type { Plan } from "./profile";
@@ -9,7 +10,7 @@ export type Player = Progress & {
   pos: number[];
   game: { mascot: string; scenery: boolean };
 };
-export type Launch = (target: number | Language, exercise?: string) => void;
+export type Launch = (target: number | Track, exercise?: string) => void;
 export function Courses({
   state,
   launch,
@@ -25,30 +26,29 @@ export function Courses({
       ? (route.language ?? Number(route.next.index >= 160))
       : undefined;
   const items = [
-    ...["Python", "API Engineering"].map((name, i) => ({
+    ...(["Python", "API Engineering"] as CoreTrack[]).map((name, i) => ({
       name,
-      target: state.pos[i],
+      target:
+        state.labs.active === name || state.labs.positions?.[name]
+          ? name
+          : state.pos[i],
       badge: i ? "{ }" : "Py",
-      count: i ? 120 : 160,
-      done: Object.keys(state.done).filter(
-        (k) => Number(Number(k) >= 160) === i,
-      ).length,
+      ...courseProgress(name, state),
       recommended: suggested === i,
       topic: i
-        ? "Requests, JSON and endpoints"
-        : "Fundamentals through classes",
+        ? "12 topics + 50 API challenges"
+        : "16 topics + 50 Python challenges",
     })),
     ...languages.map((name) => ({
       name,
       target: name,
       badge: name === "JavaScript" ? "JS" : "SQL",
-      count: courses[name].length,
-      done: courses[name].filter((q) => state.labs.done[q.id]).length,
+      ...courseProgress(name, state),
       recommended: suggested === name,
       topic:
         name === "JavaScript"
-          ? "Functions, arrays and objects"
-          : "SQLite queries and aggregation",
+          ? "20 topics · Basics to async and browser APIs"
+          : "18 topics · Queries, design and transactions",
     })),
   ];
   return (

@@ -1,3 +1,4 @@
+import { CottageIcon } from "../home/Home";
 import { Brand } from "./PixelArt";
 export function Header() {
   return (
@@ -15,6 +16,16 @@ export function Header() {
             </svg>
           </button>
           <button id="myPlan">My Plan</button>
+          <button
+            type="button"
+            id="welcomeHome"
+            aria-label="Home"
+            aria-haspopup="dialog"
+            aria-controls="cottage"
+          >
+            <CottageIcon />
+            Home
+          </button>
         </nav>
         <div className="row" id="account">
           <div id="gameTotal">

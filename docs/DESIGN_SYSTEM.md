@@ -86,3 +86,7 @@ For completed exercises, hide the hidden-answer bonus offer and show practice fe
 ## Clarification copy
 
 Keep a clarification in the existing speech bubble. Ask one focused question. If the learner is still unsure, offer a short example they can type. Reserve the code panel for an actual example and remove it when the topic changes.
+
+## Pixel home
+
+Keep the 192 × 160 scene crisp with nearest-neighbor scaling. Pair canvas interactions with labeled buttons in Furniture or Places. Reserve status space so the scene stays still during movement. Honor reduced motion and master sound. Keep Resume coding visible in both scenes.

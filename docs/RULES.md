@@ -74,3 +74,7 @@ Check incoming text before planning or requesting remote help. Limit messages to
 
 
 Honor explicit coding follow-ups without transferring a previous example to unrelated questions. If the language is unsupported, explain the available choices. Keep clarification context in the current conversation only. A learner saying they solved something cannot change course completion or XP.
+
+## Home visits
+
+Wait for grading and a successful save before entering. End a timed Sprint only after confirmation. Restore editor focus and selection on return. Home interactions grant no XP, coins or parcels and spend nothing. See [Phase 4](PHASE_4.md) for saved settings.

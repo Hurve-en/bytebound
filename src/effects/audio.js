@@ -211,7 +211,11 @@ export function createAudio({ state, $ }) {
     const g = state.game,
       id = g.music;
     const active =
-      state.sound && id !== "off" && g.musicVolume > 0 && !document.hidden;
+      state.sound &&
+      id !== "off" &&
+      g.musicVolume > 0 &&
+      !document.hidden &&
+      !document.querySelector("#cottage[open]");
     const ticket = ++musicJob;
     if (!active) {
       stopMusic(true);

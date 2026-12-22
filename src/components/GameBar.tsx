@@ -1,3 +1,4 @@
+import { CottageIcon } from "../home/Home";
 import { Sky, Byte } from "./PixelArt";
 export function GameBar() {
   return (
@@ -58,6 +59,16 @@ export function GameBar() {
           <svg className="chartIcon" viewBox="0 0 24 24">
             <path d="M4 19V9m6 10V4m6 15v-7m5 7H2" />
           </svg>
+        </button>
+        <button
+          type="button"
+          id="enterHome"
+          aria-label="Home"
+          aria-haspopup="dialog"
+          aria-controls="cottage"
+        >
+          <CottageIcon />
+          Home
         </button>
         <button id="quests" aria-label="Daily quests">
           <svg viewBox="0 0 24 24">

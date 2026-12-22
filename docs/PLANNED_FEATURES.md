@@ -2,7 +2,7 @@
 
 [Phase 0 verification](PHASE_0.md) passed on December 16, 2026. [Phase 1](PHASE_1.md) implements guided onboarding, optional AI interpretation and a local learning path.
 
-**Status** · Phase 1 is **pending**. [Phase 2](PHASE_2.md) is **complete**. [Phase 3](PHASE_3.md) is **complete**. Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
+**Status** · Phase 1 is **pending**. [Phase 2](PHASE_2.md) is **complete**. [Phase 3](PHASE_3.md) is **complete**. [Phase 4](PHASE_4.md) is **pending**. Phase 1 review covers [conversation repair](PHASE_1.md#handling-unfamiliar-phrasing), speech chirps, goal questions, example follow-ups, chat guardrails, explicit schedule confirmation and the goal dashboard. See [Phase 1 checks](PHASE_1.md). Subsequent delivery items remain proposals. [Current behavior](RULES.md) remains authoritative. All prices, thresholds, sample dialogue and difficulty assignments below are design proposals for testing.
 
 **The player promise** · Tell Byte what you want to build. Practice one useful skill at a time. Spend the coins you earn making a home that feels like yours.
 
@@ -132,6 +132,8 @@ Two options are passive login payouts or predictable rewards for practice. Choos
 
 ## 4. A home for the player and Byte
 
+The [playable cottage and garden](PHASE_4.md) include the starter furniture, wardrobe avatar, Byte, three palettes and optional rain. The shop, moving furniture and expanding the house belong to Phase 5. The following sketches describe the design direction.
+
 ### The first visit
 
 A **Home** button beside Profile opens a full-screen 2D room. Wait for any grading result and save the current draft, mode and position first. During a timed Sprint, offer to finish the round or return to it. Explain the choice before leaving.
@@ -217,7 +219,7 @@ The [Stardew Valley farmhouse reference](https://stardewvalleywiki.com/Farmhouse
 | 1 | **Pending** · Goal chat, editable plan and placement | A beginner, an experienced learner and a guest who skips can all reach appropriate practice offline. Unsupported goals show honest gaps. |
 | 2 | **Complete** · [In-practice challenges and expanded labs](PHASE_2.md) | 760 exercises across four courses. [Acceptance checks](PHASE_2.md#verification) passed on December 21, 2026. |
 | 3 | **Complete** · [Coin wallet, receipt and daily parcel](PHASE_3.md) | Replaying the same result, reopening the app and retrying an interrupted save cannot award twice. A missed day preserves the parcel index. |
-| 4 | [ ] Starter room, avatar, Byte and exterior | The avatar can walk, sit, interact and return on keyboard and touch. The editor regains its draft and focus. |
+| 4 | **Pending** · [Starter room, avatar, Byte and exterior](PHASE_4.md) | The avatar can walk, sit, interact and return on keyboard and touch. The editor regains its draft and focus. |
 | 5 | [ ] Shop, inventory and first expansion | Preview is free. Buying, placing, moving, undoing, restoring and expanding preserve balances, access paths and ownership. |
 | 6 | [ ] Further rooms, collections and expanded AI tutoring | Validate pacing, low-end device performance, privacy and service cost before expanding. Scripted onboarding still works offline. |
 | 7 | [ ] Pixel Pomodoro and personal bests | A session can track several problems, show a fair comparison and preserve an unfinished draft. |

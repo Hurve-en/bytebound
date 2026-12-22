@@ -107,3 +107,11 @@ Time units in a personal update could create schedule drafts. Broad plan keyword
 ## Phase handoff · December 20, 2026
 
 The maintainer paused Phase 1 with Byte available for testing. Phase 2 has five difficulty tiers and 100 challenges across Python and API Engineering. Follow the [delivery checklist](PLANNED_FEATURES.md#5-delivery-checklist) for current status. Preserve first-clear scoring when adding difficulty.
+
+## Home input and layout
+
+The monitor, lampshade and front steps extend beyond their floor tiles. Keep sprite hit areas in sync with the artwork while retaining logical collision tiles. A disappearing status message used to shift the room during movement. Reserve space for two lines on small screens.
+
+### Home motion and sleeping
+
+The old 30 Hz gate discarded display callbacks and reset timing on each step. Repainting the entire garden also repeated thousands of drawing calls. Reuse the scenery and animate only moving details. The vertical bed needs a cropped, front-facing head above the quilt. Rotating the standing sprite puts the player across the mattress.

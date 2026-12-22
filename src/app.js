@@ -1,3 +1,4 @@
+import { installHome } from "./home/launch";
 import { award as credit } from "./wallet/model";
 import { mountWallet } from "./wallet/ui";
 import { createSettings } from "./features/settings";
@@ -1234,6 +1235,33 @@ window.addEventListener("resize", lines);
 window.addEventListener("focus", updateStats);
 setInterval(updateStats, 60000);
 run.onclick = check;
+installHome({
+  state,
+  drawPlayer,
+  syncMusic,
+  mode,
+  busy: () => busy,
+  finishSprint: endRound,
+  save: async () => {
+    try {
+      persist();
+      return await store.flushed();
+    } catch {
+      return false;
+    }
+  },
+  explain(title, text, finish) {
+    openDialog(title);
+    element("p", text);
+    if (!finish) return;
+    addAction("Keep playing", "staySprint", () => modal.close());
+    addAction("Finish & go Home", "finishSprintHome", () => {
+      modal.close();
+      finish();
+    });
+    $("staySprint").focus();
+  },
+});
 const launchCourse = mountMentor({
   state,
   persist: (attempt, solve) => {

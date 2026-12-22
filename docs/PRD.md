@@ -11,6 +11,7 @@
 | Pick a starting point | Type a goal in Byte, browse Courses or revisit My Plan. | All three remain accessible across the app outside timed or busy states. Confirm an editable plan before saving. Placement preserves rewards. |
 | Keep learning with Byte | Ask about the next exercise, a weak topic or an example before or after saving. | The composer remains available. Questions leave progress unchanged. A draft needs confirmation. Offline support, speech skip and reduced motion work without an account. |
 | Understand a problem | Choose a track and topic. Read the inputs, task and expected output. | A new learner can begin with the answer hidden and reveal it deliberately. |
+| Take a break | Open [Home](PHASE_4.md) and explore with the keyboard or touch. | Keep the current outfit, interact with Byte and return to the same draft. Confirm before ending a Sprint. |
 | Earn rewards | Open the wallet in the header. | [Coin and parcel awards](PHASE_3.md) appear after a successful save. Inspecting a receipt never triggers another payment. |
 | Get feedback | Submit code, compare output, correct mistakes and retry. | A failed check preserves the draft and explains a next step. In Python and API Engineering, award XP once per exercise across variations and practice modes. Keep replays useful for mastery and daily activity. Respect the auto-advance setting in Learn. Difficulty challenges, including JavaScript and SQL, award first-clear XP according to tier and answer use. |
 | Practice from memory | In Python and API Engineering, use Recall, Debug, Predict, Sprint, Boss, Review or Random. | Temporary practice preserves the regular draft and location on return. |
@@ -39,7 +40,7 @@ The default experience stores progress locally. When configured, Supabase suppor
 
 ## Proposed features
 
-The [feature roadmap](PLANNED_FEATURES.md) covers five difficulty tiers, daily rewards, a walkable home and a [pixel Pomodoro with per-problem speed records](PLANNED_FEATURES.md#6-pixel-pomodoro-and-personal-bests). These proposals are under review. Current scoring, saves and product scope remain unchanged.
+Challenge tiers and daily rewards are available. The [walkable home](PHASE_4.md) is playable. Phase 4 remains pending for further improvements. The [roadmap](PLANNED_FEATURES.md) also covers home upgrades and timed practice.
 
 ## Boundaries and open decisions
 

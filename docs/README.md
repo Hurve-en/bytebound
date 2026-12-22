@@ -54,6 +54,8 @@ Open **Courses** and choose a subject. Challenges are part of practice. In Pytho
 - **Sprint and Boss** — Practice against a two-minute timer or combine several skills in a larger challenge.
 - **Review and Random** — Revisit due exercises or mix up earlier work.
 
+Open [Home](PHASE_4.md) for a break. Tap the floor or use WASD or the arrow keys to walk. Try watering the plant, putting Byte to bed or exploring the garden. Select **Resume coding** to return to your draft.
+
 Open the [wallet](PHASE_3.md) from the header to check your coins, receipts and next daily parcel. Your first successful coding submission each active day automatically earns a parcel, even on a replay. A skipped day pauses the seven-day cycle.
 
 You can replay exercises as often as you like. Replays keep your practice history and daily streak active without awarding more exercise XP, advancing quests or increasing your combo. See [first-clear scoring](RULES.md#scoring) for predictions and bosses.
@@ -117,6 +119,7 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 | [Product requirements](PRD.md) | Understand the learning goals and acceptance checks |
 | [Phase 0 verification](PHASE_0.md) | Review browser results and repeat live account checks |
 | [Meet Byte](PHASE_1.md) · Pending | Set up optional online interpretation, check privacy and repeat the tests |
+| [Phase 4](PHASE_4.md) | **Pending** · Explore the cottage, garden, controls and saved preferences |
 | [Planned features](PLANNED_FEATURES.md) | Review challenge tiers, rewards, the pixel home and timed practice |
 | [Design system](DESIGN_SYSTEM.md) | Build a screen with the shared tokens and artwork |
 | [Rules](RULES.md) | Check scoring, streaks, reviews and data contracts |

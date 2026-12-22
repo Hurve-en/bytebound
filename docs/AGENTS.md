@@ -115,3 +115,9 @@ Exercise out-of-range parcel days through both import and local recovery. Check 
 Keep difficulty inside practice with one entry per course. Verify at least ten problems per tier for Python and API Engineering, draft restoration, first-clear XP and progress totals when expanding the catalog.
 
 Test switching through all four courses and reloading before resuming a draft. Verify signed-in attempts and explicit backups separately. Include a valid annotated query and a nested non-JSON return value in grader regressions.
+
+## Home regression checks
+
+Check touch targets on the visible monitor, lampshade and steps as well as floor tiles. Check for canvas movement when status text changes at 320 × 600 and in landscape. Exercise offline return to a lab, editor selection, an active check and both Sprint decisions.
+
+For Home rendering changes, run the [pose and scenery tests](../tests/unit/home-render.test.ts). Compare avatar paints per second and drawing work while walking in both scenes. Check reduced motion and approach the bed from both sides. Distinguish browser measurements from real-device performance.

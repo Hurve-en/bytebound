@@ -1,3 +1,4 @@
+import { homeSchema, starterHouse } from "../home/scene";
 import { emptyWallet, walletSchema } from "../wallet/model";
 import { emptyLabs, labsSchema } from "../labs/state";
 import { planSchema } from "../mentor/profile";
@@ -7,6 +8,7 @@ export function createCodec({ ids, range, base }) {
     plan: undefined,
     labs: emptyLabs(),
     wallet: emptyWallet(),
+    home: starterHouse(),
     track: 0,
     pos: [0, 160],
     hidden: [true, true],
@@ -35,6 +37,11 @@ export function createCodec({ ids, range, base }) {
     assert(map(obj));
     const old = obj.version === undefined;
     const out = initial();
+    if (!old && obj.home !== undefined) {
+      const home = homeSchema.safeParse(obj.home);
+      if (!local) assert(home.success);
+      if (home.success) out.home = home.data;
+    }
     if (!old && obj.wallet !== undefined) {
       const wallet = walletSchema.safeParse(obj.wallet);
       if (!local) assert(wallet.success);

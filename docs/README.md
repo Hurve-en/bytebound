@@ -6,7 +6,7 @@
 
 ### A pixel arcade for Python, API Engineering, JavaScript and SQL
 
-**Type real code, see what happened and try again from memory.**
+Write code in your browser, get feedback and spend your earned coins furnishing a pixel cottage.
 
 ![React](https://img.shields.io/badge/React-142441?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -22,11 +22,75 @@
 
 **In development** · 4 courses · 760 exercises · 2 boss challenges
 
-[Quick start](#quick-start) · [Design system](DESIGN_SYSTEM.md) · [Product requirements](PRD.md) · [Game rules](RULES.md)
+[Screenshots](#screenshots) · [Quick start](#quick-start) · [Design system](DESIGN_SYSTEM.md) · [Product requirements](PRD.md) · [Game rules](RULES.md)
 
 </div>
 
 ---
+
+## Screenshots
+
+[![Python practice with an editable Boolean exercise, a three-answer streak and a hidden solution](images/practice.png)](images/practice.png)
+
+**From practice to home.** Solve a problem, collect coins and decorate your cottage. Your draft stays ready when you return.
+
+[![Furnished cottage with Byte, a Firefly lamp and the doorway to the reading nook](images/upgraded.png)](images/upgraded.png)
+
+Expand a section and select any screenshot to see it at full size. These examples use guest profiles.
+
+<details>
+<summary><strong>Meet Byte and plan your week</strong></summary>
+
+| Meet Byte | My Plan |
+| :--- | :--- |
+| [![Opening conversation with Byte](images/byte.png)](images/byte.png) | [![Full-stack study plan with a task tracker project and 15-minute sessions](images/plan.png)](images/plan.png) |
+
+<p align="center"><a href="images/mobile.png"><img src="images/mobile.png" width="260" alt="Byte presents a proposed study plan on a phone" /></a></p>
+
+</details>
+
+<details>
+<summary><strong>Explore all four courses</strong></summary>
+
+| Courses | Python challenge |
+| :--- | :--- |
+| [![Course picker with progress for all four tracks](images/courses.png)](images/courses.png) | [![Write a task label function with optional hints](images/challenge.png)](images/challenge.png) |
+
+| API Engineering | JavaScript |
+| :--- | :--- |
+| [![Read an HTTP method from a simulated request](images/api.png)](images/api.png) | [![A passing function that doubles a score](images/javascript.png)](images/javascript.png) |
+
+| SQL | Practice settings |
+| :--- | :--- |
+| [![Return ordered task titles from a SQLite table](images/sql.png)](images/sql.png) | [![Music, mascot, editor and typing effect controls](images/settings.png)](images/settings.png) |
+
+</details>
+
+<details>
+<summary><strong>Track progress and collect rewards</strong></summary>
+
+| Player profile | Wardrobe |
+| :--- | :--- |
+| [![Accuracy, first-try solves and unaided attempts](images/profile.png)](images/profile.png) | [![Avatar outfits and locked streak rewards](images/wardrobe.png)](images/wardrobe.png) |
+
+| Wallet | Furniture shop |
+| :--- | :--- |
+| [![Daily parcel cycle and earned coin receipts](images/rewards.png)](images/rewards.png) | [![Preview the Firefly lamp before spending 40 coins](images/shop.png)](images/shop.png) |
+
+</details>
+
+<details>
+<summary><strong>Customize the cottage and explore outside</strong></summary>
+
+| Inventory | Reading nook |
+| :--- | :--- |
+| [![Move or store a lamp you already own](images/inventory.png)](images/inventory.png) | [![Preview a room expansion costing 300 coins](images/expansion.png)](images/expansion.png) |
+
+| Starter cottage | Garden |
+| :--- | :--- |
+| [![Starter cottage before any purchases](images/home.png)](images/home.png) | [![Moonlit garden and updated cottage exterior](images/exterior.png)](images/exterior.png) |
+
+</details>
 
 ## 🎮 How it plays
 
@@ -37,8 +101,6 @@ Keep talking before or after you save. Ask “What should I practice next?” or
 Ask “What is recursion?” during planning. Answer “yes” to try a question, then say “continue” to resume. Guided coaching works offline. Optional online answers require sign-in, opt-in and a configured server. See [Phase 1](PHASE_1.md) for privacy and setup.
 
 Choose a topic and type a solution in the browser. Python runs on your device. API exercises simulate services so you can practice requests and responses without an API key.
-
-![Bytebound practice screen with a Python exercise, editor and hidden reference answer](images/practice.png)
 
 | Track | Core topics | Exercises | Includes |
 | --- | ---: | ---: | --- |
@@ -121,6 +183,8 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 | [Product requirements](PRD.md) | Understand the learning goals and acceptance checks |
 | [Phase 0 verification](PHASE_0.md) | Review browser results and repeat live account checks |
 | [Meet Byte](PHASE_1.md) · Pending | Set up optional online interpretation, check privacy and repeat the tests |
+| [Phase 2](PHASE_2.md) | Explore practice modes, difficulty levels and exercise coverage |
+| [Phase 3](PHASE_3.md) | Understand coins, receipts and daily parcels |
 | [Phase 4](PHASE_4.md) | **Pending** · Explore the cottage, garden, controls and saved preferences |
 | [Phase 5](PHASE_5.md) | Shop, inventory, layout controls and the reading nook |
 | [Planned features](PLANNED_FEATURES.md) | Review challenge tiers, rewards, the pixel home and timed practice |
@@ -134,6 +198,8 @@ Browser storage belongs to a particular address and browser profile. A hosted ap
 [Portable game guide](archive/Start-Here-3.md) · [Original guide](archive/Start-Here.md) · [Quiz plan](archive/Quiz-Plan.md) · [Migration plan](archive/Bytebound-Migration-Plan.md)
 
 ## Code map
+
+GitHub’s language chart covers the active source. [The Linguist rule](../.gitattributes) excludes only the original single-file game, which bundles its runtime inside HTML. The portable edition remains playable at its original path.
 
 - [src/mentor](../src/mentor/) owns onboarding, local intent parsing, the skill graph and placement. [interpret](../supabase/functions/interpret/) handles optional signed-in AI requests.
 

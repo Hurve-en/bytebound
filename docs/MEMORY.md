@@ -13,6 +13,7 @@ Keep this file for durable engineering decisions. Record the reason and the cond
 | Decision | Why it matters | Revisit when |
 | --- | --- | --- |
 | Keep [the portable edition](../quiz/Code-Practice-3.html) intact | Existing players may have browser saves tied to that file location. They can export there and import into the new app. | A tested replacement protects existing save access. |
+| Exclude only the [portable bundle](../quiz/Code-Practice-3.html) from GitHub language statistics | Its embedded runtime dominates the byte count. The [Linguist override](../.gitattributes) preserves the file, its location and all active HTML. | If the portable path changes, run `git check-attr linguist-detectable -- index.html quiz/Code-Practice-3.html`. Expect unspecified for the app and unset for the bundle. |
 | Use React and TypeScript with existing JavaScript modules | Existing gameplay, editor behavior, audio and effects survive incremental migration. Several controllers still use element IDs. | A feature has regression tests and can move behind typed interfaces. |
 | Keep stable lesson IDs and an ordered compatibility map | Old saves still use numeric positions. Moving a question can silently attach progress to the wrong lesson. | A versioned migration covers both tracks, variants and reviews. |
 | Pin the local Pyodide runtime | A matching loader, WASM binary and standard library support offline grading. | A candidate upgrade passes checker fixtures, worker restart and offline tests. |

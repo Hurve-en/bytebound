@@ -121,3 +121,9 @@ Test switching through all four courses and reloading before resuming a draft. V
 Check touch targets on the visible monitor, lampshade and steps as well as floor tiles. Check for canvas movement when status text changes at 320 × 600 and in landscape. Exercise offline return to a lab, editor selection, an active check and both Sprint decisions.
 
 For Home rendering changes, run the [pose and scenery tests](../tests/unit/home-render.test.ts). Compare avatar paints per second and drawing work while walking in both scenes. Check reduced motion and approach the bed from both sides. Distinguish browser measurements from real-device performance.
+
+## Shop changes
+
+Test a canceled order, interrupted write, retry and reload. Check both doors, rotation, reachability and room transfer. Changes to catalog prices or IDs require a save migration. Inspect the full exterior after rendering changes, including the gable, porch and pond.
+
+Test the center of a placed piece next to Byte, then toggle its light and undo the last move. Verify the light stays off. Exit Shop with both Escape and Back home, then move immediately with the keyboard. Record physical device results separately from emulation.

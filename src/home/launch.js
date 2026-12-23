@@ -3,6 +3,8 @@ import { openHouse } from "./mount";
 export function installHome({
   state,
   drawPlayer,
+  level,
+  pay,
   busy,
   mode,
   finishSprint,
@@ -59,6 +61,9 @@ export function installHome({
     }
     openHouse({
       house: state.home,
+      wallet: state.wallet,
+      level: level(),
+      pay,
       mascot: state.game.mascot,
       motion:
         state.game.scenery &&

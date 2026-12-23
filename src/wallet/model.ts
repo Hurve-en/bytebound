@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { catalog, products, type Product } from "../home/catalog";
 import { rewards } from "../labs/challenges";
 import type { Difficulty } from "../labs/content";
 
@@ -34,9 +35,17 @@ const receipt = z
   );
 export type Receipt = z.infer<typeof receipt>;
 
+const purchases = z
+  .array(z.enum(products))
+  .max(products.length)
+  .refine((ids) => new Set(ids).size === ids.length);
+export const spent = (ids: readonly Product[]) =>
+  ids.reduce((total, id) => total + catalog[id].price, 0);
+
 export const walletSchema = z
   .strictObject({
     coins: count,
+    purchases: purchases.optional(),
     days: count.max(3652425),
     lastDay: z.union([z.literal(""), z.iso.date()]),
     history: z.array(receipt).max(limit),
@@ -45,14 +54,17 @@ export const walletSchema = z
       count.max(160),
     ),
   })
-  .refine(({ coins, days, lastDay, credits, history }) => {
+  .refine(({ coins, days, lastDay, credits, history, purchases = [] }) => {
     if (!!days !== !!lastDay || !!days !== !!history.length) return false;
     const daily = parcels.reduce(
       (sum, p) =>
         sum + p.coins * (Math.floor(days / 7) + Number(p.index <= days % 7)),
       0,
     );
-    if (coins !== Object.values(credits).reduce((sum, v) => sum + v, daily))
+    if (
+      coins + spent(purchases) !==
+      Object.values(credits).reduce((sum, v) => sum + v, daily)
+    )
       return false;
     let remaining = days;
     let latest = lastDay;
@@ -67,6 +79,29 @@ export const walletSchema = z
     return history.length === limit || remaining === 0;
   });
 export type Wallet = z.infer<typeof walletSchema>;
+export function purchase(
+  wallet: Wallet,
+  id: Product,
+  level: number,
+): Wallet | null {
+  const owned = wallet.purchases ?? [];
+  if (!Object.hasOwn(catalog, id) || owned.includes(id)) return null;
+  const item = catalog[id];
+  if (
+    !Number.isSafeInteger(level) ||
+    level < item.level ||
+    wallet.coins < item.price
+  )
+    return null;
+  return {
+    ...wallet,
+    credits: { ...wallet.credits },
+    history: [...wallet.history],
+    coins: wallet.coins - item.price,
+    purchases: [...owned, id],
+  };
+}
+
 export const emptyWallet = (): Wallet => ({
   coins: 0,
   days: 0,

@@ -2,7 +2,7 @@
 
 **Complete · December 21, 2026**
 
-Open the envelope on Byte's welcome screen or the coin counter during practice. The wallet shows your balance, lifetime XP, the next parcel and your last 20 receipts. Opening it never claims a reward. Spending comes with the shop in Phase 5. Ask Byte “How do I earn coins?” for a reminder.
+Open the envelope on Byte's welcome screen or the coin counter during practice. The wallet shows your balance, lifetime XP, the next parcel and your last 20 receipts. Opening it never claims a reward. Use earned coins in the [Home shop](PHASE_5.md). Ask Byte “How do I earn coins?” for a reminder.
 
 ## What earns coins
 

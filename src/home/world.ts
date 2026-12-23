@@ -1,7 +1,6 @@
 import { hitTest } from "./grid";
 import { drawActors, drawFocus } from "./actors";
-import { drawInterior } from "./interior";
-import { drawExterior } from "./exterior";
+import { backdrop as paintBase, drawLayout } from "./layout";
 import type { House, Scene } from "./scene";
 import type { Point, Place } from "./grid";
 import type { Visit } from "./session";
@@ -26,6 +25,7 @@ type Driver = {
     pose: string;
     house: House;
     focus?: { tiles: readonly Point[] };
+    expanded: boolean;
     queued: boolean;
   };
   walk: (p: Point) => void;
@@ -44,6 +44,7 @@ export function connectWorld(d: Driver) {
     const avatar = document.createElement("canvas");
     avatar.width = avatar.height = 48;
     const dialog = canvas.closest("dialog")!;
+    if (dialog.open) canvas.focus({ preventScroll: true });
     const events = new AbortController();
     const signal = events.signal;
     let held = "",
@@ -109,11 +110,10 @@ export function connectWorld(d: Driver) {
         release();
         canvas.focus({ preventScroll: true });
         const rect = canvas.getBoundingClientRect();
-        const tile = hitTest(
-          d.read().place,
-          ((e.clientX - rect.left) * 192) / rect.width,
-          ((e.clientY - rect.top) * 160) / rect.height,
-        );
+        const x = ((e.clientX - rect.left) * 192) / rect.width,
+          y = ((e.clientY - rect.top) * 160) / rect.height;
+        const { expanded, place, house } = d.read();
+        const tile = hitTest(place, x, y, house.layout, expanded);
         if (tile) d.walk(tile);
       },
       { signal },
@@ -123,7 +123,7 @@ export function connectWorld(d: Driver) {
     backdrop.width = canvas.width;
     backdrop.height = canvas.height;
     const base = backdrop.getContext("2d")!;
-    let animate: ReturnType<typeof drawInterior>;
+    let animate: ReturnType<typeof paintBase>;
     let cachedHouse: House | undefined;
     let last = -Infinity;
     let moving = false;
@@ -167,7 +167,10 @@ export function connectWorld(d: Driver) {
       }
       const { pose, focus, house } = d.read();
       const t = motion ? Math.min(1, (now - started) / duration) : 1;
-      const seated = pose === "chair",
+      const bench = pose === "bench" ? focus?.tiles[0] : undefined;
+      const dx = place === "nook" ? 32 : 0,
+        dy = place === "nook" ? 16 : 0;
+      const seated = pose === "chair" || !!bench,
         resting = pose === "bed";
       const time = motion ? (now - origin) / 1000 : 0;
       const s: Scene = {
@@ -179,16 +182,20 @@ export function connectWorld(d: Driver) {
         seated,
         resting,
         walking: t < 1 && from !== position,
-        x: seated
-          ? 104
-          : resting
-            ? 48
-            : 40 + Math.round(16 * (from.x + (position.x - from.x) * t)),
-        y: seated
-          ? 77
-          : resting
-            ? 72
-            : 61 + Math.round(16 * (from.y + (position.y - from.y) * t)),
+        x: bench
+          ? dx + 40 + 16 * bench.x
+          : seated
+            ? 104
+            : resting
+              ? 48
+              : dx + 40 + Math.round(16 * (from.x + (position.x - from.x) * t)),
+        y: bench
+          ? dy + 61 + 16 * bench.y
+          : seated
+            ? 77
+            : resting
+              ? 72
+              : dy + 61 + Math.round(16 * (from.y + (position.y - from.y) * t)),
       };
       const sprite = resting ? 22 : Math.floor(time * 7);
       if (sprite !== prev) {
@@ -197,13 +204,18 @@ export function connectWorld(d: Driver) {
       }
       if (house !== cachedHouse) {
         base.clearRect(0, 0, backdrop.width, backdrop.height);
-        animate =
-          place === "inside" ? drawInterior(base, s) : drawExterior(base, s);
+        animate = paintBase(base, s, state.expanded);
         cachedHouse = house;
       }
       ctx.drawImage(backdrop, 0, 0);
       animate(ctx, s);
-      if (focus && !pose) drawFocus(ctx, focus.tiles, time);
+      drawLayout(ctx, s);
+      if (focus && !pose) {
+        ctx.save();
+        ctx.translate(dx, dy);
+        drawFocus(ctx, focus.tiles, time);
+        ctx.restore();
+      }
       drawActors(ctx, s, avatar);
       previousPose = pose;
       const tile = position.x + "," + position.y;

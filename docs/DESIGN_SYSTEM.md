@@ -90,3 +90,9 @@ Keep a clarification in the existing speech bubble. Ask one focused question. If
 ## Pixel home
 
 Keep the 192 × 160 scene crisp with nearest-neighbor scaling. Pair canvas interactions with labeled buttons in Furniture or Places. Reserve status space so the scene stays still during movement. Honor reduced motion and master sound. Keep Resume coding visible in both scenes.
+
+## Furnishings
+
+Use the same sprites and logical tile coordinates in previews and live rooms. Pair preview color with a cross and text for invalid positions. Show the price and remaining balance before confirmation. Keep ownership, placement and storage distinct in the inventory.
+
+After closing the shop, focus the room canvas so keyboard navigation resumes. Match touch priority to the topmost visible furnishing, including where starter sprites extend into another tile.

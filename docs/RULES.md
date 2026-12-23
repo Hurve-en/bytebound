@@ -77,4 +77,4 @@ Honor explicit coding follow-ups without transferring a previous example to unre
 
 ## Home visits
 
-Wait for grading and a successful save before entering. End a timed Sprint only after confirmation. Restore editor focus and selection on return. Home interactions grant no XP, coins or parcels and spend nothing. See [Phase 4](PHASE_4.md) for saved settings.
+Wait for grading and a successful save before entering. End a timed Sprint only after confirmation. Restore editor focus and selection on return. Home grants no XP, coins or parcels. Only confirmed [purchases](PHASE_5.md) spend coins. Save ownership, layout and balance together. Undo changes placement only. Preserve entrances and paths to every item. See [Phase 4](PHASE_4.md) for saved settings.

@@ -10,7 +10,7 @@ export function productHelp(s: string, name: string): Reply | undefined {
     /^(?:how (?:do|can) i (?:get|earn|collect|claim|spend)|how (?:do|does)|where (?:is|are)|what (?:is|are)) (?:my |more |the |a )?(?:coins?|wallet|daily (?:parcels?|rewards?))(?: work)?$/.test(plain)
   )
     return say(
-      "Open the envelope or coin count in the header. First clears earn coins. Your first successful code each active day also earns a parcel, even on a replay. Missed days keep your place. The shop is coming later.",
+      "Open the envelope or coin count in the header. First clears earn coins. Your first successful code each active day also earns a parcel, even on a replay. Missed days keep your place. Spend coins in Home → Shop. Previewing and moving items are free.",
     );
   if (
     /^(?:how (?:can|do) i (?:level up|gain levels)|how (?:do levels|does leveling) work)$/.test(

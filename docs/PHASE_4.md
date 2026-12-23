@@ -14,7 +14,7 @@
 
 The avatar uses your wardrobe. Your save records the Honey, Mint or Lilac palette, both lights, the plant and Byte’s sleep state. A failed decoration save displays a warning. Position, pose and rain last one visit. Rain starts off, requires master sound and stops on exit. Practice music pauses during the visit.
 
-Home leaves XP, coins and parcels unchanged. Furniture placement, purchases and house expansions are planned for Phase 5.
+Exploring leaves XP, coins and parcels unchanged. Confirmed [shop orders](PHASE_5.md) spend coins.
 
 ## Implementation
 

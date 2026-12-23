@@ -1,3 +1,4 @@
+import { Shop } from "./Shop";
 import { useRef, useState, useSyncExternalStore } from "react";
 import type { HomeGame } from "./session";
 import "./home.css";
@@ -28,6 +29,7 @@ export function Home({ game }: { game: HomeGame }) {
   const inside = s.place === "inside";
   const [open, setOpen] = useState(false);
   const list = useRef<HTMLButtonElement>(null);
+  if (s.shopping) return <Shop game={game} />;
   function close() {
     setOpen(false);
     list.current?.focus();
@@ -46,7 +48,11 @@ export function Home({ game }: { game: HomeGame }) {
       <div className="cottageBar">
         <h2 id="homeTitle">
           <CottageIcon />
-          {inside ? s.mascot + "’s Cottage" : "Moonlit Garden"}
+          {s.place === "nook"
+            ? "Reading nook"
+            : inside
+              ? s.mascot + "’s Cottage"
+              : "Moonlit Garden"}
         </h2>
         <div className="cottageTools">
           <div role="group" aria-label="Room palette">
@@ -63,6 +69,16 @@ export function Home({ game }: { game: HomeGame }) {
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            className="shopEntry"
+            onClick={() => {
+              setOpen(false);
+              game.openShop();
+            }}
+          >
+            Shop
+          </button>
           <button
             type="button"
             title="Ambience"
@@ -108,14 +124,20 @@ export function Home({ game }: { game: HomeGame }) {
           width={192}
           height={160}
           tabIndex={0}
-          aria-label={inside ? "Cottage floor" : "Garden path"}
+          aria-label={
+            s.place === "nook"
+              ? "Reading nook floor"
+              : inside
+                ? "Cottage floor"
+                : "Garden path"
+          }
           aria-describedby="homeHelp"
           ref={game.attach}
         />
         {open && (
           <div className="cottageMenu" id="homeItems">
             <div>
-              <strong>{inside ? "Furniture" : "Places"}</strong>
+              <strong>{s.place !== "outside" ? "Furniture" : "Places"}</strong>
               <button
                 type="button"
                 onClick={close}
@@ -166,7 +188,7 @@ export function Home({ game }: { game: HomeGame }) {
           <svg aria-hidden="true" viewBox="0 0 24 24">
             <path d="M3 6h2m3 0h13M3 12h2m3 0h13M3 18h2m3 0h13" />
           </svg>
-          {inside ? "Furniture" : "Places"}
+          {s.place !== "outside" ? "Furniture" : "Places"}
         </button>
       </div>
     </div>

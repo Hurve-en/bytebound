@@ -1237,6 +1237,16 @@ setInterval(updateStats, 60000);
 run.onclick = check;
 installHome({
   state,
+  level: () => stats().level,
+  async pay(home, wallet) {
+    await store.save({ ...backup(), home, wallet }, (message) => {
+      $("save").textContent = message;
+    });
+    if (!(await store.flushed())) return false;
+    Object.assign(state, { home, wallet });
+    refreshWallet();
+    return true;
+  },
   drawPlayer,
   syncMusic,
   mode,

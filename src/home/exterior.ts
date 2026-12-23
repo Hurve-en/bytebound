@@ -142,6 +142,53 @@ export function drawExterior(ctx: CanvasRenderingContext2D, s: Scene) {
   box(40, 14, 112, 1, mint);
   box(25, 46, 142, 2, tip);
   // Gable with a round attic window
+  for (let row = 0; row < 22; row++) {
+    const w = row + 3,
+      y = 7 + row * 2;
+    box(88 - w, y, 2 * w + 1, 4, ink);
+    box(90 - w, y + 1, 2 * w - 3, 3, tip);
+    box(91 - w, y + 1, 2 * w - 5, 1, mint);
+    if (w >= 6) box(93 - w, y + 2, 2 * w - 9, 3, "#492841");
+  }
+  oval(88, 36, 10, 10, ink);
+  oval(88, 36, 8, 8, "#c57962");
+  oval(88, 36, 7, 7, glow);
+  oval(88, 36, 5, 5, bright);
+  box(87, 28, 2, 16, "#6b3840");
+  box(80, 35, 16, 2, "#6b3840");
+  halo(88, 36, 15, glow);
+  for (const x of [52, 138]) {
+    box(x - 11, 53, 22, 19, ink);
+    box(x - 9, 55, 18, 15, shade);
+    box(x - 8, 56, 16, 13, glow);
+    box(x - 7, 58, 14, 10, bright);
+    box(x - 1, 54, 2, 17, "#723548");
+    box(x - 9, 61, 18, 2, "#723548");
+    box(x - 12, 71, 24, 3, ink);
+    box(x - 11, 71, 22, 1, "#eb9476");
+    halo(x, 63, 19, glow);
+  }
+  oval(88, 61, 12, 11, ink);
+  box(76, 61, 25, 19, ink);
+  oval(88, 61, 9, 9, leaf);
+  box(79, 61, 19, 18, leaf);
+  for (let x = 80; x < 98; x += 4) box(x, 61, 1, 17, pine);
+  oval(88, 60, 5, 5, ink);
+  oval(88, 60, 3, 3, bright);
+  box(94, 69, 2, 2, glow);
+  box(74, 79, 29, 4, ink);
+  box(75, 79, 27, 2, "#b17a69");
+  box(119, 52, 2, 10, ink);
+  box(115, 60, 10, 13, ink);
+  box(117, 62, 6, 9, s.porch ? glow : "#425373");
+  if (s.porch) {
+    box(118, 63, 4, 6, bright);
+    halo(120, 81, 19, shade);
+  }
+  oval(172, 120, 28, 15, ink);
+  oval(172, 120, 27, 14, "#51758b");
+  oval(172, 121, 26, 12, "#28758c");
+  oval(172, 120, 25, 10, "#194677");
   const waves = Array.from({ length: 22 }, () => [
     151 + rand(35),
     114 + rand(14),

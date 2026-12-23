@@ -115,3 +115,15 @@ The monitor, lampshade and front steps extend beyond their floor tiles. Keep spr
 ### Home motion and sleeping
 
 The old 30 Hz gate discarded display callbacks and reset timing on each step. Repainting the entire garden also repeated thousands of drawing calls. Reuse the scenery and animate only moving details. The vertical bed needs a cropped, front-facing head above the quilt. Rotating the standing sprite puts the player across the mattress.
+
+## Scenery and purchases
+
+A scenery optimization removed the middle of the garden drawing between two similar loops. Inspect both the original and expanded exterior after refactoring. Keep purchases separate from the rolling reward history. A balance must account for purchases even after the original reward receipts expire.
+
+### Home review · December 23
+
+Starter artwork extends into neighboring floor tiles. When a placed piece covers that area, its tile takes priority. Undo restores positions while preserving the latest active state of pieces still placed. Replacing the shop with the room remounts the canvas and drops focus to the document. Refocus that canvas when its dialog is already open.
+
+### Phase 5 handoff
+
+Keep Phase 5 in review after merge until the [physical phone check](PHASE_5.md#december-23-review) is recorded. Live restore and browser checks passed. Emulated timing does not establish hardware performance.

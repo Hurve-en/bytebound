@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
-import { nextParcel, parcels, type Receipt, type Wallet } from "./model";
+import { catalog } from "../home/catalog";
+import { nextParcel, parcels, spent, type Receipt, type Wallet } from "./model";
 import "./wallet.css";
 
 function gain(coins: number, xp: number) {
@@ -61,6 +62,20 @@ function Contents({ wallet, xp }: { wallet: Wallet; xp: number }) {
         Byte delivers coins and XP automatically on your first successful solve
         each day. Miss a day? Keep your place. Day 7 loops back to Day 1.
       </p>
+      {!!wallet.purchases?.length && (
+        <section className="walletReceipt">
+          <div>
+            <h3>Home purchases</h3>
+            <strong>{spent(wallet.purchases)} coins spent</strong>
+          </div>
+          {wallet.purchases.map((id) => (
+            <div key={id}>
+              <span>{catalog[id].name}</span>
+              <b>−{catalog[id].price} coins</b>
+            </div>
+          ))}
+        </section>
+      )}
       <h3>Recent receipts</h3>
       {wallet.history.length ? (
         wallet.history.map((receipt, i) => <Entry receipt={receipt} key={i} />)

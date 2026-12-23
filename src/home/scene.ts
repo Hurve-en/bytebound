@@ -1,7 +1,14 @@
+import { placement } from "./catalog";
+import { layoutError } from "./placement";
 import { z } from "zod";
 import type { Place } from "./grid";
 
 export const homeSchema = z.strictObject({
+  layout: z
+    .array(placement)
+    .max(4)
+    .refine((p) => !layoutError(p))
+    .optional(),
   palette: z.int().min(0).max(2),
   light: z.boolean(),
   porch: z.boolean(),

@@ -21,6 +21,12 @@ export function openHouse(options: Visit) {
     },
     { once: true },
   );
+  dialog.addEventListener("cancel", (event) => {
+    if (game.snapshot().shopping) {
+      event.preventDefault();
+      game.closeShop();
+    }
+  });
   dialog.showModal();
   dialog.querySelector("canvas")?.focus({ preventScroll: true });
 }

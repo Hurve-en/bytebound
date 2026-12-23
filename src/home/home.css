@@ -378,3 +378,23 @@ body:has(#cottage[open]) #root *::before,
 body:has(#cottage[open]) #root *::after {
   animation-play-state: paused !important;
 }
+
+#cottage .shopEntry {
+  color: #ffdb82;
+  border-color: #916544;
+  background: #392b38;
+}
+#cottage .shopEntry:hover {
+  background: #543d43;
+}
+@media (max-width: 380px) {
+  .cottageTools {
+    gap: 4px;
+  }
+  #cottage .cottageTools button {
+    padding-inline: 6px;
+  }
+  #cottage .cottageTools [role="group"] button {
+    padding-inline: 3px;
+  }
+}

@@ -47,6 +47,14 @@ export function createCodec({ ids, range, base }) {
       if (!local) assert(wallet.success);
       if (wallet.success) out.wallet = wallet.data;
     }
+    if (out.home.layout?.length) {
+      const owned = new Set(out.wallet.purchases);
+      const valid = out.home.layout.filter(
+        ({ id, room }) => owned.has(id) && (room !== "nook" || owned.has("nook")),
+      );
+      if (!local) assert(valid.length === out.home.layout.length);
+      out.home.layout = valid;
+    }
     if (!old && obj.labs !== undefined) {
       const labs = labsSchema.safeParse(obj.labs);
       if (!local) assert(labs.success);
